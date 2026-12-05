@@ -60,12 +60,18 @@ export async function FormSettings({ formId }: { formId: string }) {
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           {form.responseCount} {form.responseCount === 1 ? "respuesta" : "respuestas"}
         </p>
-        <div>
+        <div className="flex flex-wrap gap-2">
           <Link
             href={`/dashboard/forms/${form.id}/responses`}
             className={getButtonClassName("ghost")}
           >
             Ver respuestas
+          </Link>
+          <Link
+            href={`/dashboard/forms/${form.id}/stats`}
+            className={getButtonClassName("ghost")}
+          >
+            Estadísticas
           </Link>
         </div>
       </section>
