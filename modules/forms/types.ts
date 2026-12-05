@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import type { FormFieldDTO } from "@/modules/fields/types";
 import type { formDetailsSchema } from "./schemas";
 
 export type FormStatus = "DRAFT" | "PUBLISHED" | "CLOSED";
@@ -13,6 +14,14 @@ export type FormDTO = {
   status: FormStatus;
   responseCount: number;
   updatedAt: string;
+};
+
+export type PublicFormDTO = {
+  id: string;
+  title: string;
+  description: string | null;
+  status: Exclude<FormStatus, "DRAFT">;
+  fields: FormFieldDTO[];
 };
 
 export type FormActionResult = {

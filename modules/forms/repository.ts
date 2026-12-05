@@ -42,6 +42,13 @@ export function findFormByUser(id: string, userId: string) {
   });
 }
 
+export function findFormBySlug(slug: string) {
+  return db.form.findUnique({
+    where: { slug },
+    select: { id: true, title: true, description: true, status: true },
+  });
+}
+
 export async function slugExists(slug: string) {
   return (await db.form.count({ where: { slug } })) > 0;
 }

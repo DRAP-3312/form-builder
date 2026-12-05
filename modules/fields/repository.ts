@@ -38,6 +38,14 @@ export function findActiveFieldsByForm(formId: string, userId: string) {
   });
 }
 
+export function findActiveFieldsByFormId(formId: string) {
+  return db.formField.findMany({
+    where: { formId, archivedAt: null },
+    select: fieldSelect,
+    orderBy: { order: "asc" },
+  });
+}
+
 export function findActiveFieldById(fieldId: string, userId: string) {
   return db.formField.findFirst({
     where: { id: fieldId, archivedAt: null, form: { userId } },

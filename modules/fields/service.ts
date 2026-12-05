@@ -6,6 +6,7 @@ import {
   countActiveFields,
   findActiveFieldById,
   findActiveFieldsByForm,
+  findActiveFieldsByFormId,
   formBelongsToUser,
   insertField,
   removeOrArchiveField,
@@ -21,6 +22,11 @@ const fieldNotFoundError = () => new FieldServiceError("Campo no encontrado");
 
 export async function listFields(userId: string, formId: string): Promise<FormFieldDTO[]> {
   const records = await findActiveFieldsByForm(formId, userId);
+  return records.map(toFieldDTO);
+}
+
+export async function listActiveFields(formId: string): Promise<FormFieldDTO[]> {
+  const records = await findActiveFieldsByFormId(formId);
   return records.map(toFieldDTO);
 }
 

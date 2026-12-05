@@ -1,0 +1,27 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { z } from "zod";
+import { submitPublicForm } from "./service";
+import type { SubmitFormResult } from "./types";
+
+const slugSchema = z.string().min(1).max(200);
+const honeypotSchema = z.string().max(500);
+
+export async function submitFormAction(
+  slug: string,
+  values: unknown,
+  honeypot: string,
+): Promise<SubmitFormResult> {
+  const parsedSlug = slugSchema.safeParse(slug);
+  const parsedHoneypot = honeypotSchema.safeParse(honeypot);
+  if (!parsedSlug.success || !parsedHoneypot.success) {
+    return { success: false, message: "Los datos no son válidos" };
+  }
+
+  const result = await submitPublicForm(parsedSlug.data, values, parsedHoneypot.data);
+  if (result.success) {
+    revalidatePath("/dashboard", "layout");
+  }
+  return result;
+}

@@ -1,8 +1,9 @@
 import "server-only";
-import { countFields } from "@/modules/fields/service";
+import { countFields, listActiveFields } from "@/modules/fields/service";
 import { toFormDTO } from "./dto";
 import {
   deleteFormByUser,
+  findFormBySlug,
   findFormByUser,
   findFormsByUser,
   insertForm,
@@ -12,7 +13,7 @@ import {
 } from "./repository";
 import { appendRandomSuffix, slugify } from "./slug";
 import { canTransition } from "./status";
-import type { FormDetailsInput, FormDTO, FormStatus } from "./types";
+import type { FormDetailsInput, FormDTO, FormStatus, PublicFormDTO } from "./types";
 
 const MAX_SLUG_ATTEMPTS = 5;
 
@@ -47,6 +48,22 @@ export async function getForm(
 ): Promise<FormDTO | null> {
   const record = await findFormByUser(formId, userId);
   return record ? toFormDTO(record) : null;
+}
+
+export async function getPublicForm(slug: string): Promise<PublicFormDTO | null> {
+  const record = await findFormBySlug(slug);
+  if (!record || record.status === "DRAFT") {
+    return null;
+  }
+
+  const fields = record.status === "PUBLISHED" ? await listActiveFields(record.id) : [];
+  return {
+    id: record.id,
+    title: record.title,
+    description: record.description,
+    status: record.status,
+    fields,
+  };
 }
 
 export async function createForm(

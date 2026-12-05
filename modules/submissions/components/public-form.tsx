@@ -1,0 +1,102 @@
+"use client";
+
+import { useState, useTransition, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { FORM_ERROR_KEY, validateSubmission } from "@/modules/fields/answer-schema";
+import { FieldRenderer, type FieldInputValue } from "@/modules/fields/components/field-renderer";
+import type { FormFieldDTO } from "@/modules/fields/types";
+import { submitFormAction } from "../actions";
+
+type PublicFormProps = {
+  slug: string;
+  title: string;
+  description: string | null;
+  fields: FormFieldDTO[];
+};
+
+export function PublicForm({ slug, title, description, fields }: PublicFormProps) {
+  const [values, setValues] = useState<Record<string, FieldInputValue>>({});
+  const [honeypot, setHoneypot] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [formMessage, setFormMessage] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [isPending, startTransition] = useTransition();
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setFormMessage(null);
+
+    const validation = validateSubmission(fields, values);
+    if (!validation.success) {
+      setErrors(validation.errors);
+      setFormMessage(validation.errors[FORM_ERROR_KEY] ?? null);
+      return;
+    }
+    setErrors({});
+
+    startTransition(async () => {
+      const result = await submitFormAction(slug, values, honeypot);
+      if (result.success) {
+        setSubmitted(true);
+        return;
+      }
+      setErrors(result.errors ?? {});
+      setFormMessage(result.message ?? result.errors?.[FORM_ERROR_KEY] ?? null);
+    });
+  };
+
+  if (submitted) {
+    return (
+      <div className="flex flex-col gap-2 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight">¡Gracias!</h1>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          Tu respuesta a «{title}» fue enviada.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        {description ? (
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">{description}</p>
+        ) : null}
+      </div>
+      {fields.map((field) => (
+        <FieldRenderer
+          key={field.id}
+          field={field}
+          value={values[field.id]}
+          error={errors[field.id]}
+          disabled={isPending}
+          onChange={(value) => setValues((current) => ({ ...current, [field.id]: value }))}
+        />
+      ))}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>
+          No completes este campo
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(event) => setHoneypot(event.target.value)}
+          />
+        </label>
+      </div>
+      {formMessage ? (
+        <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+          {formMessage}
+        </p>
+      ) : null}
+      <div>
+        <Button type="submit" disabled={isPending}>
+          {isPending ? "Enviando..." : "Enviar"}
+        </Button>
+      </div>
+    </form>
+  );
+}
