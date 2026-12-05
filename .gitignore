@@ -10,6 +10,12 @@
 !.yarn/releases
 !.yarn/versions
 
+#docs
+/docs
+
+# local agent instructions
+/CLAUDE.md
+
 # testing
 /coverage
 
@@ -32,6 +38,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# prisma generated client
+/lib/generated
 
 # vercel
 .vercel
