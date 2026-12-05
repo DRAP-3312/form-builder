@@ -1,0 +1,321 @@
+{
+  "common": {
+    "appName": "Formly",
+    "loading": "Loading...",
+    "invalidData": "The data is not valid",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "Back",
+    "unauthorized": "Unauthorized"
+  },
+  "settings": {
+    "title": "Settings",
+    "link": "Settings",
+    "theme": {
+      "legend": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "legend": "Language",
+      "es": "Español",
+      "en": "English"
+    }
+  },
+  "validation": {
+    "emailInvalid": "Enter a valid email",
+    "passwordRequired": "Enter your password",
+    "nameRequired": "Enter your name",
+    "maxLength": "Maximum {max} characters",
+    "minLength": "Minimum {min} characters",
+    "titleRequired": "Enter a title",
+    "colorInvalid": "Choose a valid color",
+    "labelRequired": "Enter the question",
+    "minGreaterThanMax": "The minimum cannot be greater than the maximum",
+    "optionEmpty": "The option cannot be empty",
+    "optionsRequired": "Add at least one option",
+    "optionsDuplicated": "Options cannot be repeated",
+    "required": "This field is required",
+    "numberInvalid": "Enter a valid number",
+    "integerRequired": "Enter a whole number",
+    "minValue": "The minimum value is {min}",
+    "maxValue": "The maximum value is {max}",
+    "choiceInvalid": "Select a valid option",
+    "choicesInvalid": "Select valid options",
+    "textInvalid": "Enter valid text",
+    "emailTooLong": "The email is too long",
+    "dateInvalid": "Enter a valid date",
+    "configInvalid": "Invalid configuration",
+    "maxOptions": "Maximum {max} options",
+    "addFieldFailed": "The field could not be added"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Access your forms in Formly.",
+      "email": "Email",
+      "emailPlaceholder": "you@email.com",
+      "password": "Password",
+      "submit": "Sign in",
+      "pending": "Signing in...",
+      "noAccount": "Don't have an account?",
+      "registerLink": "Sign up"
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "Start building forms with Formly.",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@email.com",
+      "password": "Password",
+      "submit": "Create account",
+      "pending": "Creating account...",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Sign in"
+    },
+    "logout": "Sign out",
+    "errors": {
+      "invalidCredentials": "Incorrect email or password",
+      "userExists": "An account with that email already exists",
+      "generic": "The request could not be completed"
+    }
+  },
+  "forms": {
+    "list": {
+      "title": "My forms",
+      "new": "New form",
+      "loading": "Loading forms...",
+      "empty": "You don't have any forms yet.",
+      "createFirst": "Create your first form",
+      "responses": "{count, plural, one {# response} other {# responses}}",
+      "updated": "Updated {date}"
+    },
+    "status": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published",
+      "CLOSED": "Closed"
+    },
+    "actions": {
+      "publish": "Publish",
+      "close": "Close responses",
+      "reopen": "Reopen"
+    },
+    "details": {
+      "title": "Title",
+      "titlePlaceholder": "Customer registration",
+      "description": "Description (optional)",
+      "descriptionPlaceholder": "Explain what this form is for",
+      "saved": "Changes saved",
+      "save": "Save changes",
+      "saving": "Saving...",
+      "create": "Create form"
+    },
+    "new": {
+      "back": "← Back to my forms",
+      "title": "New form"
+    },
+    "settings": {
+      "back": "← Back to my forms",
+      "fields": {
+        "title": "Fields",
+        "count": "{count, plural, one {# field} other {# fields}}",
+        "openBuilder": "Open builder"
+      },
+      "responses": {
+        "title": "Responses",
+        "count": "{count, plural, one {# response} other {# responses}}",
+        "view": "View responses",
+        "stats": "Statistics"
+      },
+      "statusTitle": "Status",
+      "appearanceTitle": "Appearance",
+      "generalTitle": "General information",
+      "dangerTitle": "Danger zone",
+      "loading": "Loading..."
+    },
+    "delete": {
+      "button": "Delete form",
+      "warning": "The form and all its responses will be deleted. This action cannot be undone.",
+      "confirm": "Yes, delete",
+      "pending": "Deleting...",
+      "cancel": "Cancel"
+    },
+    "theme": {
+      "group": "Primary color",
+      "custom": "Custom",
+      "preview": "This is how the button will look",
+      "save": "Save color",
+      "saving": "Saving...",
+      "saved": "Color saved",
+      "presets": {
+        "indigo": "Indigo",
+        "blue": "Blue",
+        "green": "Green",
+        "red": "Red",
+        "orange": "Orange",
+        "pink": "Pink",
+        "graphite": "Graphite"
+      }
+    },
+    "errors": {
+      "notFound": "Form not found",
+      "slug": "A unique link could not be generated",
+      "transition": "That status change is not allowed",
+      "noFields": "Add at least one field before publishing",
+      "statusChanged": "The status changed, reload the page"
+    }
+  },
+  "fields": {
+    "types": {
+      "SHORT_TEXT": {
+        "label": "Short text",
+        "description": "First name, last name, etc.",
+        "defaultLabel": "Short text question"
+      },
+      "LONG_TEXT": {
+        "label": "Long text",
+        "description": "Comments and descriptions",
+        "defaultLabel": "Long text question"
+      },
+      "EMAIL": {
+        "label": "Email",
+        "description": "Checks that it is an email",
+        "defaultLabel": "Email"
+      },
+      "NUMBER": {
+        "label": "Number",
+        "description": "Numeric values",
+        "defaultLabel": "Number question"
+      },
+      "SINGLE_CHOICE": {
+        "label": "Single choice",
+        "description": "One option among several",
+        "defaultLabel": "Select an option"
+      },
+      "MULTIPLE_CHOICE": {
+        "label": "Multiple choice",
+        "description": "One or more options",
+        "defaultLabel": "Select all that apply"
+      },
+      "DROPDOWN": {
+        "label": "Dropdown",
+        "description": "One option in a list",
+        "defaultLabel": "Choose from the list"
+      },
+      "DATE": {
+        "label": "Date",
+        "description": "Date picker",
+        "defaultLabel": "Date"
+      }
+    },
+    "defaultOption": "Option {number}",
+    "errors": {
+      "formNotFound": "Form not found",
+      "fieldNotFound": "Field not found",
+      "limit": "A form supports up to {max} fields",
+      "order": "The field order is not valid"
+    },
+    "selectPlaceholder": "Select an option"
+  },
+  "builder": {
+    "loading": "Loading builder...",
+    "toolbar": {
+      "back": "← Form settings",
+      "saving": "Saving...",
+      "saved": "Changes saved",
+      "edit": "Edit",
+      "preview": "Preview"
+    },
+    "palette": {
+      "title": "Add field",
+      "full": "You reached the maximum of {max} fields."
+    },
+    "canvas": {
+      "emptyTitle": "Your form has no fields",
+      "emptyHint": "Choose a field type to add your first question."
+    },
+    "card": {
+      "untitled": "Untitled question",
+      "reorder": "Reorder {label}"
+    },
+    "panel": {
+      "title": "Properties",
+      "empty": "Select a field to edit its question and settings.",
+      "creating": "Creating field...",
+      "type": "Type: {type}",
+      "question": "Question",
+      "description": "Description (optional)",
+      "required": "Required field",
+      "removeWarning": "If the field already has responses, it will be archived and no longer shown in the form.",
+      "removeConfirm": "Yes, delete",
+      "cancel": "Cancel",
+      "remove": "Delete field"
+    },
+    "config": {
+      "placeholder": "Example text",
+      "maxLength": "Maximum characters",
+      "min": "Minimum value",
+      "max": "Maximum value",
+      "integer": "Whole numbers only"
+    },
+    "options": {
+      "title": "Options",
+      "option": "Option {number}",
+      "remove": "Remove option {number}",
+      "add": "Add option"
+    },
+    "preview": {
+      "empty": "Add fields to see how your form will look.",
+      "valid": "Preview: the answers are valid. Nothing is saved.",
+      "submit": "Submit"
+    }
+  },
+  "submissions": {
+    "public": {
+      "thanksTitle": "Thank you!",
+      "thanksBody": "Your response to “{title}” was sent.",
+      "honeypotLabel": "Do not fill in this field",
+      "submit": "Submit",
+      "pending": "Submitting...",
+      "closed": "This form is no longer accepting responses."
+    },
+    "list": {
+      "title": "Responses",
+      "back": "← Form settings",
+      "empty": "There are no responses yet.",
+      "noAnswers": "No answers"
+    },
+    "detail": {
+      "back": "← Back to responses",
+      "title": "Response",
+      "sentAt": "Sent on {date}",
+      "noValues": "This response has no values."
+    },
+    "errors": {
+      "tooLong": "The responses are too long",
+      "notFound": "Form not found",
+      "closed": "This form is no longer accepting responses"
+    }
+  },
+  "analytics": {
+    "title": "Statistics",
+    "back": "← Form settings",
+    "downloadCsv": "Download CSV",
+    "total": "Total responses",
+    "daily": "Responses per day",
+    "dailyLabel": "Responses per day over the last {days} days: {total} in total",
+    "choices": "Choice questions",
+    "noChoices": "This form has no choice questions.",
+    "answered": "{count, plural, one {# response} other {# responses}}",
+    "distributionLabel": "Response distribution. {summary}",
+    "tooltipSeries": "Responses",
+    "csv": {
+      "id": "ID",
+      "submittedAt": "Submitted at"
+    }
+  }
+}

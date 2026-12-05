@@ -1,4 +1,4 @@
-import { formStatusLabels } from "../status";
+import { useTranslations } from "next-intl";
 import type { FormStatus } from "../types";
 
 const statusClassNames: Record<FormStatus, string> = {
@@ -8,11 +8,13 @@ const statusClassNames: Record<FormStatus, string> = {
 };
 
 export function StatusBadge({ status }: { status: FormStatus }) {
+  const t = useTranslations("forms.status");
+
   return (
     <span
       className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${statusClassNames[status]}`}
     >
-      {formStatusLabels[status]}
+      {t(status)}
     </span>
   );
 }

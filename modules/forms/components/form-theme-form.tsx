@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { updateFormThemeAction } from "../actions";
 import { getThemeStyle, primaryButtonStyle, THEME_PRESETS } from "../theme";
@@ -12,6 +13,7 @@ type FormThemeFormProps = {
 };
 
 export function FormThemeForm({ formId, initialTheme }: FormThemeFormProps) {
+  const t = useTranslations("forms.theme");
   const [primaryColor, setPrimaryColor] = useState(initialTheme.primaryColor);
   const [serverError, setServerError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -37,12 +39,12 @@ export function FormThemeForm({ formId, initialTheme }: FormThemeFormProps) {
 
   return (
     <div className="flex flex-col gap-4" style={getThemeStyle({ primaryColor })}>
-      <div role="group" aria-label="Color principal" className="flex flex-wrap items-center gap-2">
+      <div role="group" aria-label={t("group")} className="flex flex-wrap items-center gap-2">
         {THEME_PRESETS.map((preset) => (
           <button
             key={preset.color}
             type="button"
-            aria-label={preset.name}
+            aria-label={t(`presets.${preset.id}`)}
             aria-pressed={primaryColor === preset.color}
             onClick={() => chooseColor(preset.color)}
             style={{ backgroundColor: preset.color }}
@@ -54,7 +56,7 @@ export function FormThemeForm({ formId, initialTheme }: FormThemeFormProps) {
           />
         ))}
         <label className="ml-2 flex items-center gap-2 text-sm">
-          Personalizado
+          {t("custom")}
           <input
             type="color"
             value={primaryColor}
@@ -68,10 +70,10 @@ export function FormThemeForm({ formId, initialTheme }: FormThemeFormProps) {
           className="inline-flex h-10 items-center rounded-md px-4 text-sm font-medium"
           style={primaryButtonStyle}
         >
-          Así se verá el botón
+          {t("preview")}
         </span>
         <Button onClick={handleSave} disabled={isPending}>
-          {isPending ? "Guardando..." : "Guardar color"}
+          {isPending ? t("saving") : t("save")}
         </Button>
       </div>
       {serverError ? (
@@ -81,7 +83,7 @@ export function FormThemeForm({ formId, initialTheme }: FormThemeFormProps) {
       ) : null}
       {saved ? (
         <p role="status" className="text-sm text-green-700 dark:text-green-400">
-          Color guardado
+          {t("saved")}
         </p>
       ) : null}
     </div>

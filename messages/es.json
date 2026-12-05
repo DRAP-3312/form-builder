@@ -1,0 +1,321 @@
+{
+  "common": {
+    "appName": "Formly",
+    "loading": "Cargando...",
+    "invalidData": "Los datos no son válidos",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "close": "Cerrar",
+    "back": "Volver",
+    "unauthorized": "No autorizado"
+  },
+  "settings": {
+    "title": "Configuración",
+    "link": "Configuración",
+    "theme": {
+      "legend": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Sistema"
+    },
+    "language": {
+      "legend": "Idioma",
+      "es": "Español",
+      "en": "English"
+    }
+  },
+  "validation": {
+    "emailInvalid": "Ingresa un correo válido",
+    "passwordRequired": "Ingresa tu contraseña",
+    "nameRequired": "Ingresa tu nombre",
+    "maxLength": "Máximo {max} caracteres",
+    "minLength": "Mínimo {min} caracteres",
+    "titleRequired": "Ingresa un título",
+    "colorInvalid": "Elige un color válido",
+    "labelRequired": "Ingresa la pregunta",
+    "minGreaterThanMax": "El mínimo no puede ser mayor que el máximo",
+    "optionEmpty": "La opción no puede estar vacía",
+    "optionsRequired": "Agrega al menos una opción",
+    "optionsDuplicated": "Las opciones no pueden repetirse",
+    "required": "Este campo es obligatorio",
+    "numberInvalid": "Ingresa un número válido",
+    "integerRequired": "Ingresa un número entero",
+    "minValue": "El valor mínimo es {min}",
+    "maxValue": "El valor máximo es {max}",
+    "choiceInvalid": "Selecciona una opción válida",
+    "choicesInvalid": "Selecciona opciones válidas",
+    "textInvalid": "Ingresa un texto válido",
+    "emailTooLong": "El correo es demasiado largo",
+    "dateInvalid": "Ingresa una fecha válida",
+    "configInvalid": "Configuración no válida",
+    "maxOptions": "Máximo {max} opciones",
+    "addFieldFailed": "No se pudo agregar el campo"
+  },
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Accede a tus formularios en Formly.",
+      "email": "Correo",
+      "emailPlaceholder": "tu@correo.com",
+      "password": "Contraseña",
+      "submit": "Iniciar sesión",
+      "pending": "Ingresando...",
+      "noAccount": "¿No tienes cuenta?",
+      "registerLink": "Regístrate"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "subtitle": "Empieza a crear formularios con Formly.",
+      "name": "Nombre",
+      "namePlaceholder": "Tu nombre",
+      "email": "Correo",
+      "emailPlaceholder": "tu@correo.com",
+      "password": "Contraseña",
+      "submit": "Crear cuenta",
+      "pending": "Creando cuenta...",
+      "hasAccount": "¿Ya tienes cuenta?",
+      "loginLink": "Inicia sesión"
+    },
+    "logout": "Cerrar sesión",
+    "errors": {
+      "invalidCredentials": "Correo o contraseña incorrectos",
+      "userExists": "Ya existe una cuenta con ese correo",
+      "generic": "No se pudo completar la solicitud"
+    }
+  },
+  "forms": {
+    "list": {
+      "title": "Mis formularios",
+      "new": "Nuevo formulario",
+      "loading": "Cargando formularios...",
+      "empty": "Todavía no tienes formularios.",
+      "createFirst": "Crear tu primer formulario",
+      "responses": "{count, plural, one {# respuesta} other {# respuestas}}",
+      "updated": "Actualizado {date}"
+    },
+    "status": {
+      "DRAFT": "Borrador",
+      "PUBLISHED": "Publicado",
+      "CLOSED": "Cerrado"
+    },
+    "actions": {
+      "publish": "Publicar",
+      "close": "Cerrar respuestas",
+      "reopen": "Reabrir"
+    },
+    "details": {
+      "title": "Título",
+      "titlePlaceholder": "Registro de clientes",
+      "description": "Descripción (opcional)",
+      "descriptionPlaceholder": "Explica para qué sirve este formulario",
+      "saved": "Cambios guardados",
+      "save": "Guardar cambios",
+      "saving": "Guardando...",
+      "create": "Crear formulario"
+    },
+    "new": {
+      "back": "← Volver a mis formularios",
+      "title": "Nuevo formulario"
+    },
+    "settings": {
+      "back": "← Volver a mis formularios",
+      "fields": {
+        "title": "Campos",
+        "count": "{count, plural, one {# campo} other {# campos}}",
+        "openBuilder": "Abrir constructor"
+      },
+      "responses": {
+        "title": "Respuestas",
+        "count": "{count, plural, one {# respuesta} other {# respuestas}}",
+        "view": "Ver respuestas",
+        "stats": "Estadísticas"
+      },
+      "statusTitle": "Estado",
+      "appearanceTitle": "Apariencia",
+      "generalTitle": "Información general",
+      "dangerTitle": "Zona de peligro",
+      "loading": "Cargando..."
+    },
+    "delete": {
+      "button": "Eliminar formulario",
+      "warning": "Se eliminarán el formulario y todas sus respuestas. Esta acción no se puede deshacer.",
+      "confirm": "Sí, eliminar",
+      "pending": "Eliminando...",
+      "cancel": "Cancelar"
+    },
+    "theme": {
+      "group": "Color principal",
+      "custom": "Personalizado",
+      "preview": "Así se verá el botón",
+      "save": "Guardar color",
+      "saving": "Guardando...",
+      "saved": "Color guardado",
+      "presets": {
+        "indigo": "Índigo",
+        "blue": "Azul",
+        "green": "Verde",
+        "red": "Rojo",
+        "orange": "Naranja",
+        "pink": "Rosa",
+        "graphite": "Grafito"
+      }
+    },
+    "errors": {
+      "notFound": "Formulario no encontrado",
+      "slug": "No se pudo generar un enlace único",
+      "transition": "Ese cambio de estado no está permitido",
+      "noFields": "Agrega al menos un campo antes de publicar",
+      "statusChanged": "El estado cambió, recarga la página"
+    }
+  },
+  "fields": {
+    "types": {
+      "SHORT_TEXT": {
+        "label": "Texto corto",
+        "description": "Nombre, apellido, etc.",
+        "defaultLabel": "Pregunta de texto corto"
+      },
+      "LONG_TEXT": {
+        "label": "Texto largo",
+        "description": "Comentarios y descripciones",
+        "defaultLabel": "Pregunta de texto largo"
+      },
+      "EMAIL": {
+        "label": "Correo electrónico",
+        "description": "Valida que sea un correo",
+        "defaultLabel": "Correo electrónico"
+      },
+      "NUMBER": {
+        "label": "Número",
+        "description": "Valores numéricos",
+        "defaultLabel": "Pregunta numérica"
+      },
+      "SINGLE_CHOICE": {
+        "label": "Selección única",
+        "description": "Una opción entre varias",
+        "defaultLabel": "Selecciona una opción"
+      },
+      "MULTIPLE_CHOICE": {
+        "label": "Selección múltiple",
+        "description": "Una o más opciones",
+        "defaultLabel": "Selecciona las opciones que apliquen"
+      },
+      "DROPDOWN": {
+        "label": "Lista desplegable",
+        "description": "Una opción en una lista",
+        "defaultLabel": "Elige de la lista"
+      },
+      "DATE": {
+        "label": "Fecha",
+        "description": "Selector de fecha",
+        "defaultLabel": "Fecha"
+      }
+    },
+    "defaultOption": "Opción {number}",
+    "errors": {
+      "formNotFound": "Formulario no encontrado",
+      "fieldNotFound": "Campo no encontrado",
+      "limit": "Un formulario admite hasta {max} campos",
+      "order": "El orden de los campos no es válido"
+    },
+    "selectPlaceholder": "Selecciona una opción"
+  },
+  "builder": {
+    "loading": "Cargando constructor...",
+    "toolbar": {
+      "back": "← Configuración del formulario",
+      "saving": "Guardando...",
+      "saved": "Cambios guardados",
+      "edit": "Editar",
+      "preview": "Vista previa"
+    },
+    "palette": {
+      "title": "Agregar campo",
+      "full": "Alcanzaste el máximo de {max} campos."
+    },
+    "canvas": {
+      "emptyTitle": "Tu formulario no tiene campos",
+      "emptyHint": "Elige un tipo de campo para agregar tu primera pregunta."
+    },
+    "card": {
+      "untitled": "Pregunta sin título",
+      "reorder": "Reordenar {label}"
+    },
+    "panel": {
+      "title": "Propiedades",
+      "empty": "Selecciona un campo para editar su pregunta y su configuración.",
+      "creating": "Creando campo...",
+      "type": "Tipo: {type}",
+      "question": "Pregunta",
+      "description": "Descripción (opcional)",
+      "required": "Campo obligatorio",
+      "removeWarning": "Si el campo ya tiene respuestas, se archivará y dejará de mostrarse en el formulario.",
+      "removeConfirm": "Sí, eliminar",
+      "cancel": "Cancelar",
+      "remove": "Eliminar campo"
+    },
+    "config": {
+      "placeholder": "Texto de ejemplo",
+      "maxLength": "Máximo de caracteres",
+      "min": "Valor mínimo",
+      "max": "Valor máximo",
+      "integer": "Solo números enteros"
+    },
+    "options": {
+      "title": "Opciones",
+      "option": "Opción {number}",
+      "remove": "Quitar opción {number}",
+      "add": "Agregar opción"
+    },
+    "preview": {
+      "empty": "Agrega campos para ver cómo se verá tu formulario.",
+      "valid": "Vista previa: las respuestas son válidas. No se guarda nada.",
+      "submit": "Enviar"
+    }
+  },
+  "submissions": {
+    "public": {
+      "thanksTitle": "¡Gracias!",
+      "thanksBody": "Tu respuesta a «{title}» fue enviada.",
+      "honeypotLabel": "No completes este campo",
+      "submit": "Enviar",
+      "pending": "Enviando...",
+      "closed": "Este formulario ya no acepta respuestas."
+    },
+    "list": {
+      "title": "Respuestas",
+      "back": "← Configuración del formulario",
+      "empty": "Todavía no hay respuestas.",
+      "noAnswers": "Sin respuestas"
+    },
+    "detail": {
+      "back": "← Volver a las respuestas",
+      "title": "Respuesta",
+      "sentAt": "Enviada el {date}",
+      "noValues": "Esta respuesta no tiene valores."
+    },
+    "errors": {
+      "tooLong": "Las respuestas son demasiado largas",
+      "notFound": "Formulario no encontrado",
+      "closed": "Este formulario ya no acepta respuestas"
+    }
+  },
+  "analytics": {
+    "title": "Estadísticas",
+    "back": "← Configuración del formulario",
+    "downloadCsv": "Descargar CSV",
+    "total": "Total de respuestas",
+    "daily": "Respuestas por día",
+    "dailyLabel": "Respuestas por día en los últimos {days} días: {total} en total",
+    "choices": "Preguntas de selección",
+    "noChoices": "Este formulario no tiene preguntas de selección.",
+    "answered": "{count, plural, one {# respuesta} other {# respuestas}}",
+    "distributionLabel": "Distribución de respuestas. {summary}",
+    "tooltipSeries": "Respuestas",
+    "csv": {
+      "id": "ID",
+      "submittedAt": "Fecha de envío"
+    }
+  }
+}

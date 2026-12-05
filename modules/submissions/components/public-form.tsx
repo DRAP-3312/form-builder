@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useTransition, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { useValidationTranslator } from "@/i18n/use-validation-translator";
 import { FORM_ERROR_KEY, validateSubmission } from "@/modules/fields/answer-schema";
 import { FieldRenderer, type FieldInputValue } from "@/modules/fields/components/field-renderer";
 import type { FormFieldDTO } from "@/modules/fields/types";
@@ -18,6 +20,8 @@ type PublicFormProps = {
 };
 
 export function PublicForm({ slug, title, description, fields, theme }: PublicFormProps) {
+  const t = useTranslations("submissions.public");
+  const translateValidation = useValidationTranslator();
   const [values, setValues] = useState<Record<string, FieldInputValue>>({});
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -51,9 +55,9 @@ export function PublicForm({ slug, title, description, fields, theme }: PublicFo
   if (submitted) {
     return (
       <div className="flex flex-col gap-2 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">¡Gracias!</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("thanksTitle")}</h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Tu respuesta a «{title}» fue enviada.
+          {t("thanksBody", { title })}
         </p>
       </div>
     );
@@ -84,7 +88,7 @@ export function PublicForm({ slug, title, description, fields, theme }: PublicFo
       ))}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label>
-          No completes este campo
+          {t("honeypotLabel")}
           <input
             type="text"
             name="website"
@@ -97,12 +101,12 @@ export function PublicForm({ slug, title, description, fields, theme }: PublicFo
       </div>
       {formMessage ? (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-          {formMessage}
+          {translateValidation(formMessage)}
         </p>
       ) : null}
       <div>
         <Button type="submit" disabled={isPending} style={primaryButtonStyle}>
-          {isPending ? "Enviando..." : "Enviar"}
+          {isPending ? t("pending") : t("submit")}
         </Button>
       </div>
     </form>

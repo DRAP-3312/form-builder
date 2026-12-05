@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { FORM_ERROR_KEY, validateSubmission } from "@/modules/fields/answer-schema";
 import { makeField } from "./helpers";
 
-const REQUIRED_MESSAGE = "Este campo es obligatorio";
+const REQUIRED_MESSAGE = "required";
 
 describe("text fields", () => {
   it("rejects an empty required value", () => {
@@ -36,7 +36,7 @@ describe("text fields", () => {
   it("enforces the configured max length", () => {
     const field = makeField("SHORT_TEXT", { maxLength: 3 });
     const result = validateSubmission([field], { "field-1": "abcd" });
-    expect(result).toEqual({ success: false, errors: { "field-1": "Máximo 3 caracteres" } });
+    expect(result).toEqual({ success: false, errors: { "field-1": "maxLength?max=3" } });
   });
 
   it("enforces the default max length of short text", () => {
@@ -66,7 +66,7 @@ describe("email field", () => {
     const result = validateSubmission([field], { "field-1": "not-an-email" });
     expect(result).toEqual({
       success: false,
-      errors: { "field-1": "Ingresa un correo válido" },
+      errors: { "field-1": "emailInvalid" },
     });
   });
 });
@@ -93,7 +93,7 @@ describe("number field", () => {
     const result = validateSubmission([field], { "field-1": "abc" });
     expect(result).toEqual({
       success: false,
-      errors: { "field-1": "Ingresa un número válido" },
+      errors: { "field-1": "numberInvalid" },
     });
   });
 
@@ -133,7 +133,7 @@ describe("choice fields", () => {
     const result = validateSubmission([field], { "field-1": "Negro" });
     expect(result).toEqual({
       success: false,
-      errors: { "field-1": "Selecciona una opción válida" },
+      errors: { "field-1": "choiceInvalid" },
     });
   });
 
@@ -186,7 +186,7 @@ describe("date field", () => {
     const result = validateSubmission([field], { "field-1": "2026-13-40" });
     expect(result).toEqual({
       success: false,
-      errors: { "field-1": "Ingresa una fecha válida" },
+      errors: { "field-1": "dateInvalid" },
     });
   });
 });

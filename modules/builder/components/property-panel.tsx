@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { fieldTypeDefinitions } from "@/modules/fields/registry";
+import { useValidationTranslator } from "@/i18n/use-validation-translator";
 import type { FormFieldDTO } from "@/modules/fields/types";
 import { useBuilderStore } from "../store-context";
 import { ConfigEditor } from "./config-editor";
 
 export function PropertyPanel() {
+  const t = useTranslations("builder.panel");
   const field = useBuilderStore((state) =>
     state.fields.find((item) => item.id === state.selectedFieldId),
   );
@@ -23,17 +25,17 @@ export function PropertyPanel() {
         id="properties-title"
         className="text-sm font-semibold uppercase tracking-wide text-zinc-500"
       >
-        Propiedades
+        {t("title")}
       </h2>
       {isAdding ? (
         <p role="status" className="text-sm text-zinc-600 dark:text-zinc-400">
-          Creando campo...
+          {t("creating")}
         </p>
       ) : field ? (
         <FieldSettings key={field.id} field={field} />
       ) : (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Selecciona un campo para editar su pregunta y su configuración.
+          {t("empty")}
         </p>
       )}
     </section>
@@ -41,6 +43,9 @@ export function PropertyPanel() {
 }
 
 function FieldSettings({ field }: { field: FormFieldDTO }) {
+  const t = useTranslations("builder.panel");
+  const fieldTypes = useTranslations("fields.types");
+  const translateValidation = useValidationTranslator();
   const updateField = useBuilderStore((state) => state.updateField);
   const removeField = useBuilderStore((state) => state.removeField);
   const fieldError = useBuilderStore((state) => state.fieldErrors[field.id]);
@@ -49,16 +54,16 @@ function FieldSettings({ field }: { field: FormFieldDTO }) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-zinc-600 dark:text-zinc-400">
-        Tipo: {fieldTypeDefinitions[field.type].label}
+        {t("type", { type: fieldTypes(`${field.type}.label`) })}
       </p>
-      <Field label="Pregunta" htmlFor={`label-${field.id}`}>
+      <Field label={t("question")} htmlFor={`label-${field.id}`}>
         <Input
           id={`label-${field.id}`}
           value={field.label}
           onChange={(event) => updateField(field.id, { label: event.target.value })}
         />
       </Field>
-      <Field label="Descripción (opcional)" htmlFor={`description-${field.id}`}>
+      <Field label={t("description")} htmlFor={`description-${field.id}`}>
         <Textarea
           id={`description-${field.id}`}
           className="min-h-16"
@@ -73,34 +78,33 @@ function FieldSettings({ field }: { field: FormFieldDTO }) {
           onChange={(event) => updateField(field.id, { required: event.target.checked })}
           className="size-4 accent-foreground"
         />
-        Campo obligatorio
+        {t("required")}
       </label>
       <ConfigEditor field={field} onChange={(config) => updateField(field.id, { config })} />
       {fieldError ? (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-          {fieldError}
+          {translateValidation(fieldError)}
         </p>
       ) : null}
       <div className="flex flex-col gap-2 border-t border-zinc-200 pt-4 dark:border-zinc-800">
         {confirmingRemoval ? (
           <>
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
-              Si el campo ya tiene respuestas, se archivará y dejará de mostrarse en el
-              formulario.
+              {t("removeWarning")}
             </p>
             <div className="flex gap-2">
               <Button variant="danger" onClick={() => void removeField(field.id)}>
-                Sí, eliminar
+                {t("removeConfirm")}
               </Button>
               <Button variant="ghost" onClick={() => setConfirmingRemoval(false)}>
-                Cancelar
+                {t("cancel")}
               </Button>
             </div>
           </>
         ) : (
           <div>
             <Button variant="ghost" onClick={() => setConfirmingRemoval(true)}>
-              Eliminar campo
+              {t("remove")}
             </Button>
           </div>
         )}

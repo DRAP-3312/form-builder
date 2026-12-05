@@ -2,11 +2,13 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { fieldTypeDefinitions } from "@/modules/fields/registry";
+import { useTranslations } from "next-intl";
 import type { FormFieldDTO } from "@/modules/fields/types";
 import { useBuilderStore } from "../store-context";
 
 export function SortableFieldCard({ field }: { field: FormFieldDTO }) {
+  const t = useTranslations("builder.card");
+  const fieldTypes = useTranslations("fields.types");
   const isSelected = useBuilderStore((state) => state.selectedFieldId === field.id);
   const hasError = useBuilderStore((state) => Boolean(state.fieldErrors[field.id]));
   const selectField = useBuilderStore((state) => state.selectField);
@@ -39,7 +41,7 @@ export function SortableFieldCard({ field }: { field: FormFieldDTO }) {
         <button
           type="button"
           ref={setActivatorNodeRef}
-          aria-label={`Reordenar ${field.label}`}
+          aria-label={t("reorder", { label: field.label })}
           className="flex w-9 shrink-0 cursor-grab touch-none items-center justify-center rounded-l-lg text-zinc-400 hover:bg-zinc-100 active:cursor-grabbing dark:hover:bg-zinc-900"
           {...attributes}
           {...listeners}
@@ -53,7 +55,7 @@ export function SortableFieldCard({ field }: { field: FormFieldDTO }) {
           className="flex min-w-0 flex-1 flex-col gap-1 rounded-r-lg px-3 py-3 text-left"
         >
           <span className="truncate text-sm font-medium">
-            {field.label || "Pregunta sin título"}
+            {field.label || t("untitled")}
             {field.required ? (
               <span aria-hidden="true" className="text-red-600 dark:text-red-400">
                 {" "}
@@ -65,7 +67,7 @@ export function SortableFieldCard({ field }: { field: FormFieldDTO }) {
             <span className="truncate text-xs text-zinc-500">{field.description}</span>
           ) : null}
           <span className="text-xs text-zinc-500">
-            {fieldTypeDefinitions[field.type].label}
+            {fieldTypes(`${field.type}.label`)}
           </span>
         </button>
       </div>

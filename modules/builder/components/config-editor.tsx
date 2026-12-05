@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { FormFieldDTO } from "@/modules/fields/types";
@@ -27,9 +28,10 @@ function PlaceholderInput({
   value: string | undefined;
   onChange: (value: string | undefined) => void;
 }) {
+  const t = useTranslations("builder.config");
   const id = `placeholder-${fieldId}`;
   return (
-    <Field label="Texto de ejemplo" htmlFor={id}>
+    <Field label={t("placeholder")} htmlFor={id}>
       <Input
         id={id}
         value={value ?? ""}
@@ -68,6 +70,8 @@ function NumberInput({
 }
 
 export function ConfigEditor({ field, onChange }: ConfigEditorProps) {
+  const t = useTranslations("builder.config");
+
   switch (field.type) {
     case "SHORT_TEXT":
     case "LONG_TEXT":
@@ -81,7 +85,7 @@ export function ConfigEditor({ field, onChange }: ConfigEditorProps) {
           <NumberInput
             fieldId={field.id}
             name="max-length"
-            label="Máximo de caracteres"
+            label={t("maxLength")}
             value={field.config.maxLength}
             onChange={(maxLength) => onChange(compact({ ...field.config, maxLength }))}
           />
@@ -106,14 +110,14 @@ export function ConfigEditor({ field, onChange }: ConfigEditorProps) {
           <NumberInput
             fieldId={field.id}
             name="min"
-            label="Valor mínimo"
+            label={t("min")}
             value={field.config.min}
             onChange={(min) => onChange(compact({ ...field.config, min }))}
           />
           <NumberInput
             fieldId={field.id}
             name="max"
-            label="Valor máximo"
+            label={t("max")}
             value={field.config.max}
             onChange={(max) => onChange(compact({ ...field.config, max }))}
           />
@@ -126,7 +130,7 @@ export function ConfigEditor({ field, onChange }: ConfigEditorProps) {
               }
               className="size-4 accent-foreground"
             />
-            Solo números enteros
+            {t("integer")}
           </label>
         </>
       );

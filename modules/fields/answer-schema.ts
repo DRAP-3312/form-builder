@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { validationMessage } from "@/i18n/validation";
 import type {
   AnswerValue,
   FormFieldDTO,
@@ -7,7 +8,7 @@ import type {
 
 export const FORM_ERROR_KEY = "_form";
 
-const REQUIRED_MESSAGE = "Este campo es obligatorio";
+const REQUIRED_MESSAGE = validationMessage("required");
 const DEFAULT_SHORT_TEXT_LENGTH = 255;
 const DEFAULT_LONG_TEXT_LENGTH = 5000;
 const MAX_EMAIL_LENGTH = 254;
@@ -50,23 +51,23 @@ function finalize(
 
 function buildNumberSchema(field: Extract<FormFieldDTO, { type: "NUMBER" }>) {
   const { min, max, integer } = field.config;
-  let schema = z.number({ error: errorFor("Ingresa un número válido") });
+  let schema = z.number({ error: errorFor(validationMessage("numberInvalid")) });
   if (integer) {
-    schema = schema.int("Ingresa un número entero");
+    schema = schema.int(validationMessage("integerRequired"));
   }
   if (min !== undefined) {
-    schema = schema.min(min, `El valor mínimo es ${min}`);
+    schema = schema.min(min, validationMessage("minValue", { min }));
   }
   if (max !== undefined) {
-    schema = schema.max(max, `El valor máximo es ${max}`);
+    schema = schema.max(max, validationMessage("maxValue", { max }));
   }
   return finalize(schema, field.required, normalizeNumber);
 }
 
 function buildChoiceSchema(options: string[]) {
   return z
-    .string({ error: errorFor("Selecciona una opción válida") })
-    .refine((value) => options.includes(value), "Selecciona una opción válida");
+    .string({ error: errorFor(validationMessage("choiceInvalid")) })
+    .refine((value) => options.includes(value), validationMessage("choiceInvalid"));
 }
 
 function buildMultipleChoiceSchema(options: string[]) {
@@ -74,10 +75,13 @@ function buildMultipleChoiceSchema(options: string[]) {
     .array(
       z
         .string()
-        .refine((value) => options.includes(value), "Selecciona opciones válidas"),
-      { error: errorFor("Selecciona opciones válidas") },
+        .refine((value) => options.includes(value), validationMessage("choicesInvalid")),
+      { error: errorFor(validationMessage("choicesInvalid")) },
     )
-    .refine((values) => new Set(values).size === values.length, "Selecciona opciones válidas");
+    .refine(
+      (values) => new Set(values).size === values.length,
+      validationMessage("choicesInvalid"),
+    );
 }
 
 export function buildFieldSchema(field: FormFieldDTO): z.ZodType {
@@ -85,28 +89,32 @@ export function buildFieldSchema(field: FormFieldDTO): z.ZodType {
     case "SHORT_TEXT":
       return finalize(
         z
-          .string({ error: errorFor("Ingresa un texto válido") })
+          .string({ error: errorFor(validationMessage("textInvalid")) })
           .max(
             field.config.maxLength ?? DEFAULT_SHORT_TEXT_LENGTH,
-            `Máximo ${field.config.maxLength ?? DEFAULT_SHORT_TEXT_LENGTH} caracteres`,
+            validationMessage("maxLength", {
+              max: field.config.maxLength ?? DEFAULT_SHORT_TEXT_LENGTH,
+            }),
           ),
         field.required,
       );
     case "LONG_TEXT":
       return finalize(
         z
-          .string({ error: errorFor("Ingresa un texto válido") })
+          .string({ error: errorFor(validationMessage("textInvalid")) })
           .max(
             field.config.maxLength ?? DEFAULT_LONG_TEXT_LENGTH,
-            `Máximo ${field.config.maxLength ?? DEFAULT_LONG_TEXT_LENGTH} caracteres`,
+            validationMessage("maxLength", {
+              max: field.config.maxLength ?? DEFAULT_LONG_TEXT_LENGTH,
+            }),
           ),
         field.required,
       );
     case "EMAIL":
       return finalize(
         z
-          .email({ error: errorFor("Ingresa un correo válido") })
-          .max(MAX_EMAIL_LENGTH, "El correo es demasiado largo"),
+          .email({ error: errorFor(validationMessage("emailInvalid")) })
+          .max(MAX_EMAIL_LENGTH, validationMessage("emailTooLong")),
         field.required,
       );
     case "NUMBER":
@@ -118,7 +126,7 @@ export function buildFieldSchema(field: FormFieldDTO): z.ZodType {
       return finalize(buildMultipleChoiceSchema(field.config.options), field.required);
     case "DATE":
       return finalize(
-        z.iso.date({ error: errorFor("Ingresa una fecha válida") }),
+        z.iso.date({ error: errorFor(validationMessage("dateInvalid")) }),
         field.required,
       );
   }

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { requireUser } from "@/modules/auth/session";
 import { formDetailsSchema, formIdSchema, formStatusSchema, formThemeSchema } from "./schemas";
 import {
@@ -14,7 +15,10 @@ import {
 } from "./service";
 import type { FormActionResult } from "./types";
 
-const invalidDataResult: FormActionResult = { message: "Los datos no son válidos" };
+async function invalidDataResult(): Promise<FormActionResult> {
+  const t = await getTranslations("common");
+  return { message: t("invalidData") };
+}
 
 function toErrorResult(error: unknown): FormActionResult {
   if (error instanceof FormServiceError) {
@@ -31,7 +35,7 @@ export async function createFormAction(input: unknown): Promise<FormActionResult
   const user = await requireUser();
   const parsed = formDetailsSchema.safeParse(input);
   if (!parsed.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   let formId: string;
@@ -54,7 +58,7 @@ export async function updateFormAction(
   const parsedId = formIdSchema.safeParse(formId);
   const parsed = formDetailsSchema.safeParse(input);
   if (!parsedId.success || !parsed.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   try {
@@ -75,7 +79,7 @@ export async function updateFormThemeAction(
   const parsedId = formIdSchema.safeParse(formId);
   const parsed = formThemeSchema.safeParse(input);
   if (!parsedId.success || !parsed.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   try {
@@ -96,7 +100,7 @@ export async function changeFormStatusAction(
   const parsedId = formIdSchema.safeParse(formId);
   const parsedStatus = formStatusSchema.safeParse(status);
   if (!parsedId.success || !parsedStatus.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   try {
@@ -113,7 +117,7 @@ export async function deleteFormAction(formId: string): Promise<FormActionResult
   const user = await requireUser();
   const parsedId = formIdSchema.safeParse(formId);
   if (!parsedId.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   try {

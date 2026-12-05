@@ -1,4 +1,5 @@
 import "server-only";
+import { getTranslations } from "next-intl/server";
 import { countFields, listActiveFields } from "@/modules/fields/service";
 import { toFormDTO } from "./dto";
 import {
@@ -21,7 +22,15 @@ const MAX_SLUG_ATTEMPTS = 5;
 
 export class FormServiceError extends Error {}
 
-const notFoundError = () => new FormServiceError("Formulario no encontrado");
+async function notFoundError() {
+  const t = await getTranslations("forms.errors");
+  return new FormServiceError(t("notFound"));
+}
+
+async function serviceError(key: "slug" | "transition" | "noFields" | "statusChanged") {
+  const t = await getTranslations("forms.errors");
+  return new FormServiceError(t(key));
+}
 
 async function generateUniqueSlug(title: string) {
   const base = slugify(title);
@@ -36,7 +45,7 @@ async function generateUniqueSlug(title: string) {
     }
   }
 
-  throw new FormServiceError("No se pudo generar un enlace único");
+  throw await serviceError("slug");
 }
 
 export async function listForms(userId: string): Promise<FormDTO[]> {
@@ -72,7 +81,7 @@ export async function getPublicForm(slug: string): Promise<PublicFormDTO | null>
 export async function updateFormTheme(userId: string, formId: string, theme: FormTheme) {
   const updated = await saveFormTheme(formId, userId, theme);
   if (!updated) {
-    throw notFoundError();
+    throw await notFoundError();
   }
 }
 
@@ -100,7 +109,7 @@ export async function updateForm(
     description: input.description || null,
   });
   if (!updated) {
-    throw notFoundError();
+    throw await notFoundError();
   }
 }
 
@@ -111,24 +120,24 @@ export async function changeFormStatus(
 ) {
   const form = await findFormByUser(formId, userId);
   if (!form) {
-    throw notFoundError();
+    throw await notFoundError();
   }
   if (!canTransition(form.status, to)) {
-    throw new FormServiceError("Ese cambio de estado no está permitido");
+    throw await serviceError("transition");
   }
   if (to === "PUBLISHED" && (await countFields(userId, formId)) === 0) {
-    throw new FormServiceError("Agrega al menos un campo antes de publicar");
+    throw await serviceError("noFields");
   }
 
   const updated = await updateFormStatus(formId, userId, form.status, to);
   if (!updated) {
-    throw new FormServiceError("El estado cambió, recarga la página");
+    throw await serviceError("statusChanged");
   }
 }
 
 export async function removeForm(userId: string, formId: string) {
   const deleted = await deleteFormByUser(formId, userId);
   if (!deleted) {
-    throw notFoundError();
+    throw await notFoundError();
   }
 }

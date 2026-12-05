@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { changeFormStatusAction } from "../actions";
 import { formStatusTransitions } from "../status";
@@ -12,6 +13,7 @@ type FormStatusActionsProps = {
 };
 
 export function FormStatusActions({ formId, status }: FormStatusActionsProps) {
+  const t = useTranslations("forms.actions");
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -35,7 +37,7 @@ export function FormStatusActions({ formId, status }: FormStatusActionsProps) {
             disabled={isPending}
             onClick={() => changeStatus(transition.to)}
           >
-            {transition.label}
+            {t(transition.action)}
           </Button>
         ))}
       </div>

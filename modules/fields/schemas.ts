@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { validationMessage } from "@/i18n/validation";
 import { fieldConfigSchemas } from "./config-schemas";
 import { MAX_FIELDS_PER_FORM } from "./registry";
 import type { FieldType } from "./types";
@@ -7,9 +8,9 @@ const baseFieldShape = {
   label: z
     .string()
     .trim()
-    .min(1, "Ingresa la pregunta")
-    .max(200, "Máximo 200 caracteres"),
-  description: z.string().trim().max(500, "Máximo 500 caracteres"),
+    .min(1, validationMessage("labelRequired"))
+    .max(200, validationMessage("maxLength", { max: 200 })),
+  description: z.string().trim().max(500, validationMessage("maxLength", { max: 500 })),
   required: z.boolean(),
 };
 

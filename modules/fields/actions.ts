@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
+import { getValidationTranslator } from "@/i18n/server";
 import { requireUser } from "@/modules/auth/session";
 import { fieldInputSchema, fieldUpdateSchema, idSchema, reorderFieldsSchema } from "./schemas";
 import {
@@ -12,7 +14,10 @@ import {
 } from "./service";
 import type { FieldActionResult } from "./types";
 
-const invalidDataResult: FieldActionResult = { message: "Los datos no son válidos" };
+async function invalidDataResult(): Promise<FieldActionResult> {
+  const t = await getTranslations("common");
+  return { message: t("invalidData") };
+}
 
 function toErrorResult(error: unknown): FieldActionResult {
   if (error instanceof FieldServiceError) {
@@ -33,10 +38,12 @@ export async function createFieldAction(
   const parsedId = idSchema.safeParse(formId);
   const parsed = fieldInputSchema.safeParse(input);
   if (!parsedId.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
   if (!parsed.success) {
-    return { message: parsed.error.issues[0]?.message ?? invalidDataResult.message };
+    const translate = await getValidationTranslator();
+    const issue = parsed.error.issues[0]?.message;
+    return issue ? { message: translate(issue) } : invalidDataResult();
   }
 
   try {
@@ -56,7 +63,7 @@ export async function updateFieldAction(
   const parsedId = idSchema.safeParse(fieldId);
   const parsed = fieldUpdateSchema.safeParse(input);
   if (!parsedId.success || !parsed.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   try {
@@ -72,7 +79,7 @@ export async function removeFieldAction(fieldId: string): Promise<FieldActionRes
   const user = await requireUser();
   const parsedId = idSchema.safeParse(fieldId);
   if (!parsedId.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   try {
@@ -92,7 +99,7 @@ export async function reorderFieldsAction(
   const parsedId = idSchema.safeParse(formId);
   const parsedOrder = reorderFieldsSchema.safeParse(orderedFieldIds);
   if (!parsedId.success || !parsedOrder.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   try {

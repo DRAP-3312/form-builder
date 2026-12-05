@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { loginSchema, registerSchema } from "./schemas";
 import {
   AuthServiceError,
@@ -11,12 +12,15 @@ import {
 } from "./service";
 import type { AuthActionResult } from "./types";
 
-const invalidDataResult: AuthActionResult = { message: "Los datos no son válidos" };
+async function invalidDataResult(): Promise<AuthActionResult> {
+  const t = await getTranslations("common");
+  return { message: t("invalidData") };
+}
 
 export async function registerAction(input: unknown): Promise<AuthActionResult> {
   const parsed = registerSchema.safeParse(input);
   if (!parsed.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   try {
@@ -34,7 +38,7 @@ export async function registerAction(input: unknown): Promise<AuthActionResult> 
 export async function loginAction(input: unknown): Promise<AuthActionResult> {
   const parsed = loginSchema.safeParse(input);
   if (!parsed.success) {
-    return invalidDataResult;
+    return invalidDataResult();
   }
 
   try {

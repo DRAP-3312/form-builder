@@ -1,4 +1,5 @@
 import "server-only";
+import { getTranslations } from "next-intl/server";
 import type { AnswerValue } from "@/modules/fields/types";
 import { listFields } from "@/modules/fields/service";
 import { getForm } from "@/modules/forms/service";
@@ -61,7 +62,8 @@ export async function exportFormCsv(
     findSubmissionsForAnalytics(formId, userId),
   ]);
 
-  const headers = ["ID", "Fecha de envío", ...fields.map((field) => field.label)];
+  const t = await getTranslations("analytics.csv");
+  const headers = [t("id"), t("submittedAt"), ...fields.map((field) => field.label)];
   const rows = submissions.map((submission) => {
     const valuesByField = new Map(
       submission.answers.map((answer) => [answer.fieldId, answer.value as AnswerValue]),

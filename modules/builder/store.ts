@@ -6,9 +6,10 @@ import {
   reorderFieldsAction,
   updateFieldAction,
 } from "@/modules/fields/actions";
-import { fieldTypeDefinitions, getDefaultFieldConfig } from "@/modules/fields/registry";
+import { validationMessage } from "@/i18n/validation";
+import { getDefaultFieldConfig } from "@/modules/fields/registry";
 import type { FieldType, FormFieldDTO } from "@/modules/fields/types";
-import type { BuilderMode, FieldPatch } from "./types";
+import type { BuilderMode, FieldDefaults, FieldPatch } from "./types";
 
 const SAVE_DELAY_MS = 600;
 
@@ -22,7 +23,7 @@ export type BuilderState = {
   dirtyCount: number;
   fieldErrors: Record<string, string>;
   error: string | null;
-  addField: (type: FieldType) => Promise<void>;
+  addField: (type: FieldType, defaults: FieldDefaults) => Promise<void>;
   updateField: (fieldId: string, patch: FieldPatch) => void;
   removeField: (fieldId: string) => Promise<void>;
   moveField: (activeId: string, overId: string) => Promise<void>;
@@ -76,7 +77,7 @@ export function createBuilderStore(formId: string, initialFields: FormFieldDTO[]
         return;
       }
       if (!field.label.trim()) {
-        setFieldError(fieldId, "Ingresa la pregunta");
+        setFieldError(fieldId, validationMessage("labelRequired"));
         return;
       }
 
@@ -102,20 +103,19 @@ export function createBuilderStore(formId: string, initialFields: FormFieldDTO[]
       fieldErrors: {},
       error: null,
 
-      async addField(type) {
+      async addField(type, defaults) {
         if (get().isAdding) {
           return;
         }
         set({ isAdding: true, error: null });
 
-        const definition = fieldTypeDefinitions[type];
         const result = await trackRequest(() =>
           createFieldAction(formId, {
             type,
-            label: definition.defaultLabel,
+            label: defaults.label,
             description: "",
             required: false,
-            config: getDefaultFieldConfig(type),
+            config: getDefaultFieldConfig(type, defaults.options),
           }),
         );
 
@@ -128,7 +128,7 @@ export function createBuilderStore(formId: string, initialFields: FormFieldDTO[]
           }));
           return;
         }
-        set({ isAdding: false, error: result.message ?? "No se pudo agregar el campo" });
+        set({ isAdding: false, error: result.message ?? validationMessage("addFieldFailed") });
       },
 
       updateField(fieldId, patch) {

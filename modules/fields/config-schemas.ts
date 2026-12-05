@@ -1,10 +1,11 @@
 import { z } from "zod";
+import { validationMessage } from "@/i18n/validation";
 
 export const MAX_OPTIONS = 20;
 export const MAX_OPTION_LENGTH = 100;
 export const MAX_TEXT_LENGTH = 5000;
 
-const placeholderSchema = z.string().trim().max(120, "Máximo 120 caracteres").optional();
+const placeholderSchema = z.string().trim().max(120, validationMessage("maxLength", { max: 120 })).optional();
 
 const textConfigSchema = z.object({
   placeholder: placeholderSchema,
@@ -23,7 +24,7 @@ const numberConfigSchema = z
     integer: z.boolean().optional(),
   })
   .refine((config) => config.min === undefined || config.max === undefined || config.min <= config.max, {
-    message: "El mínimo no puede ser mayor que el máximo",
+    message: validationMessage("minGreaterThanMax"),
     path: ["min"],
   });
 
@@ -32,14 +33,14 @@ const optionsSchema = z
     z
       .string()
       .trim()
-      .min(1, "La opción no puede estar vacía")
-      .max(MAX_OPTION_LENGTH, `Máximo ${MAX_OPTION_LENGTH} caracteres`),
+      .min(1, validationMessage("optionEmpty"))
+      .max(MAX_OPTION_LENGTH, validationMessage("maxLength", { max: MAX_OPTION_LENGTH })),
   )
-  .min(1, "Agrega al menos una opción")
-  .max(MAX_OPTIONS, `Máximo ${MAX_OPTIONS} opciones`)
+  .min(1, validationMessage("optionsRequired"))
+  .max(MAX_OPTIONS, validationMessage("maxOptions", { max: MAX_OPTIONS }))
   .refine(
     (options) => new Set(options.map((option) => option.toLowerCase())).size === options.length,
-    "Las opciones no pueden repetirse",
+    validationMessage("optionsDuplicated"),
   );
 
 const choiceConfigSchema = z.object({

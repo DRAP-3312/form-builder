@@ -1,6 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { useValidationTranslator } from "@/i18n/use-validation-translator";
 import type { FormFieldDTO } from "@/modules/fields/types";
 import type { FormTheme } from "@/modules/forms/types";
 import { BuilderStoreProvider, useBuilderStore } from "../store-context";
@@ -37,6 +39,8 @@ export function BuilderApp({ form, initialFields }: BuilderAppProps) {
 }
 
 function ErrorBanner() {
+  const common = useTranslations("common");
+  const translateValidation = useValidationTranslator();
   const error = useBuilderStore((state) => state.error);
   const dismissError = useBuilderStore((state) => state.dismissError);
 
@@ -49,9 +53,9 @@ function ErrorBanner() {
       role="alert"
       className="flex items-center justify-between gap-3 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"
     >
-      <span>{error}</span>
+      <span>{translateValidation(error)}</span>
       <Button variant="ghost" onClick={dismissError}>
-        Cerrar
+        {common("close")}
       </Button>
     </div>
   );

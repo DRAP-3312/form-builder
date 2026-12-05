@@ -1,20 +1,16 @@
 import type { FormStatus } from "./types";
 
-export const formStatusLabels: Record<FormStatus, string> = {
-  DRAFT: "Borrador",
-  PUBLISHED: "Publicado",
-  CLOSED: "Cerrado",
-};
+export type StatusAction = "publish" | "close" | "reopen";
 
 type StatusTransition = {
   to: FormStatus;
-  label: string;
+  action: StatusAction;
 };
 
 export const formStatusTransitions: Record<FormStatus, StatusTransition[]> = {
-  DRAFT: [{ to: "PUBLISHED", label: "Publicar" }],
-  PUBLISHED: [{ to: "CLOSED", label: "Cerrar respuestas" }],
-  CLOSED: [{ to: "PUBLISHED", label: "Reabrir" }],
+  DRAFT: [{ to: "PUBLISHED", action: "publish" }],
+  PUBLISHED: [{ to: "CLOSED", action: "close" }],
+  CLOSED: [{ to: "PUBLISHED", action: "reopen" }],
 };
 
 export function canTransition(from: FormStatus, to: FormStatus) {

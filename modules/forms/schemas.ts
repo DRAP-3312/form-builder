@@ -1,18 +1,19 @@
 import { z } from "zod";
+import { validationMessage } from "@/i18n/validation";
 
 export const formDetailsSchema = z.object({
   title: z
     .string()
     .trim()
-    .min(1, "Ingresa un título")
-    .max(120, "Máximo 120 caracteres"),
-  description: z.string().trim().max(500, "Máximo 500 caracteres"),
+    .min(1, validationMessage("titleRequired"))
+    .max(120, validationMessage("maxLength", { max: 120 })),
+  description: z.string().trim().max(500, validationMessage("maxLength", { max: 500 })),
 });
 
 export const formThemeSchema = z.object({
   primaryColor: z
     .string()
-    .regex(/^#[0-9a-fA-F]{6}$/, "Elige un color válido")
+    .regex(/^#[0-9a-fA-F]{6}$/, validationMessage("colorInvalid"))
     .transform((color) => color.toLowerCase()),
 });
 

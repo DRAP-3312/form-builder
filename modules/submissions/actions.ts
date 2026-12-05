@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { getTranslations } from "next-intl/server";
 import { z } from "zod";
 import { submitPublicForm } from "./service";
 import type { SubmitFormResult } from "./types";
@@ -16,7 +17,8 @@ export async function submitFormAction(
   const parsedSlug = slugSchema.safeParse(slug);
   const parsedHoneypot = honeypotSchema.safeParse(honeypot);
   if (!parsedSlug.success || !parsedHoneypot.success) {
-    return { success: false, message: "Los datos no son válidos" };
+    const t = await getTranslations("common");
+    return { success: false, message: t("invalidData") };
   }
 
   const result = await submitPublicForm(parsedSlug.data, values, parsedHoneypot.data);

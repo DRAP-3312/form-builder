@@ -1,4 +1,5 @@
 import "server-only";
+import { getTranslations } from "next-intl/server";
 import { validateSubmission } from "@/modules/fields/answer-schema";
 import { getPublicForm } from "@/modules/forms/service";
 import { toSubmissionDetailDTO, toSubmissionSummaryDTO } from "./dto";
@@ -20,19 +21,20 @@ export async function submitPublicForm(
   values: unknown,
   honeypot: string,
 ): Promise<SubmitFormResult> {
+  const t = await getTranslations("submissions.errors");
   if (honeypot.trim() !== "") {
     return { success: true };
   }
   if (payloadLength(values) > MAX_PAYLOAD_LENGTH) {
-    return { success: false, message: "Las respuestas son demasiado largas" };
+    return { success: false, message: t("tooLong") };
   }
 
   const form = await getPublicForm(slug);
   if (!form) {
-    return { success: false, message: "Formulario no encontrado" };
+    return { success: false, message: t("notFound") };
   }
   if (form.status !== "PUBLISHED") {
-    return { success: false, message: "Este formulario ya no acepta respuestas" };
+    return { success: false, message: t("closed") };
   }
 
   const validation = validateSubmission(form.fields, values);

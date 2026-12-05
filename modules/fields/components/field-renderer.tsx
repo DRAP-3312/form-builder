@@ -1,8 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { useValidationTranslator } from "@/i18n/use-validation-translator";
 import type { FormFieldDTO } from "../types";
 
 export type FieldInputValue = string | string[];
@@ -16,6 +18,9 @@ type FieldRendererProps = {
 };
 
 export function FieldRenderer({ field, value, onChange, error, disabled }: FieldRendererProps) {
+  const t = useTranslations("fields");
+  const translateValidation = useValidationTranslator();
+  const errorText = translateValidation(error);
   const controlId = `field-${field.id}`;
   const text = typeof value === "string" ? value : "";
   const selected = Array.isArray(value) ? value : [];
@@ -103,7 +108,7 @@ export function FieldRenderer({ field, value, onChange, error, disabled }: Field
             disabled={disabled}
             onChange={(event) => onChange(event.target.value)}
           >
-            <option value="">Selecciona una opción</option>
+            <option value="">{t("selectPlaceholder")}</option>
             {field.config.options.map((option) => (
               <option key={option} value={option}>
                 {option}
@@ -181,9 +186,9 @@ export function FieldRenderer({ field, value, onChange, error, disabled }: Field
           {control}
         </>
       )}
-      {error ? (
+      {errorText ? (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
-          {error}
+          {errorText}
         </p>
       ) : null}
     </div>

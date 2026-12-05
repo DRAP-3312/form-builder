@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,7 @@ export function FormDetailsForm({
   formId,
   defaultValues = emptyValues,
 }: FormDetailsFormProps) {
+  const t = useTranslations("forms.details");
   const [serverError, setServerError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -53,22 +55,22 @@ export function FormDetailsForm({
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-      <Field label="Título" htmlFor="title" error={errors.title?.message}>
+      <Field label={t("title")} htmlFor="title" error={errors.title?.message}>
         <Input
           id="title"
           type="text"
-          placeholder="Registro de clientes"
+          placeholder={t("titlePlaceholder")}
           {...register("title")}
         />
       </Field>
       <Field
-        label="Descripción (opcional)"
+        label={t("description")}
         htmlFor="description"
         error={errors.description?.message}
       >
         <Textarea
           id="description"
-          placeholder="Explica para qué sirve este formulario"
+          placeholder={t("descriptionPlaceholder")}
           {...register("description")}
         />
       </Field>
@@ -79,12 +81,12 @@ export function FormDetailsForm({
       ) : null}
       {saved ? (
         <p role="status" className="text-sm text-green-700 dark:text-green-400">
-          Cambios guardados
+          {t("saved")}
         </p>
       ) : null}
       <div>
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Guardando..." : formId ? "Guardar cambios" : "Crear formulario"}
+          {isPending ? t("saving") : formId ? t("save") : t("create")}
         </Button>
       </div>
     </form>

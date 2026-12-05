@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { validateSubmission } from "@/modules/fields/answer-schema";
 import { FieldRenderer, type FieldInputValue } from "@/modules/fields/components/field-renderer";
@@ -15,6 +16,7 @@ type FormPreviewProps = {
 };
 
 export function FormPreview({ title, description, theme }: FormPreviewProps) {
+  const t = useTranslations("builder.preview");
   const fields = useBuilderStore((state) => state.fields);
   const [values, setValues] = useState<Record<string, FieldInputValue>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -42,7 +44,7 @@ export function FormPreview({ title, description, theme }: FormPreviewProps) {
       </div>
       {fields.length === 0 ? (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Agrega campos para ver cómo se verá tu formulario.
+          {t("empty")}
         </p>
       ) : (
         fields.map((field) => (
@@ -57,12 +59,12 @@ export function FormPreview({ title, description, theme }: FormPreviewProps) {
       )}
       {isValid ? (
         <p role="status" className="text-sm text-green-700 dark:text-green-400">
-          Vista previa: las respuestas son válidas. No se guarda nada.
+          {t("valid")}
         </p>
       ) : null}
       <div>
         <Button type="submit" disabled={fields.length === 0} style={primaryButtonStyle}>
-          Enviar
+          {t("submit")}
         </Button>
       </div>
     </form>

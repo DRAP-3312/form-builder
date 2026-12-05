@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 import {
   closestCenter,
   DndContext,
@@ -19,6 +20,7 @@ import { useBuilderStore } from "../store-context";
 import { SortableFieldCard } from "./sortable-field-card";
 
 export function FieldCanvas() {
+  const t = useTranslations("builder.canvas");
   const fields = useBuilderStore((state) => state.fields);
   const moveField = useBuilderStore((state) => state.moveField);
   const fieldIds = useMemo(() => fields.map((field) => field.id), [fields]);
@@ -37,9 +39,9 @@ export function FieldCanvas() {
   if (fields.length === 0) {
     return (
       <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-zinc-300 px-6 py-16 text-center dark:border-zinc-700">
-        <p className="text-sm font-medium">Tu formulario no tiene campos</p>
+        <p className="text-sm font-medium">{t("emptyTitle")}</p>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Elige un tipo de campo para agregar tu primera pregunta.
+          {t("emptyHint")}
         </p>
       </div>
     );

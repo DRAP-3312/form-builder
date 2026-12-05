@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import { registerSchema } from "../schemas";
 import type { RegisterInput } from "../types";
 
 export function RegisterForm() {
+  const t = useTranslations("auth.register");
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const {
@@ -32,25 +34,25 @@ export function RegisterForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-      <Field label="Nombre" htmlFor="name" error={errors.name?.message}>
+      <Field label={t("name")} htmlFor="name" error={errors.name?.message}>
         <Input
           id="name"
           type="text"
           autoComplete="name"
-          placeholder="Tu nombre"
+          placeholder={t("namePlaceholder")}
           {...register("name")}
         />
       </Field>
-      <Field label="Correo" htmlFor="email" error={errors.email?.message}>
+      <Field label={t("email")} htmlFor="email" error={errors.email?.message}>
         <Input
           id="email"
           type="email"
           autoComplete="email"
-          placeholder="tu@correo.com"
+          placeholder={t("emailPlaceholder")}
           {...register("email")}
         />
       </Field>
-      <Field label="Contraseña" htmlFor="password" error={errors.password?.message}>
+      <Field label={t("password")} htmlFor="password" error={errors.password?.message}>
         <Input
           id="password"
           type="password"
@@ -64,12 +66,12 @@ export function RegisterForm() {
         </p>
       ) : null}
       <Button type="submit" disabled={isPending}>
-        {isPending ? "Creando cuenta..." : "Crear cuenta"}
+        {isPending ? t("pending") : t("submit")}
       </Button>
       <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
-        ¿Ya tienes cuenta?{" "}
+        {t("hasAccount")}{" "}
         <Link href="/login" className="font-medium text-foreground underline">
-          Inicia sesión
+          {t("loginLink")}
         </Link>
       </p>
     </form>

@@ -1,13 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { requireUser } from "@/modules/auth/session";
 import { formatAnswerValue } from "../format";
 import { getSubmission } from "../service";
-
-const dateTimeFormatter = new Intl.DateTimeFormat("es", {
-  dateStyle: "long",
-  timeStyle: "short",
-});
 
 type SubmissionDetailProps = {
   formId: string;
@@ -20,6 +16,8 @@ export async function SubmissionDetail({ formId, submissionId }: SubmissionDetai
   if (!submission) {
     notFound();
   }
+  const t = await getTranslations("submissions.detail");
+  const format = await getFormatter();
 
   return (
     <div className="flex max-w-2xl flex-col gap-6">
@@ -28,16 +26,21 @@ export async function SubmissionDetail({ formId, submissionId }: SubmissionDetai
           href={`/dashboard/forms/${formId}/responses`}
           className="text-sm text-zinc-600 hover:underline dark:text-zinc-400"
         >
-          ← Volver a las respuestas
+          {t("back")}
         </Link>
-        <h1 className="text-2xl font-semibold tracking-tight">Respuesta</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Enviada el {dateTimeFormatter.format(new Date(submission.submittedAt))}
+          {t("sentAt", {
+            date: format.dateTime(new Date(submission.submittedAt), {
+              dateStyle: "long",
+              timeStyle: "short",
+            }),
+          })}
         </p>
       </div>
       {submission.answers.length === 0 ? (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          Esta respuesta no tiene valores.
+          {t("noValues")}
         </p>
       ) : (
         <dl className="flex flex-col gap-4">

@@ -8,3 +8,8 @@ export type FieldPatch = {
   required?: boolean;
   config?: FormFieldDTO["config"];
 };
+
+export type FieldDefaults = {
+  label: string;
+  options: string[];
+};

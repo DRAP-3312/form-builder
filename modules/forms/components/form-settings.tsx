@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { getButtonClassName } from "@/components/ui/button";
 import { requireUser } from "@/modules/auth/session";
 import { countFields } from "@/modules/fields/service";
@@ -17,6 +18,7 @@ export async function FormSettings({ formId }: { formId: string }) {
     notFound();
   }
   const fieldCount = await countFields(user.id, formId);
+  const t = await getTranslations("forms.settings");
 
   return (
     <div className="flex max-w-2xl flex-col gap-8">
@@ -25,7 +27,7 @@ export async function FormSettings({ formId }: { formId: string }) {
           href="/dashboard"
           className="text-sm text-zinc-600 hover:underline dark:text-zinc-400"
         >
-          ← Volver a mis formularios
+          {t("back")}
         </Link>
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-semibold tracking-tight">{form.title}</h1>
@@ -42,53 +44,53 @@ export async function FormSettings({ formId }: { formId: string }) {
       </div>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">Campos</h2>
+        <h2 className="text-lg font-medium">{t("fields.title")}</h2>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          {fieldCount} {fieldCount === 1 ? "campo" : "campos"}
+          {t("fields.count", { count: fieldCount })}
         </p>
         <div>
           <Link
             href={`/dashboard/forms/${form.id}/builder`}
             className={getButtonClassName("primary")}
           >
-            Abrir constructor
+            {t("fields.openBuilder")}
           </Link>
         </div>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">Respuestas</h2>
+        <h2 className="text-lg font-medium">{t("responses.title")}</h2>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          {form.responseCount} {form.responseCount === 1 ? "respuesta" : "respuestas"}
+          {t("responses.count", { count: form.responseCount })}
         </p>
         <div className="flex flex-wrap gap-2">
           <Link
             href={`/dashboard/forms/${form.id}/responses`}
             className={getButtonClassName("ghost")}
           >
-            Ver respuestas
+            {t("responses.view")}
           </Link>
           <Link
             href={`/dashboard/forms/${form.id}/stats`}
             className={getButtonClassName("ghost")}
           >
-            Estadísticas
+            {t("responses.stats")}
           </Link>
         </div>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">Estado</h2>
+        <h2 className="text-lg font-medium">{t("statusTitle")}</h2>
         <FormStatusActions formId={form.id} status={form.status} />
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">Apariencia</h2>
+        <h2 className="text-lg font-medium">{t("appearanceTitle")}</h2>
         <FormThemeForm formId={form.id} initialTheme={form.theme} />
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-lg font-medium">Información general</h2>
+        <h2 className="text-lg font-medium">{t("generalTitle")}</h2>
         <FormDetailsForm
           formId={form.id}
           defaultValues={{ title: form.title, description: form.description ?? "" }}
@@ -96,7 +98,7 @@ export async function FormSettings({ formId }: { formId: string }) {
       </section>
 
       <section className="flex flex-col gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800">
-        <h2 className="text-lg font-medium">Zona de peligro</h2>
+        <h2 className="text-lg font-medium">{t("dangerTitle")}</h2>
         <DeleteFormButton formId={form.id} />
       </section>
     </div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ import { loginSchema } from "../schemas";
 import type { LoginInput } from "../types";
 
 export function LoginForm() {
+  const t = useTranslations("auth.login");
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const {
@@ -32,16 +34,16 @@ export function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate>
-      <Field label="Correo" htmlFor="email" error={errors.email?.message}>
+      <Field label={t("email")} htmlFor="email" error={errors.email?.message}>
         <Input
           id="email"
           type="email"
           autoComplete="email"
-          placeholder="tu@correo.com"
+          placeholder={t("emailPlaceholder")}
           {...register("email")}
         />
       </Field>
-      <Field label="Contraseña" htmlFor="password" error={errors.password?.message}>
+      <Field label={t("password")} htmlFor="password" error={errors.password?.message}>
         <Input
           id="password"
           type="password"
@@ -55,12 +57,12 @@ export function LoginForm() {
         </p>
       ) : null}
       <Button type="submit" disabled={isPending}>
-        {isPending ? "Ingresando..." : "Iniciar sesión"}
+        {isPending ? t("pending") : t("submit")}
       </Button>
       <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
-        ¿No tienes cuenta?{" "}
+        {t("noAccount")}{" "}
         <Link href="/register" className="font-medium text-foreground underline">
-          Regístrate
+          {t("registerLink")}
         </Link>
       </p>
     </form>

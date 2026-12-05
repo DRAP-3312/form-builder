@@ -5,13 +5,13 @@ import type { FormTheme } from "./types";
 export const DEFAULT_PRIMARY_COLOR = "#4f46e5";
 
 export const THEME_PRESETS = [
-  { name: "Índigo", color: "#4f46e5" },
-  { name: "Azul", color: "#2563eb" },
-  { name: "Verde", color: "#15803d" },
-  { name: "Rojo", color: "#dc2626" },
-  { name: "Naranja", color: "#c2410c" },
-  { name: "Rosa", color: "#be185d" },
-  { name: "Grafito", color: "#3f3f46" },
+  { id: "indigo", color: "#4f46e5" },
+  { id: "blue", color: "#2563eb" },
+  { id: "green", color: "#15803d" },
+  { id: "red", color: "#dc2626" },
+  { id: "orange", color: "#c2410c" },
+  { id: "pink", color: "#be185d" },
+  { id: "graphite", color: "#3f3f46" },
 ] as const;
 
 const DARK_TEXT = "#111827";

@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { deleteFormAction } from "../actions";
 
 export function DeleteFormButton({ formId }: { formId: string }) {
+  const t = useTranslations("forms.delete");
   const [confirming, setConfirming] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -23,7 +25,7 @@ export function DeleteFormButton({ formId }: { formId: string }) {
   if (!confirming) {
     return (
       <Button variant="ghost" onClick={() => setConfirming(true)}>
-        Eliminar formulario
+        {t("button")}
       </Button>
     );
   }
@@ -31,15 +33,14 @@ export function DeleteFormButton({ formId }: { formId: string }) {
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm text-zinc-600 dark:text-zinc-400">
-        Se eliminarán el formulario y todas sus respuestas. Esta acción no se puede
-        deshacer.
+        {t("warning")}
       </p>
       <div className="flex gap-2">
         <Button variant="danger" disabled={isPending} onClick={confirmDelete}>
-          {isPending ? "Eliminando..." : "Sí, eliminar"}
+          {isPending ? t("pending") : t("confirm")}
         </Button>
         <Button variant="ghost" disabled={isPending} onClick={() => setConfirming(false)}>
-          Cancelar
+          {t("cancel")}
         </Button>
       </div>
       {serverError ? (

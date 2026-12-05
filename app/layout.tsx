@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
+import { IntlProvider } from "@/components/intl-provider";
+import { themeInitScript } from "@/modules/settings/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -22,8 +25,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full flex flex-col">
+        <Suspense fallback={null}>
+          <IntlProvider>{children}</IntlProvider>
+        </Suspense>
+      </body>
     </html>
   );
 }
