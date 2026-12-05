@@ -1,4 +1,5 @@
 import "server-only";
+import { countFields } from "@/modules/fields/service";
 import { toFormDTO } from "./dto";
 import {
   deleteFormByUser,
@@ -87,6 +88,9 @@ export async function changeFormStatus(
   }
   if (!canTransition(form.status, to)) {
     throw new FormServiceError("Ese cambio de estado no está permitido");
+  }
+  if (to === "PUBLISHED" && (await countFields(userId, formId)) === 0) {
+    throw new FormServiceError("Agrega al menos un campo antes de publicar");
   }
 
   const updated = await updateFormStatus(formId, userId, form.status, to);

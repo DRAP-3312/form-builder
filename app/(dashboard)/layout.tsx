@@ -10,7 +10,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           <UserMenu />
         </Suspense>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-6 py-8">{children}</main>
+      <main className="flex flex-1 flex-col">{children}</main>
     </div>
   );
 }

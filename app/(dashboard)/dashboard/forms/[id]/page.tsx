@@ -1,13 +1,16 @@
 import { Suspense } from "react";
+import { PageContainer } from "@/components/ui/page-container";
 import { FormSettings } from "@/modules/forms/components/form-settings";
 
 export default function FormPage(props: PageProps<"/dashboard/forms/[id]">) {
   return (
-    <Suspense
-      fallback={<p className="text-sm text-zinc-600 dark:text-zinc-400">Cargando...</p>}
-    >
-      <FormSettingsLoader params={props.params} />
-    </Suspense>
+    <PageContainer>
+      <Suspense
+        fallback={<p className="text-sm text-zinc-600 dark:text-zinc-400">Cargando...</p>}
+      >
+        <FormSettingsLoader params={props.params} />
+      </Suspense>
+    </PageContainer>
   );
 }
 

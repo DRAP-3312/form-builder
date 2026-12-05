@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getButtonClassName } from "@/components/ui/button";
 import { requireUser } from "@/modules/auth/session";
+import { countFields } from "@/modules/fields/service";
 import { getForm } from "../service";
 import { DeleteFormButton } from "./delete-form-button";
 import { FormDetailsForm } from "./form-details-form";
@@ -13,6 +15,7 @@ export async function FormSettings({ formId }: { formId: string }) {
   if (!form) {
     notFound();
   }
+  const fieldCount = await countFields(user.id, formId);
 
   return (
     <div className="flex max-w-2xl flex-col gap-8">
@@ -36,6 +39,21 @@ export async function FormSettings({ formId }: { formId: string }) {
           </Link>
         ) : null}
       </div>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-medium">Campos</h2>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          {fieldCount} {fieldCount === 1 ? "campo" : "campos"}
+        </p>
+        <div>
+          <Link
+            href={`/dashboard/forms/${form.id}/builder`}
+            className={getButtonClassName("primary")}
+          >
+            Abrir constructor
+          </Link>
+        </div>
+      </section>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-medium">Estado</h2>

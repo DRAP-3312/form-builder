@@ -42,7 +42,7 @@ export async function createFormAction(input: unknown): Promise<FormActionResult
   }
 
   refreshDashboard();
-  redirect(`/dashboard/forms/${formId}`);
+  redirect(`/dashboard/forms/${formId}/builder`);
 }
 
 export async function updateFormAction(
