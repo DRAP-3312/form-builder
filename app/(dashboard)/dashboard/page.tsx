@@ -1,23 +1,24 @@
+import Link from "next/link";
 import { Suspense } from "react";
-import { requireUser } from "@/modules/auth/session";
+import { getButtonClassName } from "@/components/ui/button";
+import { FormList } from "@/modules/forms/components/form-list";
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-zinc-600 dark:text-zinc-400">Cargando...</p>}>
-      <DashboardContent />
-    </Suspense>
-  );
-}
-
-async function DashboardContent() {
-  const user = await requireUser();
-
-  return (
-    <section className="flex flex-col gap-2">
-      <h1 className="text-2xl font-semibold tracking-tight">Hola, {user.name}</h1>
-      <p className="text-sm text-zinc-600 dark:text-zinc-400">
-        Aquí aparecerán tus formularios.
-      </p>
+    <section className="flex flex-col gap-6">
+      <div className="flex items-center justify-between gap-4">
+        <h1 className="text-2xl font-semibold tracking-tight">Mis formularios</h1>
+        <Link href="/dashboard/forms/new" className={getButtonClassName("primary")}>
+          Nuevo formulario
+        </Link>
+      </div>
+      <Suspense
+        fallback={
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">Cargando formularios...</p>
+        }
+      >
+        <FormList />
+      </Suspense>
     </section>
   );
 }

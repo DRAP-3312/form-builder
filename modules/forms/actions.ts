@@ -1,0 +1,105 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { requireUser } from "@/modules/auth/session";
+import { formDetailsSchema, formIdSchema, formStatusSchema } from "./schemas";
+import {
+  changeFormStatus,
+  createForm,
+  FormServiceError,
+  removeForm,
+  updateForm,
+} from "./service";
+import type { FormActionResult } from "./types";
+
+const invalidDataResult: FormActionResult = { message: "Los datos no son válidos" };
+
+function toErrorResult(error: unknown): FormActionResult {
+  if (error instanceof FormServiceError) {
+    return { message: error.message };
+  }
+  throw error;
+}
+
+function refreshDashboard() {
+  revalidatePath("/dashboard", "layout");
+}
+
+export async function createFormAction(input: unknown): Promise<FormActionResult> {
+  const user = await requireUser();
+  const parsed = formDetailsSchema.safeParse(input);
+  if (!parsed.success) {
+    return invalidDataResult;
+  }
+
+  let formId: string;
+  try {
+    const form = await createForm(user.id, parsed.data);
+    formId = form.id;
+  } catch (error) {
+    return toErrorResult(error);
+  }
+
+  refreshDashboard();
+  redirect(`/dashboard/forms/${formId}`);
+}
+
+export async function updateFormAction(
+  formId: string,
+  input: unknown,
+): Promise<FormActionResult> {
+  const user = await requireUser();
+  const parsedId = formIdSchema.safeParse(formId);
+  const parsed = formDetailsSchema.safeParse(input);
+  if (!parsedId.success || !parsed.success) {
+    return invalidDataResult;
+  }
+
+  try {
+    await updateForm(user.id, parsedId.data, parsed.data);
+  } catch (error) {
+    return toErrorResult(error);
+  }
+
+  refreshDashboard();
+  return {};
+}
+
+export async function changeFormStatusAction(
+  formId: string,
+  status: unknown,
+): Promise<FormActionResult> {
+  const user = await requireUser();
+  const parsedId = formIdSchema.safeParse(formId);
+  const parsedStatus = formStatusSchema.safeParse(status);
+  if (!parsedId.success || !parsedStatus.success) {
+    return invalidDataResult;
+  }
+
+  try {
+    await changeFormStatus(user.id, parsedId.data, parsedStatus.data);
+  } catch (error) {
+    return toErrorResult(error);
+  }
+
+  refreshDashboard();
+  return {};
+}
+
+export async function deleteFormAction(formId: string): Promise<FormActionResult> {
+  const user = await requireUser();
+  const parsedId = formIdSchema.safeParse(formId);
+  if (!parsedId.success) {
+    return invalidDataResult;
+  }
+
+  try {
+    await removeForm(user.id, parsedId.data);
+  } catch (error) {
+    return toErrorResult(error);
+  }
+
+  refreshDashboard();
+  redirect("/dashboard");
+}
