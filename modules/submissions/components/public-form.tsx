@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { FORM_ERROR_KEY, validateSubmission } from "@/modules/fields/answer-schema";
 import { FieldRenderer, type FieldInputValue } from "@/modules/fields/components/field-renderer";
 import type { FormFieldDTO } from "@/modules/fields/types";
+import { getThemeStyle, primaryButtonStyle } from "@/modules/forms/theme";
+import type { FormTheme } from "@/modules/forms/types";
 import { submitFormAction } from "../actions";
 
 type PublicFormProps = {
@@ -12,9 +14,10 @@ type PublicFormProps = {
   title: string;
   description: string | null;
   fields: FormFieldDTO[];
+  theme: FormTheme;
 };
 
-export function PublicForm({ slug, title, description, fields }: PublicFormProps) {
+export function PublicForm({ slug, title, description, fields, theme }: PublicFormProps) {
   const [values, setValues] = useState<Record<string, FieldInputValue>>({});
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -57,7 +60,12 @@ export function PublicForm({ slug, title, description, fields }: PublicFormProps
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="flex flex-col gap-6"
+      style={getThemeStyle(theme)}
+    >
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
         {description ? (
@@ -93,7 +101,7 @@ export function PublicForm({ slug, title, description, fields }: PublicFormProps
         </p>
       ) : null}
       <div>
-        <Button type="submit" disabled={isPending}>
+        <Button type="submit" disabled={isPending} style={primaryButtonStyle}>
           {isPending ? "Enviando..." : "Enviar"}
         </Button>
       </div>

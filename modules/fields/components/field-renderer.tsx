@@ -123,7 +123,7 @@ export function FieldRenderer({ field, value, onChange, error, disabled }: Field
                   checked={text === option}
                   disabled={disabled}
                   onChange={() => onChange(option)}
-                  className="size-4 accent-foreground"
+                  className="size-4 accent-[var(--form-primary,var(--foreground))]"
                 />
                 {option}
               </label>
@@ -147,7 +147,7 @@ export function FieldRenderer({ field, value, onChange, error, disabled }: Field
                         : selected.filter((item) => item !== option),
                     )
                   }
-                  className="size-4 accent-foreground"
+                  className="size-4 accent-[var(--form-primary,var(--foreground))]"
                 />
                 {option}
               </label>

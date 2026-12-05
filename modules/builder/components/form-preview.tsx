@@ -4,14 +4,17 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { validateSubmission } from "@/modules/fields/answer-schema";
 import { FieldRenderer, type FieldInputValue } from "@/modules/fields/components/field-renderer";
+import { getThemeStyle, primaryButtonStyle } from "@/modules/forms/theme";
+import type { FormTheme } from "@/modules/forms/types";
 import { useBuilderStore } from "../store-context";
 
 type FormPreviewProps = {
   title: string;
   description: string | null;
+  theme: FormTheme;
 };
 
-export function FormPreview({ title, description }: FormPreviewProps) {
+export function FormPreview({ title, description, theme }: FormPreviewProps) {
   const fields = useBuilderStore((state) => state.fields);
   const [values, setValues] = useState<Record<string, FieldInputValue>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -28,6 +31,7 @@ export function FormPreview({ title, description }: FormPreviewProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
+      style={getThemeStyle(theme)}
       className="mx-auto flex w-full max-w-xl flex-col gap-6 rounded-lg border border-zinc-200 p-6 dark:border-zinc-800"
     >
       <div className="flex flex-col gap-1">
@@ -57,7 +61,7 @@ export function FormPreview({ title, description }: FormPreviewProps) {
         </p>
       ) : null}
       <div>
-        <Button type="submit" disabled={fields.length === 0}>
+        <Button type="submit" disabled={fields.length === 0} style={primaryButtonStyle}>
           Enviar
         </Button>
       </div>

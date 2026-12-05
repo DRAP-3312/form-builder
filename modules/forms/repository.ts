@@ -1,7 +1,7 @@
 import "server-only";
 import type { Prisma } from "@/lib/generated/prisma/client";
 import { db } from "@/lib/db";
-import type { FormStatus } from "./types";
+import type { FormStatus, FormTheme } from "./types";
 
 const formSelect = {
   id: true,
@@ -9,6 +9,7 @@ const formSelect = {
   description: true,
   slug: true,
   status: true,
+  theme: true,
   updatedAt: true,
   _count: { select: { submissions: true } },
 } satisfies Prisma.FormSelect;
@@ -45,7 +46,7 @@ export function findFormByUser(id: string, userId: string) {
 export function findFormBySlug(slug: string) {
   return db.form.findUnique({
     where: { slug },
-    select: { id: true, title: true, description: true, status: true },
+    select: { id: true, title: true, description: true, status: true, theme: true },
   });
 }
 
@@ -63,6 +64,14 @@ export async function updateFormDetails(
   data: FormDetailsData,
 ) {
   const result = await db.form.updateMany({ where: { id, userId }, data });
+  return result.count > 0;
+}
+
+export async function updateFormTheme(id: string, userId: string, theme: FormTheme) {
+  const result = await db.form.updateMany({
+    where: { id, userId },
+    data: { theme: theme as Prisma.InputJsonValue },
+  });
   return result.count > 0;
 }
 

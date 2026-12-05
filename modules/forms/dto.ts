@@ -1,5 +1,6 @@
 import "server-only";
 import type { FormRecord } from "./repository";
+import { parseFormTheme } from "./theme";
 import type { FormDTO } from "./types";
 
 export function toFormDTO(record: FormRecord): FormDTO {
@@ -9,6 +10,7 @@ export function toFormDTO(record: FormRecord): FormDTO {
     description: record.description,
     slug: record.slug,
     status: record.status,
+    theme: parseFormTheme(record.theme),
     responseCount: record._count.submissions,
     updatedAt: record.updatedAt.toISOString(),
   };

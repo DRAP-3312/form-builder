@@ -7,6 +7,7 @@ import { getForm } from "../service";
 import { DeleteFormButton } from "./delete-form-button";
 import { FormDetailsForm } from "./form-details-form";
 import { FormStatusActions } from "./form-status-actions";
+import { FormThemeForm } from "./form-theme-form";
 import { StatusBadge } from "./status-badge";
 
 export async function FormSettings({ formId }: { formId: string }) {
@@ -79,6 +80,11 @@ export async function FormSettings({ formId }: { formId: string }) {
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-medium">Estado</h2>
         <FormStatusActions formId={form.id} status={form.status} />
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-medium">Apariencia</h2>
+        <FormThemeForm formId={form.id} initialTheme={form.theme} />
       </section>
 
       <section className="flex flex-col gap-3">

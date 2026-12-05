@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import type { FormFieldDTO } from "@/modules/fields/types";
+import type { FormTheme } from "@/modules/forms/types";
 import { BuilderStoreProvider, useBuilderStore } from "../store-context";
 import { BuilderToolbar } from "./builder-toolbar";
 import { FieldCanvas } from "./field-canvas";
@@ -14,6 +15,7 @@ type BuilderAppProps = {
     id: string;
     title: string;
     description: string | null;
+    theme: FormTheme;
   };
   initialFields: FormFieldDTO[];
 };
@@ -24,7 +26,11 @@ export function BuilderApp({ form, initialFields }: BuilderAppProps) {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6">
         <BuilderToolbar formId={form.id} title={form.title} />
         <ErrorBanner />
-        <BuilderWorkspace title={form.title} description={form.description} />
+        <BuilderWorkspace
+          title={form.title}
+          description={form.description}
+          theme={form.theme}
+        />
       </div>
     </BuilderStoreProvider>
   );
@@ -54,14 +60,16 @@ function ErrorBanner() {
 function BuilderWorkspace({
   title,
   description,
+  theme,
 }: {
   title: string;
   description: string | null;
+  theme: FormTheme;
 }) {
   const mode = useBuilderStore((state) => state.mode);
 
   if (mode === "preview") {
-    return <FormPreview title={title} description={description} />;
+    return <FormPreview title={title} description={description} theme={theme} />;
   }
 
   return (

@@ -39,6 +39,7 @@ async function PublicFormLoader({ params }: { params: PageProps<"/f/[slug]">["pa
       title={form.title}
       description={form.description}
       fields={form.fields}
+      theme={form.theme}
     />
   );
 }

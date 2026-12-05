@@ -15,6 +15,8 @@ export function PropertyPanel() {
     state.fields.find((item) => item.id === state.selectedFieldId),
   );
 
+  const isAdding = useBuilderStore((state) => state.isAdding);
+
   return (
     <section aria-labelledby="properties-title" className="flex flex-col gap-4">
       <h2
@@ -23,7 +25,11 @@ export function PropertyPanel() {
       >
         Propiedades
       </h2>
-      {field ? (
+      {isAdding ? (
+        <p role="status" className="text-sm text-zinc-600 dark:text-zinc-400">
+          Creando campo...
+        </p>
+      ) : field ? (
         <FieldSettings key={field.id} field={field} />
       ) : (
         <p className="text-sm text-zinc-600 dark:text-zinc-400">

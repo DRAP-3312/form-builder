@@ -3,13 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/modules/auth/session";
-import { formDetailsSchema, formIdSchema, formStatusSchema } from "./schemas";
+import { formDetailsSchema, formIdSchema, formStatusSchema, formThemeSchema } from "./schemas";
 import {
   changeFormStatus,
   createForm,
   FormServiceError,
   removeForm,
   updateForm,
+  updateFormTheme,
 } from "./service";
 import type { FormActionResult } from "./types";
 
@@ -58,6 +59,27 @@ export async function updateFormAction(
 
   try {
     await updateForm(user.id, parsedId.data, parsed.data);
+  } catch (error) {
+    return toErrorResult(error);
+  }
+
+  refreshDashboard();
+  return {};
+}
+
+export async function updateFormThemeAction(
+  formId: string,
+  input: unknown,
+): Promise<FormActionResult> {
+  const user = await requireUser();
+  const parsedId = formIdSchema.safeParse(formId);
+  const parsed = formThemeSchema.safeParse(input);
+  if (!parsedId.success || !parsed.success) {
+    return invalidDataResult;
+  }
+
+  try {
+    await updateFormTheme(user.id, parsedId.data, parsed.data);
   } catch (error) {
     return toErrorResult(error);
   }
