@@ -357,6 +357,14 @@
     "csv": {
       "id": "ID",
       "submittedAt": "Submitted at"
+    },
+    "traffic": {
+      "title": "Form visits (last {days} days)",
+      "views": "Views",
+      "visitors": "Unique visitors",
+      "responses": "Responses (same period)",
+      "rate": "Response rate",
+      "hint": "Estimate: each visitor is identified by their IP and browser, and a view is counted once every 30 minutes. The rate is responses divided by unique visitors. Views are recorded since tracking was enabled."
     }
   },
   "admin": {
@@ -429,7 +437,7 @@
     },
     "traffic": {
       "title": "Traffic (last 30 days)",
-      "subtitle": "Visits to the sign-in and sign-up screens, including people who never register.",
+      "subtitle": "Visits to sign-in, sign-up and public forms, including people who never register.",
       "visits": "Visits",
       "visitors": "Unique visitors",
       "returning": "Returning",
@@ -441,7 +449,8 @@
       },
       "pages": {
         "LOGIN": "Sign in",
-        "REGISTER": "Sign up"
+        "REGISTER": "Sign up",
+        "PUBLIC_FORM": "Public forms"
       },
       "visitsChart": "Visits per day",
       "visitorsChart": "Unique visitors per day",

@@ -1,4 +1,9 @@
 import { z } from "zod";
-import { TRACKED_PAGES } from "./types";
 
-export const trackedPageSchema = z.enum(TRACKED_PAGES);
+export const trackPageViewSchema = z.discriminatedUnion("page", [
+  z.object({ page: z.literal("LOGIN") }),
+  z.object({ page: z.literal("REGISTER") }),
+  z.object({ page: z.literal("PUBLIC_FORM"), slug: z.string().min(1).max(100) }),
+]);
+
+export type TrackPageViewInput = z.infer<typeof trackPageViewSchema>;

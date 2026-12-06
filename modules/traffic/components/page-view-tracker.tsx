@@ -2,12 +2,15 @@
 
 import { useEffect } from "react";
 import { trackPageViewAction } from "../actions";
-import type { TrackedPage } from "../types";
+import type { TrackPageViewInput } from "../schemas";
 
-export function PageViewTracker({ page }: { page: TrackedPage }) {
+export function PageViewTracker({ view }: { view: TrackPageViewInput }) {
+  const page = view.page;
+  const slug = view.page === "PUBLIC_FORM" ? view.slug : null;
+
   useEffect(() => {
-    void trackPageViewAction(page);
-  }, [page]);
+    trackPageViewAction(page === "PUBLIC_FORM" ? { page, slug } : { page }).catch(() => undefined);
+  }, [page, slug]);
 
   return null;
 }

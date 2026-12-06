@@ -5,17 +5,39 @@ import type { PageTraffic, TrackedPage, TrafficDayRow } from "./types";
 export async function hasRecentPageView(
   page: TrackedPage,
   visitorId: string,
+  formId: string | null,
   since: Date,
 ) {
   const existing = await db.pageView.findFirst({
-    where: { page, visitorId, createdAt: { gte: since } },
+    where: { page, visitorId, formId, createdAt: { gte: since } },
     select: { id: true },
   });
   return existing !== null;
 }
 
-export function insertPageView(page: TrackedPage, visitorId: string) {
-  return db.pageView.create({ data: { page, visitorId }, select: { id: true } });
+export function insertPageView(page: TrackedPage, visitorId: string, formId: string | null) {
+  return db.pageView.create({ data: { page, visitorId, formId }, select: { id: true } });
+}
+
+export async function findTrackingStart() {
+  const first = await db.pageView.findFirst({
+    orderBy: { createdAt: "asc" },
+    select: { createdAt: true },
+  });
+  return first?.createdAt ?? null;
+}
+
+export async function countFormTraffic(formId: string, since: Date, responsesSince: Date) {
+  const [views, visitorRows, responses] = await Promise.all([
+    db.pageView.count({ where: { formId, createdAt: { gte: since } } }),
+    db.$queryRaw<{ count: number }[]>`
+      SELECT COUNT(DISTINCT "visitorId")::int AS count
+      FROM "PageView"
+      WHERE "formId" = ${formId} AND "createdAt" >= ${since}`,
+    db.submission.count({ where: { formId, submittedAt: { gte: responsesSince } } }),
+  ]);
+
+  return { views, uniqueVisitors: visitorRows[0]?.count ?? 0, responses };
 }
 
 export function deletePageViewsBefore(before: Date) {

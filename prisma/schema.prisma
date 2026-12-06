@@ -16,6 +16,7 @@ enum FormStatus {
 enum TrackedPage {
   LOGIN
   REGISTER
+  PUBLIC_FORM
 }
 
 enum FieldType {
@@ -108,6 +109,7 @@ model Form {
   user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   fields           FormField[]
   submissions      Submission[]
+  pageViews        PageView[]
 
   @@index([userId])
   @@index([userId, status])
@@ -161,9 +163,12 @@ model PageView {
   id        String      @id @default(cuid())
   page      TrackedPage
   visitorId String
+  formId    String?
   createdAt DateTime    @default(now())
+  form      Form?       @relation(fields: [formId], references: [id], onDelete: Cascade)
 
   @@index([createdAt])
+  @@index([formId, createdAt])
   @@index([page, createdAt])
   @@index([visitorId, createdAt])
 }

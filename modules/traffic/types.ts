@@ -1,4 +1,6 @@
-export const TRACKED_PAGES = ["LOGIN", "REGISTER"] as const;
+export const TRACKED_PAGES = ["LOGIN", "REGISTER", "PUBLIC_FORM"] as const;
+
+export const FORM_TRAFFIC_WINDOW_DAYS = 30;
 
 export type TrackedPage = (typeof TRACKED_PAGES)[number];
 
@@ -20,4 +22,12 @@ export type TrafficStats = {
   byPage: PageTraffic[];
   visitsByDay: TrafficDayRow[];
   visitorsByDay: TrafficDayRow[];
+};
+
+export type FormTrafficDTO = {
+  views: number;
+  uniqueVisitors: number;
+  responses: number;
+  responseRate: number | null;
+  windowDays: number;
 };

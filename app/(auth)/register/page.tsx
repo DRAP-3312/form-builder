@@ -9,7 +9,7 @@ export default function RegisterPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageViewTracker page="REGISTER" />
+      <PageViewTracker view={{ page: "REGISTER" }} />
       <Suspense fallback={null}>
         <RedirectIfAuthenticated />
       </Suspense>

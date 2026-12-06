@@ -357,6 +357,14 @@
     "csv": {
       "id": "ID",
       "submittedAt": "Fecha de envío"
+    },
+    "traffic": {
+      "title": "Visitas al formulario (últimos {days} días)",
+      "views": "Vistas",
+      "visitors": "Visitantes únicos",
+      "responses": "Respuestas (mismo periodo)",
+      "rate": "Tasa de respuesta",
+      "hint": "Estimación: cada visitante se identifica por su IP y navegador, y se cuenta una vista cada 30 minutos. La tasa es respuestas entre visitantes únicos. Las vistas se registran desde que se activó el seguimiento."
     }
   },
   "admin": {
@@ -429,7 +437,7 @@
     },
     "traffic": {
       "title": "Tráfico (últimos 30 días)",
-      "subtitle": "Visitas a las pantallas de inicio de sesión y de registro, también de quienes no llegan a registrarse.",
+      "subtitle": "Visitas a inicio de sesión, registro y formularios públicos, también de quienes no llegan a registrarse.",
       "visits": "Visitas",
       "visitors": "Visitantes únicos",
       "returning": "Recurrentes",
@@ -441,7 +449,8 @@
       },
       "pages": {
         "LOGIN": "Inicio de sesión",
-        "REGISTER": "Registro"
+        "REGISTER": "Registro",
+        "PUBLIC_FORM": "Formularios públicos"
       },
       "visitsChart": "Visitas por día",
       "visitorsChart": "Visitantes únicos por día",

@@ -4,17 +4,21 @@ import { extractClientIp } from "@/lib/client-ip";
 import { env } from "@/lib/env";
 import { isRateLimited, RATE_LIMITS } from "@/lib/rate-limit";
 import { getCurrentUser } from "@/modules/auth/session";
+import { getForm, getPublicForm } from "@/modules/forms/service";
 import type { UserDTO } from "@/modules/auth/types";
 import {
+  countFormTraffic,
   countVisitsByDay,
   countVisitsByPage,
   countVisitTotals,
   countVisitorsByDay,
   deletePageViewsBefore,
+  findTrackingStart,
   hasRecentPageView,
   insertPageView,
 } from "./repository";
-import { TRACKED_PAGES, type TrackedPage, type TrafficStats } from "./types";
+import type { TrackPageViewInput } from "./schemas";
+import { FORM_TRAFFIC_WINDOW_DAYS, TRACKED_PAGES, type FormTrafficDTO, type TrafficStats } from "./types";
 import { buildVisitorHash, looksLikeBot } from "./visitor-hash";
 
 const SAME_VISIT_WINDOW_MS = 30 * 60 * 1000;
@@ -22,7 +26,7 @@ const RETENTION_DAYS = 90;
 const PURGE_PROBABILITY = 0.02;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-export async function recordPageView(page: TrackedPage) {
+export async function recordPageView(view: TrackPageViewInput) {
   if (await getCurrentUser()) {
     return;
   }
@@ -37,12 +41,21 @@ export async function recordPageView(page: TrackedPage) {
     return;
   }
 
+  let formId: string | null = null;
+  if (view.page === "PUBLIC_FORM") {
+    const form = await getPublicForm(view.slug);
+    if (!form || form.status !== "PUBLISHED") {
+      return;
+    }
+    formId = form.id;
+  }
+
   const visitorId = buildVisitorHash(env.BETTER_AUTH_SECRET, ip, userAgent);
   const sameVisitSince = new Date(Date.now() - SAME_VISIT_WINDOW_MS);
-  if (await hasRecentPageView(page, visitorId, sameVisitSince)) {
+  if (await hasRecentPageView(view.page, visitorId, formId, sameVisitSince)) {
     return;
   }
-  await insertPageView(page, visitorId);
+  await insertPageView(view.page, visitorId, formId);
 
   if (Math.random() < PURGE_PROBABILITY) {
     await deletePageViewsBefore(new Date(Date.now() - RETENTION_DAYS * DAY_MS));
@@ -68,4 +81,21 @@ export async function getTrafficStats(admin: UserDTO, since: Date): Promise<Traf
     visitsByDay,
     visitorsByDay,
   };
+}
+
+export async function getFormTraffic(userId: string, formId: string): Promise<FormTrafficDTO | null> {
+  const form = await getForm(userId, formId);
+  if (!form) {
+    return null;
+  }
+  const since = new Date(Date.now() - FORM_TRAFFIC_WINDOW_DAYS * DAY_MS);
+  const trackingStart = await findTrackingStart();
+  const responsesSince = trackingStart && trackingStart > since ? trackingStart : since;
+  const totals = await countFormTraffic(formId, since, responsesSince);
+  const responseRate =
+    totals.uniqueVisitors > 0
+      ? Math.min(100, Math.round((totals.responses / totals.uniqueVisitors) * 100))
+      : null;
+
+  return { ...totals, responseRate, windowDays: FORM_TRAFFIC_WINDOW_DAYS };
 }

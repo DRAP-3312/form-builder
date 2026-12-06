@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { getButtonClassName } from "@/components/ui/button";
 import { requireUser } from "@/modules/auth/session";
+import { getFormTraffic } from "@/modules/traffic/service";
 import { getFormStats } from "../service";
 import { ChoiceChart } from "./choice-chart";
 import { DailyChart } from "./daily-chart";
@@ -13,6 +14,7 @@ export async function StatsView({ formId }: { formId: string }) {
   if (!stats) {
     notFound();
   }
+  const traffic = await getFormTraffic(user.id, formId);
   const t = await getTranslations("analytics");
 
   return (
@@ -49,6 +51,35 @@ export async function StatsView({ formId }: { formId: string }) {
           {stats.totalSubmissions}
         </p>
       </section>
+
+      {traffic ? (
+        <section aria-labelledby="traffic-title" className="flex flex-col gap-3">
+          <h2 id="traffic-title" className="text-lg font-medium">
+            {t("traffic.title", { days: traffic.windowDays })}
+          </h2>
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { id: "views", label: t("traffic.views"), value: String(traffic.views) },
+              { id: "visitors", label: t("traffic.visitors"), value: String(traffic.uniqueVisitors) },
+              { id: "responses", label: t("traffic.responses"), value: String(traffic.responses) },
+              {
+                id: "rate",
+                label: t("traffic.rate"),
+                value: traffic.responseRate === null ? "—" : `${traffic.responseRate}%`,
+              },
+            ].map((card) => (
+              <div
+                key={card.id}
+                className="flex flex-col gap-1 rounded-lg border border-zinc-200 px-4 py-3 dark:border-zinc-800"
+              >
+                <dt className="text-xs text-zinc-600 dark:text-zinc-400">{card.label}</dt>
+                <dd className="text-2xl font-semibold tracking-tight">{card.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="text-xs text-zinc-600 dark:text-zinc-400">{t("traffic.hint")}</p>
+        </section>
+      ) : null}
 
       <section aria-labelledby="daily-title" className="flex flex-col gap-3">
         <h2 id="daily-title" className="text-lg font-medium">

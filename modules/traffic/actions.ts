@@ -1,10 +1,10 @@
 "use server";
 
-import { trackedPageSchema } from "./schemas";
+import { trackPageViewSchema } from "./schemas";
 import { recordPageView } from "./service";
 
-export async function trackPageViewAction(page: unknown) {
-  const parsed = trackedPageSchema.safeParse(page);
+export async function trackPageViewAction(input: unknown) {
+  const parsed = trackPageViewSchema.safeParse(input);
   if (!parsed.success) {
     return;
   }
