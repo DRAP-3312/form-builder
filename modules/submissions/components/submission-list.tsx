@@ -48,16 +48,16 @@ export async function SubmissionList({
           action={listPath}
           method="get"
           role="search"
-          className="flex items-end gap-2"
+          className="flex w-full flex-wrap items-end gap-2 sm:w-auto"
         >
-          <label className="flex flex-col gap-1 text-xs text-zinc-600 dark:text-zinc-400">
+          <label className="flex min-w-0 flex-1 flex-col gap-1 text-xs text-zinc-600 sm:flex-none dark:text-zinc-400">
             {t("searchLabel")}
             <input
               type="search"
               name="q"
               defaultValue={result.query}
               maxLength={100}
-              className="h-10 w-64 rounded-md border border-zinc-300 bg-transparent px-3 text-sm text-foreground dark:border-zinc-700"
+              className="h-10 w-full rounded-md border border-zinc-300 bg-transparent px-3 text-base sm:w-64 sm:text-sm text-foreground dark:border-zinc-700"
             />
           </label>
           <button type="submit" className={getButtonClassName("primary")}>

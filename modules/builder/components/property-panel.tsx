@@ -78,7 +78,7 @@ export function FieldSettings({ field }: { field: FormFieldDTO }) {
             <p className="text-sm text-zinc-600 dark:text-zinc-400">
               {t("removeWarning")}
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button
                 variant="danger"
                 onClick={() => void removeField(field.id)}

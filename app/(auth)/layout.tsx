@@ -3,7 +3,7 @@ import { SettingsMenu } from "@/modules/settings/components/settings-menu";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <main className="relative flex flex-1 items-center justify-center px-4 py-12">
+    <main className="relative flex flex-1 items-center justify-center px-4 pb-12 pt-20">
       <div className="absolute right-4 top-4">
         <SettingsMenu />
       </div>

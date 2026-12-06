@@ -10,7 +10,7 @@ export function PageContainer({ children, className = "", wide = false }: PageCo
   const widthClassName = wide ? "max-w-7xl" : "max-w-5xl";
 
   return (
-    <div className={`mx-auto w-full ${widthClassName} px-6 py-8 ${className}`.trim()}>
+    <div className={`mx-auto w-full ${widthClassName} px-4 py-8 sm:px-6 ${className}`.trim()}>
       {children}
     </div>
   );

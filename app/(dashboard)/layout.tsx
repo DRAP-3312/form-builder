@@ -11,7 +11,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="flex items-center justify-between gap-4 border-b border-zinc-200 px-6 py-3 dark:border-zinc-800">
+      <header className="flex items-center justify-between gap-2 border-b border-zinc-200 px-4 py-3 sm:gap-4 sm:px-6 dark:border-zinc-800">
         <div className="flex min-w-0 items-center gap-4">
           <Link
             href="/dashboard"
@@ -29,7 +29,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
             </Suspense>
           </div>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-1 sm:gap-4">
           <Suspense fallback={null}>
             <AdminLink />
           </Suspense>

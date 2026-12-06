@@ -35,8 +35,8 @@ export async function FormSettings({ formId }: { formId: string }) {
           {t("back")}
         </Link>
         <FormSteps current="settings" formId={form.id} />
-        <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="min-w-0 break-words text-2xl font-semibold tracking-tight">
             {form.title}
           </h1>
           <StatusBadge status={form.status} />

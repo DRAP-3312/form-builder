@@ -35,7 +35,7 @@ export function DeleteFormButton({ formId }: { formId: string }) {
       <p className="text-sm text-zinc-600 dark:text-zinc-400">
         {t("warning")}
       </p>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button variant="danger" disabled={isPending} onClick={confirmDelete}>
           {isPending ? t("pending") : t("confirm")}
         </Button>

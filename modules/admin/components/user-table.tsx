@@ -64,8 +64,8 @@ export async function UserTable({ page, currentUserId }: UserTableProps) {
         </p>
       ) : (
         <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-          <table className="w-full min-w-[56rem] text-left text-sm">
-            <thead className="border-b border-zinc-200 text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+          <table className="block w-full text-left text-sm md:table md:min-w-[56rem]">
+            <thead className="max-md:sr-only border-b border-zinc-200 text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
               <tr>
                 <th scope="col" className="px-4 py-2 font-medium">{t("columns.user")}</th>
                 <th scope="col" className="px-4 py-2 font-medium">{t("columns.status")}</th>
@@ -76,10 +76,10 @@ export async function UserTable({ page, currentUserId }: UserTableProps) {
                 <th scope="col" className="px-4 py-2 font-medium">{t("columns.actions")}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+            <tbody className="block divide-y divide-zinc-200 md:table-row-group dark:divide-zinc-800">
               {page.users.map((user) => (
-                <tr key={user.id} className="align-top">
-                  <td className="px-4 py-3">
+                <tr key={user.id} className="flex flex-col gap-2 p-4 align-top md:table-row md:p-0">
+                  <td className="px-0 py-0 md:table-cell md:px-4 md:py-3">
                     <div className="flex flex-col">
                       <span className="font-medium">{user.name}</span>
                       <span className="text-xs text-zinc-600 dark:text-zinc-400">{user.email}</span>
@@ -90,7 +90,7 @@ export async function UserTable({ page, currentUserId }: UserTableProps) {
                       ) : null}
                     </div>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-0 py-0 md:table-cell md:px-4 md:py-3">
                     <span className="flex flex-wrap gap-1">
                       {user.isAdmin ? (
                         <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-medium text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200">
@@ -108,10 +108,10 @@ export async function UserTable({ page, currentUserId }: UserTableProps) {
                       </span>
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">
+                  <td className="hidden px-4 py-3 text-zinc-600 md:table-cell dark:text-zinc-400">
                     {format.dateTime(new Date(user.createdAt), { dateStyle: "medium" })}
                   </td>
-                  <td className="px-4 py-3 text-zinc-600 dark:text-zinc-400">
+                  <td className="hidden px-4 py-3 text-zinc-600 md:table-cell dark:text-zinc-400">
                     {user.lastActiveAt
                       ? format.dateTime(new Date(user.lastActiveAt), {
                           dateStyle: "medium",
@@ -119,11 +119,11 @@ export async function UserTable({ page, currentUserId }: UserTableProps) {
                         })
                       : t("never")}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="hidden px-4 py-3 md:table-cell">
                     {t("formsValue", { published: user.publishedCount, total: user.formCount })}
                   </td>
-                  <td className="px-4 py-3">{user.submissionCount}</td>
-                  <td className="px-4 py-3">
+                  <td className="hidden px-4 py-3 md:table-cell">{user.submissionCount}</td>
+                  <td className="px-0 py-0 md:table-cell md:px-4 md:py-3">
                     {user.isAdmin || user.id === currentUserId ? (
                       <span className="text-xs text-zinc-600 dark:text-zinc-400">
                         {t("protected")}

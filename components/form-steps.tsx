@@ -41,7 +41,7 @@ export function FormSteps({ current, formId }: FormStepsProps) {
               >
                 {index + 1}
               </span>
-              <span className={isCurrent ? "font-semibold" : ""}>{t(step)}</span>
+              <span className={isCurrent ? "font-semibold" : "max-sm:sr-only"}>{t(step)}</span>
             </>
           );
           const itemClassName =

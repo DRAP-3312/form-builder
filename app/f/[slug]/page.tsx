@@ -8,7 +8,7 @@ import { PageViewTracker } from "@/modules/traffic/components/page-view-tracker"
 import { PublicForm } from "@/modules/submissions/components/public-form";
 import { hasRespondedBefore } from "@/modules/submissions/service";
 
-const mainClassName = "mx-auto flex w-full max-w-xl flex-1 flex-col px-6 py-10";
+const mainClassName = "mx-auto flex w-full max-w-xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-10";
 
 function PageShell({ mode, children }: { mode: ThemeScopeMode; children: React.ReactNode }) {
   return (

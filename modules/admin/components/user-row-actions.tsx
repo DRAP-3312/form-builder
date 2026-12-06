@@ -60,7 +60,7 @@ export function UserRowActions({ userId, isBanned }: UserRowActionsProps) {
       ) : null}
 
       {mode === "blocking" ? (
-        <div className="flex w-64 flex-col gap-2">
+        <div className="flex w-full max-w-64 flex-col gap-2">
           <label className="flex flex-col gap-1 text-xs text-zinc-600 dark:text-zinc-400">
             {t("reasonLabel")}
             <Input
@@ -70,7 +70,7 @@ export function UserRowActions({ userId, isBanned }: UserRowActionsProps) {
             />
           </label>
           <p className="text-xs text-zinc-600 dark:text-zinc-400">{t("blockWarning")}</p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button
               variant="danger"
               disabled={isPending}
@@ -86,9 +86,9 @@ export function UserRowActions({ userId, isBanned }: UserRowActionsProps) {
       ) : null}
 
       {mode === "deleting" ? (
-        <div className="flex w-64 flex-col gap-2">
+        <div className="flex w-full max-w-64 flex-col gap-2">
           <p className="text-xs text-zinc-600 dark:text-zinc-400">{t("deleteWarning")}</p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button
               variant="danger"
               disabled={isPending}

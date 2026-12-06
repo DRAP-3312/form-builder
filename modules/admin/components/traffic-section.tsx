@@ -20,7 +20,7 @@ export async function TrafficSection({ traffic }: { traffic: AdminTrafficDTO }) 
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <dl className="grid grid-cols-3 gap-3">
+        <dl className="grid grid-cols-1 gap-3 min-[30rem]:grid-cols-3">
           {cards.map((card) => (
             <div
               key={card.id}
