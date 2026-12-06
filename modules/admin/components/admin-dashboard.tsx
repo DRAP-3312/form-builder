@@ -4,6 +4,7 @@ import { parseUserListQuery } from "../query";
 import { getOverview, listUsers } from "../service";
 import { ActivityChart } from "./activity-chart";
 import { OverviewCards } from "./overview-cards";
+import { TrafficSection } from "./traffic-section";
 import { UserTable } from "./user-table";
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -28,6 +29,7 @@ export async function AdminDashboard({ searchParams }: { searchParams: Promise<S
         <ActivityChart title={t("charts.registrationsTitle")} data={overview.registrationsPerDay} />
         <ActivityChart title={t("charts.submissionsTitle")} data={overview.submissionsPerDay} />
       </div>
+      <TrafficSection traffic={overview.traffic} />
       <UserTable page={userPage} currentUserId={admin.id} />
     </div>
   );

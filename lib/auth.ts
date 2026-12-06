@@ -14,5 +14,17 @@ export const auth = betterAuth({
   advanced: {
     ipAddress: { ipAddressHeaders: ["x-real-ip", "x-forwarded-for"] },
   },
+  databaseHooks: {
+    session: {
+      create: {
+        after: async (session) => {
+          await db.user.update({
+            where: { id: session.userId },
+            data: { lastLoginAt: session.createdAt },
+          });
+        },
+      },
+    },
+  },
   plugins: [admin({ defaultRole: "user", adminRoles: ["admin"] }), nextCookies()],
 });

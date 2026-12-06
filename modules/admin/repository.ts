@@ -10,6 +10,7 @@ const userPageSelect = {
   role: true,
   banned: true,
   banReason: true,
+  lastLoginAt: true,
   createdAt: true,
   sessions: { select: { updatedAt: true }, orderBy: { updatedAt: "desc" }, take: 1 },
   _count: { select: { forms: true } },

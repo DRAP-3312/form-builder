@@ -13,6 +13,11 @@ enum FormStatus {
   CLOSED
 }
 
+enum TrackedPage {
+  LOGIN
+  REGISTER
+}
+
 enum FieldType {
   SHORT_TEXT
   LONG_TEXT
@@ -34,6 +39,7 @@ model User {
   banned        Boolean   @default(false)
   banReason     String?
   banExpires    DateTime?
+  lastLoginAt   DateTime?
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
   sessions      Session[]
@@ -149,4 +155,15 @@ model Answer {
 
   @@unique([submissionId, fieldId])
   @@index([fieldId])
+}
+
+model PageView {
+  id        String      @id @default(cuid())
+  page      TrackedPage
+  visitorId String
+  createdAt DateTime    @default(now())
+
+  @@index([createdAt])
+  @@index([page, createdAt])
+  @@index([visitorId, createdAt])
 }

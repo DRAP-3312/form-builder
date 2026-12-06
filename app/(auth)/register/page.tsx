@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
+import { PageViewTracker } from "@/modules/traffic/components/page-view-tracker";
 import { RegisterForm } from "@/modules/auth/components/register-form";
 import { RedirectIfAuthenticated } from "@/modules/auth/components/redirect-if-authenticated";
 
@@ -8,6 +9,7 @@ export default function RegisterPage() {
 
   return (
     <div className="flex flex-col gap-6">
+      <PageViewTracker page="REGISTER" />
       <Suspense fallback={null}>
         <RedirectIfAuthenticated />
       </Suspense>

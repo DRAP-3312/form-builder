@@ -16,7 +16,7 @@ export function toAdminUserDTO(
     isBanned: record.banned,
     banReason: record.banReason,
     createdAt: record.createdAt.toISOString(),
-    lastActiveAt: lastSession ? lastSession.updatedAt.toISOString() : null,
+    lastActiveAt: (record.lastLoginAt ?? lastSession?.updatedAt)?.toISOString() ?? null,
     formCount: record._count.forms,
     publishedCount,
     submissionCount,

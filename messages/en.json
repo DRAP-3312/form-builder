@@ -392,7 +392,7 @@
         "user": "User",
         "status": "Status",
         "registered": "Registered",
-        "lastActive": "Last activity",
+        "lastActive": "Last access",
         "forms": "Forms",
         "responses": "Responses",
         "actions": "Actions"
@@ -426,6 +426,26 @@
       "self": "You cannot perform this action on your own account",
       "adminTarget": "This action cannot be performed on another administrator",
       "generic": "The action could not be completed"
+    },
+    "traffic": {
+      "title": "Traffic (last 30 days)",
+      "subtitle": "Visits to the sign-in and sign-up screens, including people who never register.",
+      "visits": "Visits",
+      "visitors": "Unique visitors",
+      "returning": "Returning",
+      "returningHint": "Returning: visitors who came back on 2 or more different days. A visit is counted once every 30 minutes per visitor.",
+      "columns": {
+        "page": "Screen",
+        "visits": "Visits",
+        "visitors": "Visitors"
+      },
+      "pages": {
+        "LOGIN": "Sign in",
+        "REGISTER": "Sign up"
+      },
+      "visitsChart": "Visits per day",
+      "visitorsChart": "Unique visitors per day",
+      "privacy": "Each visitor is identified by an irreversible code computed from their IP and browser; the IP is not stored. Data is kept for 90 days. Signed-in users and known bots are not counted."
     }
   },
   "steps": {

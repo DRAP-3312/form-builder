@@ -1,6 +1,17 @@
+import type { TrackedPage } from "@/modules/traffic/types";
+
 export type DailyActivity = {
   date: string;
   count: number;
+};
+
+export type AdminTrafficDTO = {
+  totalVisits: number;
+  uniqueVisitors: number;
+  returningVisitors: number;
+  byPage: { page: TrackedPage; visits: number; visitors: number }[];
+  visitsPerDay: DailyActivity[];
+  visitorsPerDay: DailyActivity[];
 };
 
 export type AdminOverviewDTO = {
@@ -12,6 +23,7 @@ export type AdminOverviewDTO = {
   totalSubmissions: number;
   registrationsPerDay: DailyActivity[];
   submissionsPerDay: DailyActivity[];
+  traffic: AdminTrafficDTO;
 };
 
 export type AdminUserDTO = {

@@ -8,6 +8,7 @@ export const RATE_LIMITS = {
   register: { max: 10, windowSeconds: 3600 },
   login: { max: 10, windowSeconds: 600 },
   submitPublicForm: { max: 60, windowSeconds: 600 },
+  trackPageView: { max: 60, windowSeconds: 600 },
 } satisfies Record<string, RateLimitRule>;
 
 const consume = createRateLimiter();

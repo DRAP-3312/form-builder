@@ -3,6 +3,7 @@ import { APIError } from "better-auth/api";
 import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
+import { getTrafficStats } from "@/modules/traffic/service";
 import type { UserDTO } from "@/modules/auth/types";
 import { ACTIVITY_WINDOW_DAYS, fillDailyActivity, windowStart } from "./daily";
 import { toAdminUserDTO } from "./dto";
@@ -73,10 +74,11 @@ export async function getOverview(admin: UserDTO): Promise<AdminOverviewDTO> {
   const recentSince = windowStart(today, RECENT_DAYS);
   const chartSince = windowStart(today, ACTIVITY_WINDOW_DAYS);
 
-  const [totals, registrations, submissions] = await Promise.all([
+  const [totals, registrations, submissions, traffic] = await Promise.all([
     countTotals(recentSince),
     countRegistrationsByDay(chartSince),
     countSubmissionsByDay(chartSince),
+    getTrafficStats(admin, chartSince),
   ]);
 
   return {
@@ -88,6 +90,14 @@ export async function getOverview(admin: UserDTO): Promise<AdminOverviewDTO> {
     totalSubmissions: totals.totalSubmissions,
     registrationsPerDay: fillDailyActivity(registrations, today),
     submissionsPerDay: fillDailyActivity(submissions, today),
+    traffic: {
+      totalVisits: traffic.totalVisits,
+      uniqueVisitors: traffic.uniqueVisitors,
+      returningVisitors: traffic.returningVisitors,
+      byPage: traffic.byPage,
+      visitsPerDay: fillDailyActivity(traffic.visitsByDay, today),
+      visitorsPerDay: fillDailyActivity(traffic.visitorsByDay, today),
+    },
   };
 }
 

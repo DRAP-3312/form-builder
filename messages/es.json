@@ -392,7 +392,7 @@
         "user": "Usuario",
         "status": "Estado",
         "registered": "Registro",
-        "lastActive": "Última actividad",
+        "lastActive": "Último acceso",
         "forms": "Formularios",
         "responses": "Respuestas",
         "actions": "Acciones"
@@ -426,6 +426,26 @@
       "self": "No puedes realizar esta acción sobre tu propia cuenta",
       "adminTarget": "No se puede realizar esta acción sobre otro administrador",
       "generic": "No se pudo completar la acción"
+    },
+    "traffic": {
+      "title": "Tráfico (últimos 30 días)",
+      "subtitle": "Visitas a las pantallas de inicio de sesión y de registro, también de quienes no llegan a registrarse.",
+      "visits": "Visitas",
+      "visitors": "Visitantes únicos",
+      "returning": "Recurrentes",
+      "returningHint": "Recurrentes: visitantes que volvieron en 2 o más días distintos. Una visita se cuenta una vez cada 30 minutos por visitante.",
+      "columns": {
+        "page": "Pantalla",
+        "visits": "Visitas",
+        "visitors": "Visitantes"
+      },
+      "pages": {
+        "LOGIN": "Inicio de sesión",
+        "REGISTER": "Registro"
+      },
+      "visitsChart": "Visitas por día",
+      "visitorsChart": "Visitantes únicos por día",
+      "privacy": "Cada visitante se identifica con un código irreversible calculado a partir de su IP y su navegador; la IP no se guarda. Los datos se conservan 90 días. No se cuentan sesiones iniciadas ni robots conocidos."
     }
   },
   "steps": {
