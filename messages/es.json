@@ -8,7 +8,8 @@
     "delete": "Eliminar",
     "close": "Cerrar",
     "back": "Volver",
-    "unauthorized": "No autorizado"
+    "unauthorized": "No autorizado",
+    "rateLimited": "Demasiados intentos. Espera unos minutos e inténtalo de nuevo."
   },
   "settings": {
     "title": "Configuración",
@@ -81,7 +82,8 @@
     "errors": {
       "invalidCredentials": "Correo o contraseña incorrectos",
       "userExists": "Ya existe una cuenta con ese correo",
-      "generic": "No se pudo completar la solicitud"
+      "generic": "No se pudo completar la solicitud",
+      "banned": "Tu cuenta está suspendida. Contacta al administrador."
     }
   },
   "forms": {
@@ -172,7 +174,14 @@
       "slug": "No se pudo generar un enlace único",
       "transition": "Ese cambio de estado no está permitido",
       "noFields": "Agrega al menos un campo antes de publicar",
-      "statusChanged": "El estado cambió, recarga la página"
+      "statusChanged": "El estado cambió, recarga la página",
+      "totalLimit": "Alcanzaste el máximo de {max} formularios. Elimina uno para crear otro.",
+      "publishedLimit": "Ya tienes {max} formularios publicados. Cierra o elimina uno para publicar otro."
+    },
+    "usage": {
+      "published": "Publicados: {value}",
+      "total": "Formularios: {value}",
+      "publishedFullHint": "Para publicar otro, cierra o elimina uno de los publicados."
     }
   },
   "fields": {
@@ -325,6 +334,75 @@
     "csv": {
       "id": "ID",
       "submittedAt": "Fecha de envío"
+    }
+  },
+  "admin": {
+    "link": "Admin",
+    "title": "Panel de administración",
+    "subtitle": "Movimiento de la aplicación y gestión de usuarios.",
+    "loading": "Cargando panel...",
+    "overview": {
+      "users": "Usuarios",
+      "newUsers": "Nuevos (7 días)",
+      "blocked": "Bloqueados",
+      "forms": "Formularios",
+      "published": "Publicados",
+      "submissions": "Respuestas"
+    },
+    "charts": {
+      "registrationsTitle": "Registros por día",
+      "submissionsTitle": "Respuestas por día",
+      "label": "{title} en los últimos {days} días: {total} en total",
+      "series": "Total"
+    },
+    "users": {
+      "title": "Usuarios",
+      "searchLabel": "Buscar por nombre o correo",
+      "searchButton": "Buscar",
+      "clear": "Limpiar",
+      "empty": "No hay usuarios que coincidan.",
+      "count": "{count, plural, one {# usuario} other {# usuarios}}",
+      "page": "Página {page} de {totalPages}",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "columns": {
+        "user": "Usuario",
+        "status": "Estado",
+        "registered": "Registro",
+        "lastActive": "Última actividad",
+        "forms": "Formularios",
+        "responses": "Respuestas",
+        "actions": "Acciones"
+      },
+      "status": {
+        "active": "Activo",
+        "blocked": "Bloqueado",
+        "admin": "Admin"
+      },
+      "never": "Nunca",
+      "formsValue": "{published} publicados / {total}",
+      "reason": "Motivo: {reason}",
+      "protected": "Protegido"
+    },
+    "actions": {
+      "block": "Bloquear",
+      "unblock": "Desbloquear",
+      "delete": "Eliminar",
+      "reasonLabel": "Motivo del bloqueo (opcional)",
+      "confirmBlock": "Confirmar bloqueo",
+      "blockWarning": "El usuario no podrá iniciar sesión y sus formularios dejarán de estar disponibles.",
+      "deleteWarning": "Se eliminarán la cuenta, sus formularios y sus respuestas. No se puede deshacer.",
+      "confirmDelete": "Sí, eliminar",
+      "cancel": "Cancelar",
+      "pending": "Procesando...",
+      "protected": "Protegido"
+    },
+    "errors": {
+      "forbidden": "No tienes permiso para esta acción",
+      "notFound": "Usuario no encontrado",
+      "self": "No puedes realizar esta acción sobre tu propia cuenta",
+      "adminTarget": "No se puede realizar esta acción sobre otro administrador",
+      "generic": "No se pudo completar la acción"
     }
   }
 }

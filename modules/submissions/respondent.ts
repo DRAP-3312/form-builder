@@ -1,7 +1,8 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
+import { extractClientIp } from "@/lib/client-ip";
 import { env } from "@/lib/env";
-import { buildRespondentHash, extractClientIp, respondedCookieName } from "./respondent-hash";
+import { buildRespondentHash, respondedCookieName } from "./respondent-hash";
 
 const COOKIE_MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 

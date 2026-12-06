@@ -47,7 +47,7 @@ export async function createFormAction(input: unknown): Promise<FormActionResult
 
   let formId: string;
   try {
-    const form = await createForm(user.id, parsed.data);
+    const form = await createForm(user.id, parsed.data, user.isAdmin);
     formId = form.id;
   } catch (error) {
     return toErrorResult(error);
@@ -132,7 +132,7 @@ export async function changeFormStatusAction(
   }
 
   try {
-    await changeFormStatus(user.id, parsedId.data, parsedStatus.data);
+    await changeFormStatus(user.id, parsedId.data, parsedStatus.data, user.isAdmin);
   } catch (error) {
     return toErrorResult(error);
   }

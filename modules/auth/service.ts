@@ -10,6 +10,7 @@ const errorKeys = {
   INVALID_EMAIL_OR_PASSWORD: "invalidCredentials",
   USER_ALREADY_EXISTS: "userExists",
   USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "userExists",
+  BANNED_USER: "banned",
 } as const;
 
 async function toServiceError(error: unknown) {

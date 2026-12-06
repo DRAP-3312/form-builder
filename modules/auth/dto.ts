@@ -5,6 +5,7 @@ type UserRecord = {
   id: string;
   name: string;
   email: string;
+  role?: string | null;
 };
 
 export function toUserDTO(user: UserRecord): UserDTO {
@@ -12,5 +13,6 @@ export function toUserDTO(user: UserRecord): UserDTO {
     id: user.id,
     name: user.name,
     email: user.email,
+    isAdmin: user.role === "admin",
   };
 }

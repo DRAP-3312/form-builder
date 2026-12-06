@@ -8,7 +8,8 @@
     "delete": "Delete",
     "close": "Close",
     "back": "Back",
-    "unauthorized": "Unauthorized"
+    "unauthorized": "Unauthorized",
+    "rateLimited": "Too many attempts. Wait a few minutes and try again."
   },
   "settings": {
     "title": "Settings",
@@ -81,7 +82,8 @@
     "errors": {
       "invalidCredentials": "Incorrect email or password",
       "userExists": "An account with that email already exists",
-      "generic": "The request could not be completed"
+      "generic": "The request could not be completed",
+      "banned": "Your account is suspended. Contact the administrator."
     }
   },
   "forms": {
@@ -172,7 +174,14 @@
       "slug": "A unique link could not be generated",
       "transition": "That status change is not allowed",
       "noFields": "Add at least one field before publishing",
-      "statusChanged": "The status changed, reload the page"
+      "statusChanged": "The status changed, reload the page",
+      "totalLimit": "You reached the maximum of {max} forms. Delete one to create another.",
+      "publishedLimit": "You already have {max} published forms. Close or delete one to publish another."
+    },
+    "usage": {
+      "published": "Published: {value}",
+      "total": "Forms: {value}",
+      "publishedFullHint": "To publish another, close or delete one of the published forms."
     }
   },
   "fields": {
@@ -325,6 +334,75 @@
     "csv": {
       "id": "ID",
       "submittedAt": "Submitted at"
+    }
+  },
+  "admin": {
+    "link": "Admin",
+    "title": "Admin panel",
+    "subtitle": "Application activity and user management.",
+    "loading": "Loading panel...",
+    "overview": {
+      "users": "Users",
+      "newUsers": "New (7 days)",
+      "blocked": "Blocked",
+      "forms": "Forms",
+      "published": "Published",
+      "submissions": "Responses"
+    },
+    "charts": {
+      "registrationsTitle": "Registrations per day",
+      "submissionsTitle": "Responses per day",
+      "label": "{title} over the last {days} days: {total} in total",
+      "series": "Total"
+    },
+    "users": {
+      "title": "Users",
+      "searchLabel": "Search by name or email",
+      "searchButton": "Search",
+      "clear": "Clear",
+      "empty": "No users match.",
+      "count": "{count, plural, one {# user} other {# users}}",
+      "page": "Page {page} of {totalPages}",
+      "previous": "Previous",
+      "next": "Next",
+      "columns": {
+        "user": "User",
+        "status": "Status",
+        "registered": "Registered",
+        "lastActive": "Last activity",
+        "forms": "Forms",
+        "responses": "Responses",
+        "actions": "Actions"
+      },
+      "status": {
+        "active": "Active",
+        "blocked": "Blocked",
+        "admin": "Admin"
+      },
+      "never": "Never",
+      "formsValue": "{published} published / {total}",
+      "reason": "Reason: {reason}",
+      "protected": "Protected"
+    },
+    "actions": {
+      "block": "Block",
+      "unblock": "Unblock",
+      "delete": "Delete",
+      "reasonLabel": "Reason for blocking (optional)",
+      "confirmBlock": "Confirm block",
+      "blockWarning": "The user will not be able to sign in and their forms will stop being available.",
+      "deleteWarning": "The account, its forms and its responses will be deleted. This cannot be undone.",
+      "confirmDelete": "Yes, delete",
+      "cancel": "Cancel",
+      "pending": "Working...",
+      "protected": "Protected"
+    },
+    "errors": {
+      "forbidden": "You do not have permission for this action",
+      "notFound": "User not found",
+      "self": "You cannot perform this action on your own account",
+      "adminTarget": "This action cannot be performed on another administrator",
+      "generic": "The action could not be completed"
     }
   }
 }

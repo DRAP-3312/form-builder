@@ -22,6 +22,13 @@ export type FormDTO = {
   updatedAt: string;
 };
 
+export type FormUsageDTO = {
+  totalForms: number;
+  publishedForms: number;
+  maxForms: number | null;
+  maxPublishedForms: number | null;
+};
+
 export type PublicFormDTO = {
   id: string;
   title: string;

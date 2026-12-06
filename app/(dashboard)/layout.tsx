@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { AdminLink } from "@/modules/admin/components/admin-link";
 import { UserMenu } from "@/modules/auth/components/user-menu";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
@@ -14,6 +15,9 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           {common("appName")}
         </Link>
         <div className="flex items-center gap-4">
+          <Suspense fallback={null}>
+            <AdminLink />
+          </Suspense>
           <Link
             href="/dashboard/settings"
             className="text-sm text-zinc-600 hover:underline dark:text-zinc-400"

@@ -7,13 +7,16 @@ import {
   findFormBySlug,
   findFormByUser,
   findFormsByUser,
-  insertForm,
+  countFormsByUser,
+  countFormsByUserAndStatus,
+  insertFormWithinLimit,
   slugExists,
   updateFormDetails,
   updateFormLimit as saveFormLimit,
-  updateFormStatus,
+  updateFormStatusWithinLimit,
   updateFormTheme as saveFormTheme,
 } from "./repository";
+import { MAX_FORMS_PER_USER, MAX_PUBLISHED_FORMS_PER_USER } from "./limits";
 import { appendRandomSuffix, slugify } from "./slug";
 import { canTransition } from "./status";
 import { parseFormTheme } from "./theme";
@@ -23,6 +26,7 @@ import type {
   FormLimitInput,
   FormStatus,
   FormTheme,
+  FormUsageDTO,
   PublicFormDTO,
 } from "./types";
 
@@ -38,6 +42,11 @@ async function notFoundError() {
 async function serviceError(key: "slug" | "transition" | "noFields" | "statusChanged") {
   const t = await getTranslations("forms.errors");
   return new FormServiceError(t(key));
+}
+
+async function limitError(key: "totalLimit" | "publishedLimit", max: number) {
+  const t = await getTranslations("forms.errors");
+  return new FormServiceError(t(key, { max }));
 }
 
 async function generateUniqueSlug(title: string) {
@@ -71,7 +80,7 @@ export async function getForm(
 
 export async function getPublicForm(slug: string): Promise<PublicFormDTO | null> {
   const record = await findFormBySlug(slug);
-  if (!record || record.status === "DRAFT") {
+  if (!record || record.status === "DRAFT" || record.user.banned) {
     return null;
   }
 
@@ -101,17 +110,37 @@ export async function updateFormLimit(userId: string, formId: string, input: For
   }
 }
 
+export async function getFormUsage(userId: string, exemptFromLimits: boolean): Promise<FormUsageDTO> {
+  const [totalForms, publishedForms] = await Promise.all([
+    countFormsByUser(userId),
+    countFormsByUserAndStatus(userId, "PUBLISHED"),
+  ]);
+  return {
+    totalForms,
+    publishedForms,
+    maxForms: exemptFromLimits ? null : MAX_FORMS_PER_USER,
+    maxPublishedForms: exemptFromLimits ? null : MAX_PUBLISHED_FORMS_PER_USER,
+  };
+}
+
 export async function createForm(
   userId: string,
   input: FormDetailsInput,
+  exemptFromLimits: boolean,
 ): Promise<FormDTO> {
   const slug = await generateUniqueSlug(input.title);
-  const record = await insertForm({
-    userId,
-    title: input.title,
-    description: input.description || null,
-    slug,
-  });
+  const record = await insertFormWithinLimit(
+    {
+      userId,
+      title: input.title,
+      description: input.description || null,
+      slug,
+    },
+    exemptFromLimits ? null : MAX_FORMS_PER_USER,
+  );
+  if (!record) {
+    throw await limitError("totalLimit", MAX_FORMS_PER_USER);
+  }
   return toFormDTO(record);
 }
 
@@ -133,6 +162,7 @@ export async function changeFormStatus(
   userId: string,
   formId: string,
   to: FormStatus,
+  exemptFromLimits: boolean,
 ) {
   const form = await findFormByUser(formId, userId);
   if (!form) {
@@ -145,8 +175,17 @@ export async function changeFormStatus(
     throw await serviceError("noFields");
   }
 
-  const updated = await updateFormStatus(formId, userId, form.status, to);
-  if (!updated) {
+  const outcome = await updateFormStatusWithinLimit(
+    formId,
+    userId,
+    form.status,
+    to,
+    exemptFromLimits ? null : MAX_PUBLISHED_FORMS_PER_USER,
+  );
+  if (outcome === "limit") {
+    throw await limitError("publishedLimit", MAX_PUBLISHED_FORMS_PER_USER);
+  }
+  if (outcome === "stale") {
     throw await serviceError("statusChanged");
   }
 }

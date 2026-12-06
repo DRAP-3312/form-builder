@@ -54,6 +54,7 @@ export function findFormBySlug(slug: string) {
       status: true,
       theme: true,
       limitOneResponse: true,
+      user: { select: { banned: true } },
     },
   });
 }
@@ -62,8 +63,28 @@ export async function slugExists(slug: string) {
   return (await db.form.count({ where: { slug } })) > 0;
 }
 
-export function insertForm(data: NewFormData) {
-  return db.form.create({ data, select: formSelect });
+export type StatusChangeResult = "updated" | "stale" | "limit";
+
+async function lockUserForms(tx: Prisma.TransactionClient, userId: string) {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))`;
+}
+
+export function insertFormWithinLimit(data: NewFormData, maxForms: number | null) {
+  return db.$transaction(async (tx) => {
+    await lockUserForms(tx, data.userId);
+    if (maxForms !== null && (await tx.form.count({ where: { userId: data.userId } })) >= maxForms) {
+      return null;
+    }
+    return tx.form.create({ data, select: formSelect });
+  });
+}
+
+export function countFormsByUser(userId: string) {
+  return db.form.count({ where: { userId } });
+}
+
+export function countFormsByUserAndStatus(userId: string, status: FormStatus) {
+  return db.form.count({ where: { userId, status } });
 }
 
 export async function updateFormDetails(
@@ -91,17 +112,28 @@ export async function updateFormLimit(id: string, userId: string, limitOneRespon
   return result.count > 0;
 }
 
-export async function updateFormStatus(
+export function updateFormStatusWithinLimit(
   id: string,
   userId: string,
   from: FormStatus,
   to: FormStatus,
-) {
-  const result = await db.form.updateMany({
-    where: { id, userId, status: from },
-    data: { status: to },
+  maxPublished: number | null,
+): Promise<StatusChangeResult> {
+  return db.$transaction(async (tx) => {
+    await lockUserForms(tx, userId);
+    if (
+      to === "PUBLISHED" &&
+      maxPublished !== null &&
+      (await tx.form.count({ where: { userId, status: "PUBLISHED" } })) >= maxPublished
+    ) {
+      return "limit";
+    }
+    const result = await tx.form.updateMany({
+      where: { id, userId, status: from },
+      data: { status: to },
+    });
+    return result.count > 0 ? "updated" : "stale";
   });
-  return result.count > 0;
 }
 
 export async function deleteFormByUser(id: string, userId: string) {
