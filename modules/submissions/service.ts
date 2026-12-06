@@ -25,7 +25,7 @@ import type {
 } from "./types";
 
 const MAX_PAYLOAD_LENGTH = 50_000;
-const MAX_SUBMISSIONS_PER_DEVICE = 2;
+const MAX_SUBMISSIONS_PER_DEVICE = 1;
 
 function payloadLength(values: unknown) {
   try {

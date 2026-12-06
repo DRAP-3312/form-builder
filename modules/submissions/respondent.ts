@@ -31,10 +31,5 @@ export async function getRespondentHash(formId: string) {
   if (!ip) {
     return null;
   }
-  return buildRespondentHash(
-    env.BETTER_AUTH_SECRET,
-    formId,
-    ip,
-    requestHeaders.get("user-agent") ?? "",
-  );
+  return buildRespondentHash(env.BETTER_AUTH_SECRET, formId, ip);
 }
