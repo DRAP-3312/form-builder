@@ -7,9 +7,13 @@ export function respondedCookieName(formId: string) {
 }
 
 export function extractClientIp(requestHeaders: HeaderReader) {
-  const forwarded = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const ip = forwarded || requestHeaders.get("x-real-ip")?.trim();
-  return ip || null;
+  const realIp = requestHeaders.get("x-real-ip")?.trim();
+  if (realIp) {
+    return realIp;
+  }
+  const forwardedChain = requestHeaders.get("x-forwarded-for")?.split(",") ?? [];
+  const nearestProxyEntry = forwardedChain[forwardedChain.length - 1]?.trim();
+  return nearestProxyEntry || null;
 }
 
 export function buildRespondentHash(

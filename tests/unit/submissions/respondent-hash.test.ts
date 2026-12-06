@@ -10,14 +10,19 @@ function headersOf(values: Record<string, string>) {
 }
 
 describe("extractClientIp", () => {
-  it("uses the first address of x-forwarded-for", () => {
-    expect(extractClientIp(headersOf({ "x-forwarded-for": "203.0.113.7, 10.0.0.1" }))).toBe(
-      "203.0.113.7",
-    );
+  it("prefers x-real-ip", () => {
+    expect(
+      extractClientIp(
+        headersOf({ "x-real-ip": "198.51.100.4", "x-forwarded-for": "1.2.3.4, 203.0.113.7" }),
+      ),
+    ).toBe("198.51.100.4");
   });
 
-  it("falls back to x-real-ip", () => {
-    expect(extractClientIp(headersOf({ "x-real-ip": "198.51.100.4" }))).toBe("198.51.100.4");
+  it("uses the last x-forwarded-for entry, which the nearest proxy added", () => {
+    expect(extractClientIp(headersOf({ "x-forwarded-for": "1.2.3.4, 203.0.113.7" }))).toBe(
+      "203.0.113.7",
+    );
+    expect(extractClientIp(headersOf({ "x-forwarded-for": "203.0.113.7" }))).toBe("203.0.113.7");
   });
 
   it("returns null when there is no address", () => {

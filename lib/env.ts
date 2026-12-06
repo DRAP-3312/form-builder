@@ -6,6 +6,10 @@ const envSchema = z.object({
   BETTER_AUTH_SECRET: z.string().min(32),
   BETTER_AUTH_URL: z.url(),
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  NETWORK_LIMIT_ENABLED: z
+    .enum(["true", "false"])
+    .default("true")
+    .transform((value) => value === "true"),
 });
 
 export const env = envSchema.parse({
@@ -13,4 +17,5 @@ export const env = envSchema.parse({
   BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
   BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
   NODE_ENV: process.env.NODE_ENV,
+  NETWORK_LIMIT_ENABLED: process.env.NETWORK_LIMIT_ENABLED,
 });

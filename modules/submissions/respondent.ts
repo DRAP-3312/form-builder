@@ -22,6 +22,9 @@ export async function rememberRespondent(formId: string) {
 }
 
 export async function getRespondentHash(formId: string) {
+  if (!env.NETWORK_LIMIT_ENABLED) {
+    return null;
+  }
   const requestHeaders = await headers();
   const ip = extractClientIp(requestHeaders);
   if (!ip) {
