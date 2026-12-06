@@ -26,7 +26,7 @@ export function FormSteps({ current, formId }: FormStepsProps) {
 
   return (
     <nav aria-label={t("label")}>
-      <ol className="flex flex-wrap items-center gap-2 text-sm">
+      <ol className="-ml-2 flex flex-wrap items-center gap-2 text-sm">
         {stepOrder.map((step, index) => {
           const isCurrent = step === current;
           const content = (

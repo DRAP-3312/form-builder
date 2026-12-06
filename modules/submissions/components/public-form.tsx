@@ -4,8 +4,14 @@ import { useState, useTransition, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useValidationTranslator } from "@/i18n/use-validation-translator";
-import { FORM_ERROR_KEY, validateSubmission } from "@/modules/fields/answer-schema";
-import { FieldRenderer, type FieldInputValue } from "@/modules/fields/components/field-renderer";
+import {
+  FORM_ERROR_KEY,
+  validateSubmission,
+} from "@/modules/fields/answer-schema";
+import {
+  FieldRenderer,
+  type FieldInputValue,
+} from "@/modules/fields/components/field-renderer";
 import type { FormFieldDTO } from "@/modules/fields/types";
 import { getThemeStyle, primaryButtonStyle } from "@/modules/forms/theme";
 import type { FormTheme } from "@/modules/forms/types";
@@ -19,7 +25,26 @@ type PublicFormProps = {
   theme: FormTheme;
 };
 
-export function PublicForm({ slug, title, description, fields, theme }: PublicFormProps) {
+function focusFirstInvalidField(
+  fields: FormFieldDTO[],
+  errors: Record<string, string>,
+) {
+  const firstInvalid = fields.find((field) => errors[field.id]);
+  if (!firstInvalid) {
+    return;
+  }
+  requestAnimationFrame(() =>
+    document.getElementById(`field-${firstInvalid.id}`)?.focus(),
+  );
+}
+
+export function PublicForm({
+  slug,
+  title,
+  description,
+  fields,
+  theme,
+}: PublicFormProps) {
   const t = useTranslations("submissions.public");
   const translateValidation = useValidationTranslator();
   const [values, setValues] = useState<Record<string, FieldInputValue>>({});
@@ -37,6 +62,7 @@ export function PublicForm({ slug, title, description, fields, theme }: PublicFo
     if (!validation.success) {
       setErrors(validation.errors);
       setFormMessage(validation.errors[FORM_ERROR_KEY] ?? null);
+      focusFirstInvalidField(fields, validation.errors);
       return;
     }
     setErrors({});
@@ -48,6 +74,7 @@ export function PublicForm({ slug, title, description, fields, theme }: PublicFo
         return;
       }
       setErrors(result.errors ?? {});
+      focusFirstInvalidField(fields, result.errors ?? {});
       setFormMessage(result.message ?? result.errors?.[FORM_ERROR_KEY] ?? null);
     });
   };
@@ -55,7 +82,9 @@ export function PublicForm({ slug, title, description, fields, theme }: PublicFo
   if (submitted) {
     return (
       <div className="flex flex-col gap-2 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">{t("thanksTitle")}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          {t("thanksTitle")}
+        </h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           {t("thanksBody", { title })}
         </p>
@@ -73,7 +102,9 @@ export function PublicForm({ slug, title, description, fields, theme }: PublicFo
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
         {description ? (
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">{description}</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            {description}
+          </p>
         ) : null}
       </div>
       {fields.map((field) => (
@@ -83,10 +114,15 @@ export function PublicForm({ slug, title, description, fields, theme }: PublicFo
           value={values[field.id]}
           error={errors[field.id]}
           disabled={isPending}
-          onChange={(value) => setValues((current) => ({ ...current, [field.id]: value }))}
+          onChange={(value) =>
+            setValues((current) => ({ ...current, [field.id]: value }))
+          }
         />
       ))}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+      >
         <label>
           {t("honeypotLabel")}
           <input

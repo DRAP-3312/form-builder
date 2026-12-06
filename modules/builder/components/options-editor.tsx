@@ -30,6 +30,7 @@ export function OptionsEditor({ options, onChange }: OptionsEditorProps) {
         {options.map((option, index) => (
           <li key={index} className="flex items-center gap-2">
             <Input
+              name={`option-${index + 1}`}
               aria-label={t("option", { number: index + 1 })}
               value={option}
               onChange={(event) =>
@@ -45,7 +46,9 @@ export function OptionsEditor({ options, onChange }: OptionsEditorProps) {
               aria-label={t("remove", { number: index + 1 })}
               disabled={options.length <= 1}
               className="px-3"
-              onClick={() => onChange(options.filter((_, itemIndex) => itemIndex !== index))}
+              onClick={() =>
+                onChange(options.filter((_, itemIndex) => itemIndex !== index))
+              }
             >
               ✕
             </Button>
@@ -56,7 +59,9 @@ export function OptionsEditor({ options, onChange }: OptionsEditorProps) {
         <Button
           variant="ghost"
           disabled={options.length >= MAX_OPTIONS}
-          onClick={() => onChange([...options, nextOptionLabel(options, defaultLabel)])}
+          onClick={() =>
+            onChange([...options, nextOptionLabel(options, defaultLabel)])
+          }
         >
           {t("add")}
         </Button>

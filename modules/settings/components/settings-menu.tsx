@@ -66,7 +66,7 @@ export function SettingsMenu() {
           id={panelId}
           role="group"
           aria-label={t("title")}
-          className="absolute right-0 top-full z-20 mt-2 flex w-72 flex-col gap-5 rounded-lg border border-zinc-200 bg-background p-4 shadow-lg dark:border-zinc-800"
+          className="absolute right-0 top-full z-20 mt-2 flex w-[22rem] max-w-[calc(100vw-2rem)] flex-col gap-5 rounded-lg border border-zinc-300 bg-background p-4 shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
         >
           <LanguageSelect />
           <ThemeSelect />

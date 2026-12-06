@@ -30,7 +30,9 @@ export function FieldCanvas() {
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
   );
 
   const handleDragEnd = ({ active, over }: DragEndEvent) => {
@@ -59,7 +61,9 @@ export function FieldCanvas() {
     >
       <SortableContext items={fieldIds} strategy={verticalListSortingStrategy}>
         {!hasSelection ? (
-          <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{t("selectHint")}</p>
+          <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">
+            {t("selectHint")}
+          </p>
         ) : null}
         <ul className="flex flex-col gap-3">
           {fields.map((field) => (

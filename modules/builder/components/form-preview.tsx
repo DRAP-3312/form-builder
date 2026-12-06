@@ -4,7 +4,10 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { validateSubmission } from "@/modules/fields/answer-schema";
-import { FieldRenderer, type FieldInputValue } from "@/modules/fields/components/field-renderer";
+import {
+  FieldRenderer,
+  type FieldInputValue,
+} from "@/modules/fields/components/field-renderer";
 import { getThemeStyle, primaryButtonStyle } from "@/modules/forms/theme";
 import type { FormTheme } from "@/modules/forms/types";
 import { useBuilderStore } from "../store-context";
@@ -39,13 +42,13 @@ export function FormPreview({ title, description, theme }: FormPreviewProps) {
       <div className="flex flex-col gap-1">
         <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
         {description ? (
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">{description}</p>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            {description}
+          </p>
         ) : null}
       </div>
       {fields.length === 0 ? (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          {t("empty")}
-        </p>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("empty")}</p>
       ) : (
         fields.map((field) => (
           <FieldRenderer
@@ -53,7 +56,9 @@ export function FormPreview({ title, description, theme }: FormPreviewProps) {
             field={field}
             value={values[field.id]}
             error={errors[field.id]}
-            onChange={(value) => setValues((current) => ({ ...current, [field.id]: value }))}
+            onChange={(value) =>
+              setValues((current) => ({ ...current, [field.id]: value }))
+            }
           />
         ))
       )}
@@ -63,7 +68,11 @@ export function FormPreview({ title, description, theme }: FormPreviewProps) {
         </p>
       ) : null}
       <div>
-        <Button type="submit" disabled={fields.length === 0} style={primaryButtonStyle}>
+        <Button
+          type="submit"
+          disabled={fields.length === 0}
+          style={primaryButtonStyle}
+        >
           {t("submit")}
         </Button>
       </div>

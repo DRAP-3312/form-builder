@@ -16,8 +16,12 @@ export function BuilderToolbar({ title }: BuilderToolbarProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex min-w-0 flex-col gap-1">
-        <h1 className="truncate text-2xl font-semibold tracking-tight">{title}</h1>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("autosaveHint")}</p>
+        <h1 className="truncate text-2xl font-semibold tracking-tight">
+          {title}
+        </h1>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          {t("autosaveHint")}
+        </p>
       </div>
       <div className="flex items-center gap-3">
         <span

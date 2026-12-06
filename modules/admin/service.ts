@@ -14,6 +14,7 @@ import {
   countSubmissionsByOwner,
   countTotals,
   countUsers,
+  deleteSubmissionsByOwner,
   findUserForGuard,
   findUsersPage,
 } from "./repository";
@@ -108,7 +109,11 @@ export async function listUsers(
 
   return {
     users: records.map((record) =>
-      toAdminUserDTO(record, published.get(record.id) ?? 0, submissions.get(record.id) ?? 0),
+      toAdminUserDTO(
+        record,
+        published.get(record.id) ?? 0,
+        submissions.get(record.id) ?? 0,
+      ),
     ),
     total,
     page: currentPage,
@@ -117,7 +122,11 @@ export async function listUsers(
   };
 }
 
-export async function blockUser(admin: UserDTO, userId: string, reason: string) {
+export async function blockUser(
+  admin: UserDTO,
+  userId: string,
+  reason: string,
+) {
   await loadManageableTarget(admin, userId);
   await runAuthCommand(async () =>
     auth.api.banUser({
@@ -136,6 +145,7 @@ export async function unblockUser(admin: UserDTO, userId: string) {
 
 export async function deleteUser(admin: UserDTO, userId: string) {
   await loadManageableTarget(admin, userId);
+  await deleteSubmissionsByOwner(userId);
   await runAuthCommand(async () =>
     auth.api.removeUser({ body: { userId }, headers: await headers() }),
   );

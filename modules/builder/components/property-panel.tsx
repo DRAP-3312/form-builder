@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
@@ -19,6 +19,12 @@ export function FieldSettings({ field }: { field: FormFieldDTO }) {
   const removeField = useBuilderStore((state) => state.removeField);
   const fieldError = useBuilderStore((state) => state.fieldErrors[field.id]);
   const [confirmingRemoval, setConfirmingRemoval] = useState(false);
+  const labelInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    labelInputRef.current?.focus();
+    labelInputRef.current?.select();
+  }, []);
 
   return (
     <div className="flex flex-col gap-4">
@@ -28,8 +34,11 @@ export function FieldSettings({ field }: { field: FormFieldDTO }) {
       <Field label={t("question")} htmlFor={`label-${field.id}`}>
         <Input
           id={`label-${field.id}`}
+          ref={labelInputRef}
           value={field.label}
-          onChange={(event) => updateField(field.id, { label: event.target.value })}
+          onChange={(event) =>
+            updateField(field.id, { label: event.target.value })
+          }
         />
       </Field>
       <Field label={t("description")} htmlFor={`description-${field.id}`}>
@@ -37,19 +46,27 @@ export function FieldSettings({ field }: { field: FormFieldDTO }) {
           id={`description-${field.id}`}
           className="min-h-16"
           value={field.description ?? ""}
-          onChange={(event) => updateField(field.id, { description: event.target.value })}
+          onChange={(event) =>
+            updateField(field.id, { description: event.target.value })
+          }
         />
       </Field>
       <label className="flex items-center gap-2 text-sm">
         <input
           type="checkbox"
+          name={`required-${field.id}`}
           checked={field.required}
-          onChange={(event) => updateField(field.id, { required: event.target.checked })}
+          onChange={(event) =>
+            updateField(field.id, { required: event.target.checked })
+          }
           className="size-4 accent-foreground"
         />
         {t("required")}
       </label>
-      <ConfigEditor field={field} onChange={(config) => updateField(field.id, { config })} />
+      <ConfigEditor
+        field={field}
+        onChange={(config) => updateField(field.id, { config })}
+      />
       {fieldError ? (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {translateValidation(fieldError)}
@@ -62,10 +79,16 @@ export function FieldSettings({ field }: { field: FormFieldDTO }) {
               {t("removeWarning")}
             </p>
             <div className="flex gap-2">
-              <Button variant="danger" onClick={() => void removeField(field.id)}>
+              <Button
+                variant="danger"
+                onClick={() => void removeField(field.id)}
+              >
                 {t("removeConfirm")}
               </Button>
-              <Button variant="ghost" onClick={() => setConfirmingRemoval(false)}>
+              <Button
+                variant="ghost"
+                onClick={() => setConfirmingRemoval(false)}
+              >
                 {t("cancel")}
               </Button>
             </div>

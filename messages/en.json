@@ -99,7 +99,9 @@
       "empty": "You don't have any forms yet.",
       "createFirst": "Create your first form",
       "responses": "{count, plural, one {# response} other {# responses}}",
-      "updated": "Updated {date}"
+      "updated": "Updated {date}",
+      "editQuestions": "Edit questions",
+      "viewResponses": "View responses"
     },
     "status": {
       "DRAFT": "Draft",
@@ -109,7 +111,8 @@
     "actions": {
       "publish": "Publish",
       "close": "Close responses",
-      "reopen": "Reopen"
+      "reopen": "Reopen",
+      "publishNeedsFields": "Add at least one question to be able to publish."
     },
     "details": {
       "title": "Title",
@@ -124,14 +127,12 @@
     "new": {
       "back": "← Back to my forms",
       "title": "New form",
-      "hint": "Start with a title and a description. Next you'll add the questions and, finally, configure the form. You can switch steps whenever you want."
+      "hint": "Start with a title and a description. Next you'll add the questions and, finally, configure the form."
     },
     "settings": {
       "back": "← Back to my forms",
       "fields": {
-        "title": "Fields",
-        "count": "{count, plural, one {# field} other {# fields}}",
-        "openBuilder": "Open builder"
+        "count": "{count, plural, one {# field} other {# fields}}"
       },
       "responses": {
         "title": "Responses",
@@ -161,7 +162,6 @@
       "group": "Primary color",
       "custom": "Custom",
       "preview": "This is how the button will look",
-      "save": "Save color",
       "saving": "Saving...",
       "saved": "Color saved",
       "presets": {
@@ -187,6 +187,10 @@
       "published": "Published: {value}",
       "total": "Forms: {value}",
       "publishedFullHint": "To publish another, close or delete one of the published forms."
+    },
+    "publicLink": {
+      "copy": "Copy link",
+      "copied": "Link copied"
     }
   },
   "fields": {
@@ -246,7 +250,8 @@
     "toolbar": {
       "saving": "Saving...",
       "saved": "Changes saved",
-      "autosaveHint": "Your changes are saved automatically."
+      "autosaveHint": "Your changes are saved automatically.",
+      "back": "← Back to my forms"
     },
     "palette": {
       "title": "Add field",

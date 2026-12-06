@@ -106,3 +106,7 @@ export function findUserForGuard(userId: string) {
     select: { id: true, role: true, banned: true },
   });
 }
+
+export async function deleteSubmissionsByOwner(userId: string) {
+  await db.submission.deleteMany({ where: { form: { userId } } });
+}

@@ -10,9 +10,14 @@ import type { FormStatus } from "../types";
 type FormStatusActionsProps = {
   formId: string;
   status: FormStatus;
+  canPublish: boolean;
 };
 
-export function FormStatusActions({ formId, status }: FormStatusActionsProps) {
+export function FormStatusActions({
+  formId,
+  status,
+  canPublish,
+}: FormStatusActionsProps) {
   const t = useTranslations("forms.actions");
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -34,13 +39,20 @@ export function FormStatusActions({ formId, status }: FormStatusActionsProps) {
           <Button
             key={transition.to}
             variant={transition.to === "PUBLISHED" ? "primary" : "ghost"}
-            disabled={isPending}
+            disabled={
+              isPending || (transition.to === "PUBLISHED" && !canPublish)
+            }
             onClick={() => changeStatus(transition.to)}
           >
             {t(transition.action)}
           </Button>
         ))}
       </div>
+      {!canPublish && status === "DRAFT" ? (
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          {t("publishNeedsFields")}
+        </p>
+      ) : null}
       {serverError ? (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {serverError}

@@ -14,10 +14,11 @@ export async function FormList() {
   if (forms.length === 0) {
     return (
       <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-zinc-300 px-6 py-12 text-center dark:border-zinc-700">
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          {t("empty")}
-        </p>
-        <Link href="/dashboard/forms/new" className={getButtonClassName("primary")}>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("empty")}</p>
+        <Link
+          href="/dashboard/forms/new"
+          className={getButtonClassName("primary")}
+        >
           {t("createFirst")}
         </Link>
       </div>
@@ -52,14 +53,28 @@ export async function FormList() {
               })}
             </p>
           </div>
-          {form.status === "PUBLISHED" ? (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
             <Link
-              href={`/f/${form.slug}`}
-              className="text-sm font-medium text-foreground underline"
+              href={`/dashboard/forms/${form.id}/builder`}
+              className="text-zinc-600 hover:underline dark:text-zinc-400"
             >
-              /f/{form.slug}
+              {t("editQuestions")}
             </Link>
-          ) : null}
+            <Link
+              href={`/dashboard/forms/${form.id}/responses`}
+              className="text-zinc-600 hover:underline dark:text-zinc-400"
+            >
+              {t("viewResponses")}
+            </Link>
+            {form.status === "PUBLISHED" ? (
+              <Link
+                href={`/f/${form.slug}`}
+                className="font-medium text-foreground underline"
+              >
+                /f/{form.slug}
+              </Link>
+            ) : null}
+          </div>
         </li>
       ))}
     </ul>

@@ -37,6 +37,7 @@ export function RegisterForm() {
       <Field label={t("name")} htmlFor="name" error={errors.name?.message}>
         <Input
           id="name"
+          autoFocus
           type="text"
           autoComplete="name"
           placeholder={t("namePlaceholder")}

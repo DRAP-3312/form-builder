@@ -8,7 +8,7 @@ export default function NewFormPage() {
   const t = useTranslations("forms.new");
 
   return (
-    <PageContainer>
+    <PageContainer wide>
       <div className="step-enter flex max-w-2xl flex-col gap-6">
         <div className="flex flex-col gap-3">
           <Link

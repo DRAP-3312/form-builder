@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { FormStepActions, FormSteps } from "@/components/form-steps";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,8 @@ type BuilderAppProps = {
 export function BuilderApp({ form, initialFields }: BuilderAppProps) {
   return (
     <BuilderStoreProvider formId={form.id} initialFields={initialFields}>
-      <div className="step-enter mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6">
+      <div className="step-enter mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-8">
+        <BackLink />
         <FormSteps current="questions" formId={form.id} />
         <BuilderToolbar title={form.title} />
         <ErrorBanner />
@@ -37,6 +39,19 @@ export function BuilderApp({ form, initialFields }: BuilderAppProps) {
         <FormStepActions current="questions" formId={form.id} />
       </div>
     </BuilderStoreProvider>
+  );
+}
+
+function BackLink() {
+  const t = useTranslations("builder.toolbar");
+
+  return (
+    <Link
+      href="/dashboard"
+      className="-mb-3 w-fit text-sm text-zinc-600 hover:underline dark:text-zinc-400"
+    >
+      {t("back")}
+    </Link>
   );
 }
 
@@ -75,8 +90,8 @@ function BuilderWorkspace({
   const t = useTranslations("builder.preview");
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[13rem_minmax(0,1fr)_26rem]">
-      <aside>
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[13rem_minmax(0,1fr)_26rem]">
+      <aside className="lg:col-span-2 xl:col-span-1">
         <FieldPalette />
       </aside>
       <div>
@@ -84,7 +99,7 @@ function BuilderWorkspace({
       </div>
       <aside
         aria-labelledby="preview-title"
-        className="flex flex-col gap-3 xl:sticky xl:top-6 xl:max-h-[calc(100vh-3rem)] xl:self-start xl:overflow-y-auto"
+        className="-m-1 flex flex-col gap-3 p-1 lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:self-start lg:overflow-y-auto"
       >
         <h2
           id="preview-title"

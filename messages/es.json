@@ -99,7 +99,9 @@
       "empty": "Todavía no tienes formularios.",
       "createFirst": "Crear tu primer formulario",
       "responses": "{count, plural, one {# respuesta} other {# respuestas}}",
-      "updated": "Actualizado {date}"
+      "updated": "Actualizado {date}",
+      "editQuestions": "Editar preguntas",
+      "viewResponses": "Ver respuestas"
     },
     "status": {
       "DRAFT": "Borrador",
@@ -109,7 +111,8 @@
     "actions": {
       "publish": "Publicar",
       "close": "Cerrar respuestas",
-      "reopen": "Reabrir"
+      "reopen": "Reabrir",
+      "publishNeedsFields": "Agrega al menos una pregunta para poder publicar."
     },
     "details": {
       "title": "Título",
@@ -124,14 +127,12 @@
     "new": {
       "back": "← Volver a mis formularios",
       "title": "Nuevo formulario",
-      "hint": "Empieza con un título y una descripción. Después agregarás las preguntas y, al final, configurarás el formulario. Puedes cambiar de paso cuando quieras."
+      "hint": "Empieza con un título y una descripción. Después agregarás las preguntas y, al final, configurarás el formulario."
     },
     "settings": {
       "back": "← Volver a mis formularios",
       "fields": {
-        "title": "Campos",
-        "count": "{count, plural, one {# campo} other {# campos}}",
-        "openBuilder": "Abrir constructor"
+        "count": "{count, plural, one {# campo} other {# campos}}"
       },
       "responses": {
         "title": "Respuestas",
@@ -161,7 +162,6 @@
       "group": "Color principal",
       "custom": "Personalizado",
       "preview": "Así se verá el botón",
-      "save": "Guardar color",
       "saving": "Guardando...",
       "saved": "Color guardado",
       "presets": {
@@ -187,6 +187,10 @@
       "published": "Publicados: {value}",
       "total": "Formularios: {value}",
       "publishedFullHint": "Para publicar otro, cierra o elimina uno de los publicados."
+    },
+    "publicLink": {
+      "copy": "Copiar enlace",
+      "copied": "Enlace copiado"
     }
   },
   "fields": {
@@ -246,7 +250,8 @@
     "toolbar": {
       "saving": "Guardando...",
       "saved": "Cambios guardados",
-      "autosaveHint": "Tus cambios se guardan automáticamente."
+      "autosaveHint": "Tus cambios se guardan automáticamente.",
+      "back": "← Volver a mis formularios"
     },
     "palette": {
       "title": "Agregar campo",

@@ -8,6 +8,7 @@ import { countFields } from "@/modules/fields/service";
 import { getForm } from "../service";
 import { DeleteFormButton } from "./delete-form-button";
 import { FormLimitForm } from "./form-limit-form";
+import { FormPublicLink } from "./form-public-link";
 import { FormStatusActions } from "./form-status-actions";
 import { FormThemeForm } from "./form-theme-form";
 import { StatusBadge } from "./status-badge";
@@ -25,7 +26,7 @@ export async function FormSettings({ formId }: { formId: string }) {
   const t = await getTranslations("forms.settings");
 
   return (
-    <div className="step-enter flex max-w-2xl flex-col gap-6">
+    <div className="step-enter flex flex-col gap-6">
       <div className="flex flex-col gap-4">
         <Link
           href="/dashboard"
@@ -35,74 +36,70 @@ export async function FormSettings({ formId }: { formId: string }) {
         </Link>
         <FormSteps current="settings" formId={form.id} />
         <div className="flex items-center gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight">{form.title}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {form.title}
+          </h1>
           <StatusBadge status={form.status} />
         </div>
         {form.status === "PUBLISHED" ? (
-          <Link
-            href={`/f/${form.slug}`}
-            className="text-sm font-medium text-foreground underline"
-          >
-            /f/{form.slug}
-          </Link>
+          <FormPublicLink slug={form.slug} />
         ) : null}
       </div>
 
-      <section className={cardClassName}>
-        <h2 className="text-lg font-medium">{t("fields.title")}</h2>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          {t("fields.count", { count: fieldCount })}
-        </p>
-        <div>
-          <Link
-            href={`/dashboard/forms/${form.id}/builder`}
-            className={getButtonClassName("primary")}
-          >
-            {t("fields.openBuilder")}
-          </Link>
-        </div>
-      </section>
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        <section className={cardClassName}>
+          <h2 className="text-lg font-medium">{t("statusTitle")}</h2>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            {t("fields.count", { count: fieldCount })}
+          </p>
+          <FormStatusActions
+            formId={form.id}
+            status={form.status}
+            canPublish={fieldCount > 0}
+          />
+        </section>
 
-      <section className={cardClassName}>
-        <h2 className="text-lg font-medium">{t("responses.title")}</h2>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          {t("responses.count", { count: form.responseCount })}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href={`/dashboard/forms/${form.id}/responses`}
-            className={getButtonClassName("ghost")}
-          >
-            {t("responses.view")}
-          </Link>
-          <Link
-            href={`/dashboard/forms/${form.id}/stats`}
-            className={getButtonClassName("ghost")}
-          >
-            {t("responses.stats")}
-          </Link>
-        </div>
-      </section>
+        <section className={cardClassName}>
+          <h2 className="text-lg font-medium">{t("responses.title")}</h2>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            {t("responses.count", { count: form.responseCount })}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href={`/dashboard/forms/${form.id}/responses`}
+              className={getButtonClassName("ghost")}
+            >
+              {t("responses.view")}
+            </Link>
+            <Link
+              href={`/dashboard/forms/${form.id}/stats`}
+              className={getButtonClassName("ghost")}
+            >
+              {t("responses.stats")}
+            </Link>
+          </div>
+        </section>
 
-      <section className={cardClassName}>
-        <h2 className="text-lg font-medium">{t("statusTitle")}</h2>
-        <FormStatusActions formId={form.id} status={form.status} />
-      </section>
+        <section className={cardClassName}>
+          <h2 className="text-lg font-medium">{t("limit.title")}</h2>
+          <FormLimitForm
+            formId={form.id}
+            initialValue={form.limitOneResponse}
+          />
+        </section>
 
-      <section className={cardClassName}>
-        <h2 className="text-lg font-medium">{t("limit.title")}</h2>
-        <FormLimitForm formId={form.id} initialValue={form.limitOneResponse} />
-      </section>
+        <section className={cardClassName}>
+          <h2 className="text-lg font-medium">{t("appearanceTitle")}</h2>
+          <FormThemeForm formId={form.id} initialTheme={form.theme} />
+        </section>
 
-      <section className={cardClassName}>
-        <h2 className="text-lg font-medium">{t("appearanceTitle")}</h2>
-        <FormThemeForm formId={form.id} initialTheme={form.theme} />
-      </section>
-
-      <section className={`${cardClassName} border-red-300 dark:border-red-900`}>
-        <h2 className="text-lg font-medium">{t("dangerTitle")}</h2>
-        <DeleteFormButton formId={form.id} />
-      </section>
+        <section
+          className={`${cardClassName} border-red-300 lg:col-span-2 dark:border-red-900`}
+        >
+          <h2 className="text-lg font-medium">{t("dangerTitle")}</h2>
+          <DeleteFormButton formId={form.id} />
+        </section>
+      </div>
       <FormStepActions current="settings" formId={form.id} />
     </div>
   );

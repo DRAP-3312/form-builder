@@ -58,6 +58,7 @@ export function FormDetailsForm({
       <Field label={t("title")} htmlFor="title" error={errors.title?.message}>
         <Input
           id="title"
+          autoFocus
           type="text"
           placeholder={t("titlePlaceholder")}
           {...register("title")}

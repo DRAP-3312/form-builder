@@ -37,6 +37,7 @@ export function LoginForm() {
       <Field label={t("email")} htmlFor="email" error={errors.email?.message}>
         <Input
           id="email"
+          autoFocus
           type="email"
           autoComplete="email"
           placeholder={t("emailPlaceholder")}

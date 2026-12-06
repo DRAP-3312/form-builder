@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { IntlProvider } from "@/components/intl-provider";
+import { ThemeSync } from "@/modules/settings/components/theme-sync";
 import { themeInitScript } from "@/modules/settings/theme";
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col">
+        <ThemeSync />
         <Suspense fallback={null}>
           <IntlProvider>{children}</IntlProvider>
         </Suspense>

@@ -62,7 +62,9 @@ function NumberInput({
         type="number"
         value={value ?? ""}
         onChange={(event) =>
-          onChange(event.target.value === "" ? undefined : Number(event.target.value))
+          onChange(
+            event.target.value === "" ? undefined : Number(event.target.value),
+          )
         }
       />
     </Field>
@@ -80,14 +82,18 @@ export function ConfigEditor({ field, onChange }: ConfigEditorProps) {
           <PlaceholderInput
             fieldId={field.id}
             value={field.config.placeholder}
-            onChange={(placeholder) => onChange(compact({ ...field.config, placeholder }))}
+            onChange={(placeholder) =>
+              onChange(compact({ ...field.config, placeholder }))
+            }
           />
           <NumberInput
             fieldId={field.id}
             name="max-length"
             label={t("maxLength")}
             value={field.config.maxLength}
-            onChange={(maxLength) => onChange(compact({ ...field.config, maxLength }))}
+            onChange={(maxLength) =>
+              onChange(compact({ ...field.config, maxLength }))
+            }
           />
         </>
       );
@@ -96,7 +102,9 @@ export function ConfigEditor({ field, onChange }: ConfigEditorProps) {
         <PlaceholderInput
           fieldId={field.id}
           value={field.config.placeholder}
-          onChange={(placeholder) => onChange(compact({ ...field.config, placeholder }))}
+          onChange={(placeholder) =>
+            onChange(compact({ ...field.config, placeholder }))
+          }
         />
       );
     case "NUMBER":
@@ -105,7 +113,9 @@ export function ConfigEditor({ field, onChange }: ConfigEditorProps) {
           <PlaceholderInput
             fieldId={field.id}
             value={field.config.placeholder}
-            onChange={(placeholder) => onChange(compact({ ...field.config, placeholder }))}
+            onChange={(placeholder) =>
+              onChange(compact({ ...field.config, placeholder }))
+            }
           />
           <NumberInput
             fieldId={field.id}
@@ -126,7 +136,12 @@ export function ConfigEditor({ field, onChange }: ConfigEditorProps) {
               type="checkbox"
               checked={field.config.integer ?? false}
               onChange={(event) =>
-                onChange(compact({ ...field.config, integer: event.target.checked || undefined }))
+                onChange(
+                  compact({
+                    ...field.config,
+                    integer: event.target.checked || undefined,
+                  }),
+                )
               }
               className="size-4 accent-foreground"
             />

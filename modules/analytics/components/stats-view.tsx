@@ -25,7 +25,9 @@ export async function StatsView({ formId }: { formId: string }) {
           {t("back")}
         </Link>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {t("title")}
+          </h1>
           <a
             href={`/api/forms/${formId}/export`}
             download
@@ -37,10 +39,15 @@ export async function StatsView({ formId }: { formId: string }) {
       </div>
 
       <section aria-labelledby="total-title" className="flex flex-col gap-1">
-        <h2 id="total-title" className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+        <h2
+          id="total-title"
+          className="text-sm font-medium text-zinc-600 dark:text-zinc-400"
+        >
           {t("total")}
         </h2>
-        <p className="text-4xl font-semibold tracking-tight">{stats.totalSubmissions}</p>
+        <p className="text-4xl font-semibold tracking-tight">
+          {stats.totalSubmissions}
+        </p>
       </section>
 
       <section aria-labelledby="daily-title" className="flex flex-col gap-3">

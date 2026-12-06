@@ -69,10 +69,16 @@ async function lockUserForms(tx: Prisma.TransactionClient, userId: string) {
   await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${userId}))`;
 }
 
-export function insertFormWithinLimit(data: NewFormData, maxForms: number | null) {
+export function insertFormWithinLimit(
+  data: NewFormData,
+  maxForms: number | null,
+) {
   return db.$transaction(async (tx) => {
     await lockUserForms(tx, data.userId);
-    if (maxForms !== null && (await tx.form.count({ where: { userId: data.userId } })) >= maxForms) {
+    if (
+      maxForms !== null &&
+      (await tx.form.count({ where: { userId: data.userId } })) >= maxForms
+    ) {
       return null;
     }
     return tx.form.create({ data, select: formSelect });
@@ -96,7 +102,11 @@ export async function updateFormDetails(
   return result.count > 0;
 }
 
-export async function updateFormTheme(id: string, userId: string, theme: FormTheme) {
+export async function updateFormTheme(
+  id: string,
+  userId: string,
+  theme: FormTheme,
+) {
   const result = await db.form.updateMany({
     where: { id, userId },
     data: { theme: theme as Prisma.InputJsonValue },
@@ -104,7 +114,11 @@ export async function updateFormTheme(id: string, userId: string, theme: FormThe
   return result.count > 0;
 }
 
-export async function updateFormLimit(id: string, userId: string, limitOneResponse: boolean) {
+export async function updateFormLimit(
+  id: string,
+  userId: string,
+  limitOneResponse: boolean,
+) {
   const result = await db.form.updateMany({
     where: { id, userId },
     data: { limitOneResponse },
@@ -124,7 +138,8 @@ export function updateFormStatusWithinLimit(
     if (
       to === "PUBLISHED" &&
       maxPublished !== null &&
-      (await tx.form.count({ where: { userId, status: "PUBLISHED" } })) >= maxPublished
+      (await tx.form.count({ where: { userId, status: "PUBLISHED" } })) >=
+        maxPublished
     ) {
       return "limit";
     }
@@ -137,6 +152,9 @@ export function updateFormStatusWithinLimit(
 }
 
 export async function deleteFormByUser(id: string, userId: string) {
-  const result = await db.form.deleteMany({ where: { id, userId } });
-  return result.count > 0;
+  return db.$transaction(async (tx) => {
+    await tx.submission.deleteMany({ where: { formId: id, form: { userId } } });
+    const result = await tx.form.deleteMany({ where: { id, userId } });
+    return result.count > 0;
+  });
 }

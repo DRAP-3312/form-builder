@@ -9,7 +9,7 @@ export default function ResponseDetailPage(
   const common = useTranslations("common");
 
   return (
-    <PageContainer>
+    <PageContainer wide>
       <Suspense
         fallback={<p className="text-sm text-zinc-600 dark:text-zinc-400">{common("loading")}</p>}
       >
