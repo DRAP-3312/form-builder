@@ -10,13 +10,21 @@ import {
   insertForm,
   slugExists,
   updateFormDetails,
+  updateFormLimit as saveFormLimit,
   updateFormStatus,
   updateFormTheme as saveFormTheme,
 } from "./repository";
 import { appendRandomSuffix, slugify } from "./slug";
 import { canTransition } from "./status";
 import { parseFormTheme } from "./theme";
-import type { FormDetailsInput, FormDTO, FormStatus, FormTheme, PublicFormDTO } from "./types";
+import type {
+  FormDetailsInput,
+  FormDTO,
+  FormLimitInput,
+  FormStatus,
+  FormTheme,
+  PublicFormDTO,
+} from "./types";
 
 const MAX_SLUG_ATTEMPTS = 5;
 
@@ -74,12 +82,20 @@ export async function getPublicForm(slug: string): Promise<PublicFormDTO | null>
     description: record.description,
     status: record.status,
     theme: parseFormTheme(record.theme),
+    limitOneResponse: record.limitOneResponse,
     fields,
   };
 }
 
 export async function updateFormTheme(userId: string, formId: string, theme: FormTheme) {
   const updated = await saveFormTheme(formId, userId, theme);
+  if (!updated) {
+    throw await notFoundError();
+  }
+}
+
+export async function updateFormLimit(userId: string, formId: string, input: FormLimitInput) {
+  const updated = await saveFormLimit(formId, userId, input.limitOneResponse);
   if (!updated) {
     throw await notFoundError();
   }

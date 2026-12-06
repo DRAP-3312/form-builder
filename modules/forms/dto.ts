@@ -11,6 +11,7 @@ export function toFormDTO(record: FormRecord): FormDTO {
     slug: record.slug,
     status: record.status,
     theme: parseFormTheme(record.theme),
+    limitOneResponse: record.limitOneResponse,
     responseCount: record._count.submissions,
     updatedAt: record.updatedAt.toISOString(),
   };

@@ -17,6 +17,10 @@ export const formThemeSchema = z.object({
     .transform((color) => color.toLowerCase()),
 });
 
+export const formLimitSchema = z.object({
+  limitOneResponse: z.boolean(),
+});
+
 export const formStatusSchema = z.enum(["DRAFT", "PUBLISHED", "CLOSED"]);
 
 export const formIdSchema = z.string().min(1);

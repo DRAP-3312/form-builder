@@ -1,12 +1,14 @@
 import type { z } from "zod";
 import type { FormFieldDTO } from "@/modules/fields/types";
-import type { formDetailsSchema, formThemeSchema } from "./schemas";
+import type { formDetailsSchema, formLimitSchema, formThemeSchema } from "./schemas";
 
 export type FormStatus = "DRAFT" | "PUBLISHED" | "CLOSED";
 
 export type FormDetailsInput = z.infer<typeof formDetailsSchema>;
 
 export type FormTheme = z.infer<typeof formThemeSchema>;
+
+export type FormLimitInput = z.infer<typeof formLimitSchema>;
 
 export type FormDTO = {
   id: string;
@@ -15,6 +17,7 @@ export type FormDTO = {
   slug: string;
   status: FormStatus;
   theme: FormTheme;
+  limitOneResponse: boolean;
   responseCount: number;
   updatedAt: string;
 };
@@ -25,6 +28,7 @@ export type PublicFormDTO = {
   description: string | null;
   status: Exclude<FormStatus, "DRAFT">;
   theme: FormTheme;
+  limitOneResponse: boolean;
   fields: FormFieldDTO[];
 };
 

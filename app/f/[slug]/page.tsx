@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getPublicForm } from "@/modules/forms/service";
 import { PublicForm } from "@/modules/submissions/components/public-form";
+import { hasRespondedBefore } from "@/modules/submissions/service";
 
 export default function PublicFormPage(props: PageProps<"/f/[slug]">) {
   const common = useTranslations("common");
@@ -33,6 +34,18 @@ async function PublicFormLoader({ params }: { params: PageProps<"/f/[slug]">["pa
         <h1 className="text-2xl font-semibold tracking-tight">{form.title}</h1>
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           {t("closed")}
+        </p>
+      </div>
+    );
+  }
+
+  if (form.limitOneResponse && (await hasRespondedBefore(form.id))) {
+    const t = await getTranslations("submissions.public");
+    return (
+      <div className="flex flex-col gap-2 text-center">
+        <h1 className="text-2xl font-semibold tracking-tight">{t("alreadyTitle")}</h1>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          {t("alreadyBody", { title: form.title })}
         </p>
       </div>
     );

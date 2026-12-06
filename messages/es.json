@@ -135,7 +135,13 @@
       "appearanceTitle": "Apariencia",
       "generalTitle": "Información general",
       "dangerTitle": "Zona de peligro",
-      "loading": "Cargando..."
+      "loading": "Cargando...",
+      "limit": {
+        "title": "Límite de respuestas",
+        "label": "Una respuesta por persona",
+        "hint": "Dificulta los envíos repetidos con una cookie y una huella de la red del visitante. No es infalible: quien cambie de navegador y de red puede volver a responder.",
+        "saved": "Cambio guardado"
+      }
     },
     "delete": {
       "button": "Eliminar formulario",
@@ -281,7 +287,9 @@
       "honeypotLabel": "No completes este campo",
       "submit": "Enviar",
       "pending": "Enviando...",
-      "closed": "Este formulario ya no acepta respuestas."
+      "closed": "Este formulario ya no acepta respuestas.",
+      "alreadyTitle": "Ya respondiste este formulario",
+      "alreadyBody": "Gracias por tu respuesta a «{title}»."
     },
     "list": {
       "title": "Respuestas",
@@ -298,7 +306,8 @@
     "errors": {
       "tooLong": "Las respuestas son demasiado largas",
       "notFound": "Formulario no encontrado",
-      "closed": "Este formulario ya no acepta respuestas"
+      "closed": "Este formulario ya no acepta respuestas",
+      "alreadyResponded": "Ya enviaste una respuesta a este formulario"
     }
   },
   "analytics": {

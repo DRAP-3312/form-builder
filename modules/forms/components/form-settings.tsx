@@ -7,6 +7,7 @@ import { countFields } from "@/modules/fields/service";
 import { getForm } from "../service";
 import { DeleteFormButton } from "./delete-form-button";
 import { FormDetailsForm } from "./form-details-form";
+import { FormLimitForm } from "./form-limit-form";
 import { FormStatusActions } from "./form-status-actions";
 import { FormThemeForm } from "./form-theme-form";
 import { StatusBadge } from "./status-badge";
@@ -82,6 +83,11 @@ export async function FormSettings({ formId }: { formId: string }) {
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-medium">{t("statusTitle")}</h2>
         <FormStatusActions formId={form.id} status={form.status} />
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <h2 className="text-lg font-medium">{t("limit.title")}</h2>
+        <FormLimitForm formId={form.id} initialValue={form.limitOneResponse} />
       </section>
 
       <section className="flex flex-col gap-3">

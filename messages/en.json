@@ -135,7 +135,13 @@
       "appearanceTitle": "Appearance",
       "generalTitle": "General information",
       "dangerTitle": "Danger zone",
-      "loading": "Loading..."
+      "loading": "Loading...",
+      "limit": {
+        "title": "Response limit",
+        "label": "One response per person",
+        "hint": "Makes repeated submissions harder using a cookie and a fingerprint of the visitor's network. It is not foolproof: someone who switches browser and network can respond again.",
+        "saved": "Change saved"
+      }
     },
     "delete": {
       "button": "Delete form",
@@ -281,7 +287,9 @@
       "honeypotLabel": "Do not fill in this field",
       "submit": "Submit",
       "pending": "Submitting...",
-      "closed": "This form is no longer accepting responses."
+      "closed": "This form is no longer accepting responses.",
+      "alreadyTitle": "You already answered this form",
+      "alreadyBody": "Thank you for your response to “{title}”."
     },
     "list": {
       "title": "Responses",
@@ -298,7 +306,8 @@
     "errors": {
       "tooLong": "The responses are too long",
       "notFound": "Form not found",
-      "closed": "This form is no longer accepting responses"
+      "closed": "This form is no longer accepting responses",
+      "alreadyResponded": "You already sent a response to this form"
     }
   },
   "analytics": {

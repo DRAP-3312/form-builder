@@ -10,6 +10,7 @@ const formSelect = {
   slug: true,
   status: true,
   theme: true,
+  limitOneResponse: true,
   updatedAt: true,
   _count: { select: { submissions: true } },
 } satisfies Prisma.FormSelect;
@@ -46,7 +47,14 @@ export function findFormByUser(id: string, userId: string) {
 export function findFormBySlug(slug: string) {
   return db.form.findUnique({
     where: { slug },
-    select: { id: true, title: true, description: true, status: true, theme: true },
+    select: {
+      id: true,
+      title: true,
+      description: true,
+      status: true,
+      theme: true,
+      limitOneResponse: true,
+    },
   });
 }
 
@@ -71,6 +79,14 @@ export async function updateFormTheme(id: string, userId: string, theme: FormThe
   const result = await db.form.updateMany({
     where: { id, userId },
     data: { theme: theme as Prisma.InputJsonValue },
+  });
+  return result.count > 0;
+}
+
+export async function updateFormLimit(id: string, userId: string, limitOneResponse: boolean) {
+  const result = await db.form.updateMany({
+    where: { id, userId },
+    data: { limitOneResponse },
   });
   return result.count > 0;
 }

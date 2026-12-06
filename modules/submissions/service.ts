@@ -3,10 +3,17 @@ import { getTranslations } from "next-intl/server";
 import { validateSubmission } from "@/modules/fields/answer-schema";
 import { getPublicForm } from "@/modules/forms/service";
 import { toSubmissionDetailDTO, toSubmissionSummaryDTO } from "./dto";
-import { findSubmissionById, findSubmissionsByForm, insertSubmission } from "./repository";
+import {
+  countSubmissionsByRespondent,
+  findSubmissionById,
+  findSubmissionsByForm,
+  insertSubmission,
+} from "./repository";
+import { getRespondentHash, hasRespondedCookie, rememberRespondent } from "./respondent";
 import type { SubmissionDetailDTO, SubmissionSummaryDTO, SubmitFormResult } from "./types";
 
 const MAX_PAYLOAD_LENGTH = 50_000;
+const MAX_SUBMISSIONS_PER_DEVICE = 2;
 
 function payloadLength(values: unknown) {
   try {
@@ -37,6 +44,20 @@ export async function submitPublicForm(
     return { success: false, message: t("closed") };
   }
 
+  let respondentHash: string | null = null;
+  if (form.limitOneResponse) {
+    if (await hasRespondedCookie(form.id)) {
+      return { success: false, message: t("alreadyResponded") };
+    }
+    respondentHash = await getRespondentHash(form.id);
+    if (
+      respondentHash &&
+      (await countSubmissionsByRespondent(form.id, respondentHash)) >= MAX_SUBMISSIONS_PER_DEVICE
+    ) {
+      return { success: false, message: t("alreadyResponded") };
+    }
+  }
+
   const validation = validateSubmission(form.fields, values);
   if (!validation.success) {
     return { success: false, errors: validation.errors };
@@ -48,8 +69,15 @@ export async function submitPublicForm(
       ? []
       : [{ fieldId: field.id, fieldLabel: field.label, fieldType: field.type, value }];
   });
-  await insertSubmission(form.id, answers);
+  await insertSubmission(form.id, answers, respondentHash);
+  if (form.limitOneResponse) {
+    await rememberRespondent(form.id);
+  }
   return { success: true };
+}
+
+export function hasRespondedBefore(formId: string) {
+  return hasRespondedCookie(formId);
 }
 
 export async function listSubmissions(
