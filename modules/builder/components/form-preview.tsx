@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
+import { ThemeScope } from "@/components/ui/theme-scope";
 import { validateSubmission } from "@/modules/fields/answer-schema";
 import {
   FieldRenderer,
@@ -33,11 +34,15 @@ export function FormPreview({ title, description, theme }: FormPreviewProps) {
   };
 
   return (
+    <ThemeScope
+      mode={theme.mode}
+      className="mx-auto w-full max-w-xl rounded-lg border border-zinc-200 p-6 dark:border-zinc-800"
+    >
     <form
       onSubmit={handleSubmit}
       noValidate
       style={getThemeStyle(theme)}
-      className="mx-auto flex w-full max-w-xl flex-col gap-6 rounded-lg border border-zinc-200 p-6 dark:border-zinc-800"
+      className="flex flex-col gap-6"
     >
       <div className="flex flex-col gap-1">
         <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
@@ -77,5 +82,6 @@ export function FormPreview({ title, description, theme }: FormPreviewProps) {
         </Button>
       </div>
     </form>
+    </ThemeScope>
   );
 }

@@ -159,11 +159,11 @@
       "cancel": "Cancel"
     },
     "theme": {
-      "group": "Primary color",
+      "group": "Accent color",
       "custom": "Custom",
       "preview": "This is how the button will look",
       "saving": "Saving...",
-      "saved": "Color saved",
+      "saved": "Theme saved",
       "presets": {
         "indigo": "Indigo",
         "blue": "Blue",
@@ -172,7 +172,19 @@
         "orange": "Orange",
         "pink": "Pink",
         "graphite": "Graphite"
-      }
+      },
+      "modeGroup": "Form background",
+      "modes": {
+        "auto": "Match the visitor",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "modeHints": {
+        "auto": "Each person sees it light or dark depending on their device settings.",
+        "light": "Everyone sees a light background, regardless of their device.",
+        "dark": "Everyone sees a dark background, regardless of their device."
+      },
+      "sample": "Form preview"
     },
     "errors": {
       "notFound": "Form not found",

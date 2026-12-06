@@ -11,7 +11,16 @@ describe("formThemeSchema", () => {
   it("accepts a six digit hex color and lowercases it", () => {
     expect(formThemeSchema.parse({ primaryColor: "#15803D" })).toEqual({
       primaryColor: "#15803d",
+      mode: "auto",
     });
+  });
+
+  it.each(["auto", "light", "dark"])("accepts the %s mode", (mode) => {
+    expect(formThemeSchema.parse({ primaryColor: "#15803d", mode }).mode).toBe(mode);
+  });
+
+  it.each(["", "sepia", "DARK", 1, null])("rejects the mode %j", (mode) => {
+    expect(formThemeSchema.safeParse({ primaryColor: "#15803d", mode }).success).toBe(false);
   });
 
   it.each(["red", "#fff", "#12345", "#gggggg", "15803d", "", "url(javascript:alert(1))"])(
@@ -24,18 +33,26 @@ describe("formThemeSchema", () => {
 
 describe("parseFormTheme", () => {
   it("falls back to the default color for an empty theme", () => {
-    expect(parseFormTheme({})).toEqual({ primaryColor: DEFAULT_PRIMARY_COLOR });
+    expect(parseFormTheme({})).toEqual({ primaryColor: DEFAULT_PRIMARY_COLOR, mode: "auto" });
   });
 
   it("falls back to the default color for invalid data", () => {
-    expect(parseFormTheme(null)).toEqual({ primaryColor: DEFAULT_PRIMARY_COLOR });
+    expect(parseFormTheme(null)).toEqual({ primaryColor: DEFAULT_PRIMARY_COLOR, mode: "auto" });
     expect(parseFormTheme({ primaryColor: "javascript" })).toEqual({
       primaryColor: DEFAULT_PRIMARY_COLOR,
+      mode: "auto",
     });
   });
 
   it("keeps a valid stored color", () => {
-    expect(parseFormTheme({ primaryColor: "#dc2626" })).toEqual({ primaryColor: "#dc2626" });
+    expect(parseFormTheme({ primaryColor: "#dc2626" })).toEqual({
+      primaryColor: "#dc2626",
+      mode: "auto",
+    });
+  });
+
+  it("keeps a stored mode", () => {
+    expect(parseFormTheme({ primaryColor: "#dc2626", mode: "dark" }).mode).toBe("dark");
   });
 });
 
@@ -54,7 +71,7 @@ describe("getReadableTextColor", () => {
 
 describe("getThemeStyle", () => {
   it("exposes the primary color and its contrast as CSS variables", () => {
-    expect(getThemeStyle({ primaryColor: "#15803d" })).toEqual({
+    expect(getThemeStyle({ primaryColor: "#15803d", mode: "auto" })).toEqual({
       "--form-primary": "#15803d",
       "--form-primary-contrast": "#ffffff",
     });

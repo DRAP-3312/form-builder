@@ -19,7 +19,7 @@ const LIGHT_TEXT = "#ffffff";
 
 export function parseFormTheme(raw: unknown): FormTheme {
   const parsed = formThemeSchema.safeParse(raw);
-  return parsed.success ? parsed.data : { primaryColor: DEFAULT_PRIMARY_COLOR };
+  return parsed.success ? parsed.data : { primaryColor: DEFAULT_PRIMARY_COLOR, mode: "auto" };
 }
 
 function toLinearChannel(channel: number) {

@@ -10,7 +10,10 @@ export const formDetailsSchema = z.object({
   description: z.string().trim().max(500, validationMessage("maxLength", { max: 500 })),
 });
 
+export const FORM_THEME_MODES = ["auto", "light", "dark"] as const;
+
 export const formThemeSchema = z.object({
+  mode: z.enum(FORM_THEME_MODES).default("auto"),
   primaryColor: z
     .string()
     .regex(/^#[0-9a-fA-F]{6}$/, validationMessage("colorInvalid"))

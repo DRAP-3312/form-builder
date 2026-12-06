@@ -163,7 +163,7 @@
       "custom": "Personalizado",
       "preview": "Así se verá el botón",
       "saving": "Guardando...",
-      "saved": "Color guardado",
+      "saved": "Tema guardado",
       "presets": {
         "indigo": "Índigo",
         "blue": "Azul",
@@ -172,7 +172,19 @@
         "orange": "Naranja",
         "pink": "Rosa",
         "graphite": "Grafito"
-      }
+      },
+      "modeGroup": "Fondo del formulario",
+      "modes": {
+        "auto": "Según el visitante",
+        "light": "Claro",
+        "dark": "Oscuro"
+      },
+      "modeHints": {
+        "auto": "Cada persona lo verá claro u oscuro según la configuración de su dispositivo.",
+        "light": "Todos lo verán con fondo claro, sin importar su dispositivo.",
+        "dark": "Todos lo verán con fondo oscuro, sin importar su dispositivo."
+      },
+      "sample": "Vista del formulario"
     },
     "errors": {
       "notFound": "Formulario no encontrado",
