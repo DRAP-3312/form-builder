@@ -305,19 +305,35 @@
       "pending": "Enviando...",
       "closed": "Este formulario ya no acepta respuestas.",
       "alreadyTitle": "Ya respondiste este formulario",
-      "alreadyBody": "Gracias por tu respuesta a «{title}»."
+      "alreadyBody": "Gracias por tu respuesta a «{title}».",
+      "another": "Enviar otra respuesta"
     },
     "list": {
       "title": "Respuestas",
       "back": "← Configuración del formulario",
       "empty": "Todavía no hay respuestas.",
-      "noAnswers": "Sin respuestas"
+      "noAnswers": "Sin respuestas",
+      "searchLabel": "Buscar en las respuestas",
+      "searchButton": "Buscar",
+      "clear": "Limpiar",
+      "downloadCsv": "Descargar CSV",
+      "total": "{count, plural, one {# respuesta} other {# respuestas}}",
+      "resultsFor": "{count, plural, one {# resultado} other {# resultados}} para «{query}»",
+      "noResults": "Ninguna respuesta coincide con tu búsqueda.",
+      "pagination": "Paginación de respuestas",
+      "previousPage": "← Anterior",
+      "nextPage": "Siguiente →",
+      "pageOf": "Página {page} de {pages}"
     },
     "detail": {
       "back": "← Volver a las respuestas",
       "title": "Respuesta",
       "sentAt": "Enviada el {date}",
-      "noValues": "Esta respuesta no tiene valores."
+      "noValues": "Esta respuesta no tiene valores.",
+      "navigation": "Navegación entre respuestas",
+      "newer": "← Más reciente",
+      "older": "Más antigua →",
+      "position": "{position} de {total}"
     },
     "errors": {
       "tooLong": "Las respuestas son demasiado largas",

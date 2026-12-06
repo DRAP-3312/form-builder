@@ -23,6 +23,7 @@ type PublicFormProps = {
   description: string | null;
   fields: FormFieldDTO[];
   theme: FormTheme;
+  allowAnother: boolean;
 };
 
 function focusFirstInvalidField(
@@ -44,6 +45,7 @@ export function PublicForm({
   description,
   fields,
   theme,
+  allowAnother,
 }: PublicFormProps) {
   const t = useTranslations("submissions.public");
   const translateValidation = useValidationTranslator();
@@ -79,6 +81,13 @@ export function PublicForm({
     });
   };
 
+  const startAnotherResponse = () => {
+    setValues({});
+    setErrors({});
+    setFormMessage(null);
+    setSubmitted(false);
+  };
+
   if (submitted) {
     return (
       <div className="flex flex-col gap-2 text-center">
@@ -88,6 +97,13 @@ export function PublicForm({
         <p className="text-sm text-zinc-600 dark:text-zinc-400">
           {t("thanksBody", { title })}
         </p>
+        {allowAnother ? (
+          <div className="mt-2">
+            <Button variant="ghost" onClick={startAnotherResponse}>
+              {t("another")}
+            </Button>
+          </div>
+        ) : null}
       </div>
     );
   }

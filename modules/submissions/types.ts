@@ -22,3 +22,23 @@ export type SubmissionDetailDTO = {
   submittedAt: string;
   answers: SubmissionAnswerDTO[];
 };
+
+export type SubmissionListQuery = {
+  query: string;
+  page: number;
+};
+
+export type SubmissionPageDTO = {
+  items: SubmissionSummaryDTO[];
+  total: number;
+  page: number;
+  pageCount: number;
+  query: string;
+};
+
+export type SubmissionNeighborsDTO = {
+  newerId: string | null;
+  olderId: string | null;
+  position: number;
+  total: number;
+};

@@ -58,6 +58,7 @@ async function PublicFormLoader({ params }: { params: PageProps<"/f/[slug]">["pa
       description={form.description}
       fields={form.fields}
       theme={form.theme}
+      allowAnother={!form.limitOneResponse}
     />
   );
 }

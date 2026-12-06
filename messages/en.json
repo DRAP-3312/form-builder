@@ -305,19 +305,35 @@
       "pending": "Submitting...",
       "closed": "This form is no longer accepting responses.",
       "alreadyTitle": "You already answered this form",
-      "alreadyBody": "Thank you for your response to “{title}”."
+      "alreadyBody": "Thank you for your response to “{title}”.",
+      "another": "Submit another response"
     },
     "list": {
       "title": "Responses",
       "back": "← Form settings",
       "empty": "There are no responses yet.",
-      "noAnswers": "No answers"
+      "noAnswers": "No answers",
+      "searchLabel": "Search responses",
+      "searchButton": "Search",
+      "clear": "Clear",
+      "downloadCsv": "Download CSV",
+      "total": "{count, plural, one {# response} other {# responses}}",
+      "resultsFor": "{count, plural, one {# result} other {# results}} for “{query}”",
+      "noResults": "No responses match your search.",
+      "pagination": "Responses pagination",
+      "previousPage": "← Previous",
+      "nextPage": "Next →",
+      "pageOf": "Page {page} of {pages}"
     },
     "detail": {
       "back": "← Back to responses",
       "title": "Response",
       "sentAt": "Sent on {date}",
-      "noValues": "This response has no values."
+      "noValues": "This response has no values.",
+      "navigation": "Navigate between responses",
+      "newer": "← Newer",
+      "older": "Older →",
+      "position": "{position} of {total}"
     },
     "errors": {
       "tooLong": "The responses are too long",

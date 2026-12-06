@@ -3,14 +3,26 @@ import { getTranslations } from "next-intl/server";
 import { validateSubmission } from "@/modules/fields/answer-schema";
 import { getPublicForm } from "@/modules/forms/service";
 import { toSubmissionDetailDTO, toSubmissionSummaryDTO } from "./dto";
+import { SUBMISSIONS_PAGE_SIZE, totalPagesFor } from "./query";
 import {
   countSubmissionsByRespondent,
   findSubmissionById,
-  findSubmissionsByForm,
+  findSubmissionNeighbors,
+  findSubmissionsPage,
   insertSubmission,
 } from "./repository";
-import { getRespondentHash, hasRespondedCookie, rememberRespondent } from "./respondent";
-import type { SubmissionDetailDTO, SubmissionSummaryDTO, SubmitFormResult } from "./types";
+import {
+  getRespondentHash,
+  hasRespondedCookie,
+  rememberRespondent,
+} from "./respondent";
+import type {
+  SubmissionDetailDTO,
+  SubmissionListQuery,
+  SubmissionNeighborsDTO,
+  SubmissionPageDTO,
+  SubmitFormResult,
+} from "./types";
 
 const MAX_PAYLOAD_LENGTH = 50_000;
 const MAX_SUBMISSIONS_PER_DEVICE = 2;
@@ -52,7 +64,8 @@ export async function submitPublicForm(
     respondentHash = await getRespondentHash(form.id);
     if (
       respondentHash &&
-      (await countSubmissionsByRespondent(form.id, respondentHash)) >= MAX_SUBMISSIONS_PER_DEVICE
+      (await countSubmissionsByRespondent(form.id, respondentHash)) >=
+        MAX_SUBMISSIONS_PER_DEVICE
     ) {
       return { success: false, message: t("alreadyResponded") };
     }
@@ -67,7 +80,14 @@ export async function submitPublicForm(
     const value = validation.values[field.id];
     return value === undefined
       ? []
-      : [{ fieldId: field.id, fieldLabel: field.label, fieldType: field.type, value }];
+      : [
+          {
+            fieldId: field.id,
+            fieldLabel: field.label,
+            fieldType: field.type,
+            value,
+          },
+        ];
   });
   await insertSubmission(form.id, answers, respondentHash);
   if (form.limitOneResponse) {
@@ -83,9 +103,47 @@ export function hasRespondedBefore(formId: string) {
 export async function listSubmissions(
   userId: string,
   formId: string,
-): Promise<SubmissionSummaryDTO[]> {
-  const records = await findSubmissionsByForm(formId, userId);
-  return records.map(toSubmissionSummaryDTO);
+  listQuery: SubmissionListQuery,
+): Promise<SubmissionPageDTO> {
+  const first = await findSubmissionsPage(
+    formId,
+    userId,
+    listQuery.query,
+    listQuery.page,
+    SUBMISSIONS_PAGE_SIZE,
+  );
+  const pageCount = totalPagesFor(first.total);
+  const page = Math.min(listQuery.page, pageCount);
+  const current =
+    page === listQuery.page
+      ? first
+      : await findSubmissionsPage(
+          formId,
+          userId,
+          listQuery.query,
+          page,
+          SUBMISSIONS_PAGE_SIZE,
+        );
+
+  return {
+    items: current.records.map(toSubmissionSummaryDTO),
+    total: current.total,
+    page,
+    pageCount,
+    query: listQuery.query,
+  };
+}
+
+export function getSubmissionNeighbors(
+  userId: string,
+  formId: string,
+  submission: Pick<SubmissionDetailDTO, "id" | "submittedAt">,
+): Promise<SubmissionNeighborsDTO> {
+  return findSubmissionNeighbors(
+    { id: submission.id, submittedAt: new Date(submission.submittedAt) },
+    formId,
+    userId,
+  );
 }
 
 export async function getSubmission(
