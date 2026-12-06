@@ -118,7 +118,8 @@
     },
     "new": {
       "back": "← Back to my forms",
-      "title": "New form"
+      "title": "New form",
+      "hint": "Start with a title and a description. Next you'll add the questions and, finally, configure the form. You can switch steps whenever you want."
     },
     "settings": {
       "back": "← Back to my forms",
@@ -135,7 +136,6 @@
       },
       "statusTitle": "Status",
       "appearanceTitle": "Appearance",
-      "generalTitle": "General information",
       "dangerTitle": "Danger zone",
       "loading": "Loading...",
       "limit": {
@@ -239,11 +239,9 @@
   "builder": {
     "loading": "Loading builder...",
     "toolbar": {
-      "back": "← Form settings",
       "saving": "Saving...",
       "saved": "Changes saved",
-      "edit": "Edit",
-      "preview": "Preview"
+      "autosaveHint": "Your changes are saved automatically."
     },
     "palette": {
       "title": "Add field",
@@ -251,16 +249,14 @@
     },
     "canvas": {
       "emptyTitle": "Your form has no fields",
-      "emptyHint": "Choose a field type to add your first question."
+      "emptyHint": "Choose a field type to add your first question.",
+      "selectHint": "Select a question to edit it. The preview updates as you type."
     },
     "card": {
       "untitled": "Untitled question",
       "reorder": "Reorder {label}"
     },
     "panel": {
-      "title": "Properties",
-      "empty": "Select a field to edit its question and settings.",
-      "creating": "Creating field...",
       "type": "Type: {type}",
       "question": "Question",
       "description": "Description (optional)",
@@ -286,7 +282,8 @@
     "preview": {
       "empty": "Add fields to see how your form will look.",
       "valid": "Preview: the answers are valid. Nothing is saved.",
-      "submit": "Submit"
+      "submit": "Submit",
+      "title": "Preview"
     }
   },
   "submissions": {
@@ -404,5 +401,14 @@
       "adminTarget": "This action cannot be performed on another administrator",
       "generic": "The action could not be completed"
     }
+  },
+  "steps": {
+    "label": "Form steps",
+    "details": "Details",
+    "questions": "Questions",
+    "settings": "Settings",
+    "next": "Next: {step}",
+    "previous": "Back: {step}",
+    "finish": "Finish"
   }
 }

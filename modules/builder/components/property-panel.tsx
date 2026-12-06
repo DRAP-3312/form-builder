@@ -11,38 +11,7 @@ import type { FormFieldDTO } from "@/modules/fields/types";
 import { useBuilderStore } from "../store-context";
 import { ConfigEditor } from "./config-editor";
 
-export function PropertyPanel() {
-  const t = useTranslations("builder.panel");
-  const field = useBuilderStore((state) =>
-    state.fields.find((item) => item.id === state.selectedFieldId),
-  );
-
-  const isAdding = useBuilderStore((state) => state.isAdding);
-
-  return (
-    <section aria-labelledby="properties-title" className="flex flex-col gap-4">
-      <h2
-        id="properties-title"
-        className="text-sm font-semibold uppercase tracking-wide text-zinc-500"
-      >
-        {t("title")}
-      </h2>
-      {isAdding ? (
-        <p role="status" className="text-sm text-zinc-600 dark:text-zinc-400">
-          {t("creating")}
-        </p>
-      ) : field ? (
-        <FieldSettings key={field.id} field={field} />
-      ) : (
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
-          {t("empty")}
-        </p>
-      )}
-    </section>
-  );
-}
-
-function FieldSettings({ field }: { field: FormFieldDTO }) {
+export function FieldSettings({ field }: { field: FormFieldDTO }) {
   const t = useTranslations("builder.panel");
   const fieldTypes = useTranslations("fields.types");
   const translateValidation = useValidationTranslator();

@@ -118,7 +118,8 @@
     },
     "new": {
       "back": "← Volver a mis formularios",
-      "title": "Nuevo formulario"
+      "title": "Nuevo formulario",
+      "hint": "Empieza con un título y una descripción. Después agregarás las preguntas y, al final, configurarás el formulario. Puedes cambiar de paso cuando quieras."
     },
     "settings": {
       "back": "← Volver a mis formularios",
@@ -135,7 +136,6 @@
       },
       "statusTitle": "Estado",
       "appearanceTitle": "Apariencia",
-      "generalTitle": "Información general",
       "dangerTitle": "Zona de peligro",
       "loading": "Cargando...",
       "limit": {
@@ -239,11 +239,9 @@
   "builder": {
     "loading": "Cargando constructor...",
     "toolbar": {
-      "back": "← Configuración del formulario",
       "saving": "Guardando...",
       "saved": "Cambios guardados",
-      "edit": "Editar",
-      "preview": "Vista previa"
+      "autosaveHint": "Tus cambios se guardan automáticamente."
     },
     "palette": {
       "title": "Agregar campo",
@@ -251,16 +249,14 @@
     },
     "canvas": {
       "emptyTitle": "Tu formulario no tiene campos",
-      "emptyHint": "Elige un tipo de campo para agregar tu primera pregunta."
+      "emptyHint": "Elige un tipo de campo para agregar tu primera pregunta.",
+      "selectHint": "Selecciona una pregunta para editarla. La vista previa se actualiza mientras escribes."
     },
     "card": {
       "untitled": "Pregunta sin título",
       "reorder": "Reordenar {label}"
     },
     "panel": {
-      "title": "Propiedades",
-      "empty": "Selecciona un campo para editar su pregunta y su configuración.",
-      "creating": "Creando campo...",
       "type": "Tipo: {type}",
       "question": "Pregunta",
       "description": "Descripción (opcional)",
@@ -286,7 +282,8 @@
     "preview": {
       "empty": "Agrega campos para ver cómo se verá tu formulario.",
       "valid": "Vista previa: las respuestas son válidas. No se guarda nada.",
-      "submit": "Enviar"
+      "submit": "Enviar",
+      "title": "Vista previa"
     }
   },
   "submissions": {
@@ -404,5 +401,14 @@
       "adminTarget": "No se puede realizar esta acción sobre otro administrador",
       "generic": "No se pudo completar la acción"
     }
+  },
+  "steps": {
+    "label": "Pasos del formulario",
+    "details": "Detalles",
+    "questions": "Preguntas",
+    "settings": "Configuración",
+    "next": "Siguiente: {step}",
+    "previous": "Atrás: {step}",
+    "finish": "Finalizar"
   }
 }

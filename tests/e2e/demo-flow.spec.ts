@@ -43,12 +43,13 @@ test("flujo completo: crear, publicar, responder y consultar", async ({ page, co
   await page.getByLabel("Pregunta", { exact: true }).fill("Correo de contacto");
   await waitForAutosave(page);
 
-  await page.getByRole("button", { name: "Vista previa" }).click();
   await page.getByRole("button", { name: "Enviar" }).click();
   await expect(page.getByText("Este campo es obligatorio")).toBeVisible();
-  await page.getByRole("button", { name: "Editar" }).click();
 
-  await page.getByRole("link", { name: /Configuración del formulario/ }).click();
+  await page
+    .getByRole("navigation", { name: "Pasos del formulario" })
+    .getByRole("link", { name: "Configuración" })
+    .click();
   await page.getByRole("button", { name: "Publicar" }).click();
   await expect(page.getByRole("link", { name: /^\/f\// })).toBeVisible();
 

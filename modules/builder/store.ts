@@ -9,7 +9,7 @@ import {
 import { validationMessage } from "@/i18n/validation";
 import { getDefaultFieldConfig } from "@/modules/fields/registry";
 import type { FieldType, FormFieldDTO } from "@/modules/fields/types";
-import type { BuilderMode, FieldDefaults, FieldPatch } from "./types";
+import type { FieldDefaults, FieldPatch } from "./types";
 
 const SAVE_DELAY_MS = 600;
 
@@ -17,7 +17,6 @@ export type BuilderState = {
   formId: string;
   fields: FormFieldDTO[];
   selectedFieldId: string | null;
-  mode: BuilderMode;
   isAdding: boolean;
   pendingRequests: number;
   dirtyCount: number;
@@ -28,7 +27,6 @@ export type BuilderState = {
   removeField: (fieldId: string) => Promise<void>;
   moveField: (activeId: string, overId: string) => Promise<void>;
   selectField: (fieldId: string | null) => void;
-  setMode: (mode: BuilderMode) => void;
   dismissError: () => void;
   flush: () => Promise<void>;
 };
@@ -96,7 +94,6 @@ export function createBuilderStore(formId: string, initialFields: FormFieldDTO[]
       formId,
       fields: initialFields,
       selectedFieldId: null,
-      mode: "edit",
       isAdding: false,
       pendingRequests: 0,
       dirtyCount: 0,
@@ -201,9 +198,6 @@ export function createBuilderStore(formId: string, initialFields: FormFieldDTO[]
         set({ selectedFieldId: fieldId });
       },
 
-      setMode(mode) {
-        set({ mode });
-      },
 
       dismissError() {
         set({ error: null });

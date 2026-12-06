@@ -22,6 +22,9 @@ import { SortableFieldCard } from "./sortable-field-card";
 export function FieldCanvas() {
   const t = useTranslations("builder.canvas");
   const fields = useBuilderStore((state) => state.fields);
+  const hasSelection = useBuilderStore((state) =>
+    state.fields.some((field) => field.id === state.selectedFieldId),
+  );
   const moveField = useBuilderStore((state) => state.moveField);
   const fieldIds = useMemo(() => fields.map((field) => field.id), [fields]);
 
@@ -55,6 +58,9 @@ export function FieldCanvas() {
       onDragEnd={handleDragEnd}
     >
       <SortableContext items={fieldIds} strategy={verticalListSortingStrategy}>
+        {!hasSelection ? (
+          <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">{t("selectHint")}</p>
+        ) : null}
         <ul className="flex flex-col gap-3">
           {fields.map((field) => (
             <SortableFieldCard key={field.id} field={field} />
