@@ -84,6 +84,11 @@
       "userExists": "Ya existe una cuenta con ese correo",
       "generic": "No se pudo completar la solicitud",
       "banned": "Tu cuenta está suspendida. Contacta al administrador."
+    },
+    "greeting": {
+      "morning": "Buenos días, {name}",
+      "afternoon": "Buenas tardes, {name}",
+      "evening": "Buenas noches, {name}"
     }
   },
   "forms": {

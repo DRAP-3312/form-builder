@@ -9,8 +9,19 @@
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #0b1220;
+  --foreground: #e2e8f0;
+  --color-zinc-50: #f8fafc;
+  --color-zinc-100: #f1f5f9;
+  --color-zinc-200: #e2e8f0;
+  --color-zinc-300: #cbd5e1;
+  --color-zinc-400: #94a3b8;
+  --color-zinc-500: #7c8aa3;
+  --color-zinc-600: #475569;
+  --color-zinc-700: #2f3d57;
+  --color-zinc-800: #1c2840;
+  --color-zinc-900: #111b30;
+  --color-zinc-950: #070d19;
   color-scheme: dark;
 }
 
