@@ -1,4 +1,4 @@
-export const TRACKED_PAGES = ["LOGIN", "REGISTER", "PUBLIC_FORM"] as const;
+export const TRACKED_PAGES = ["HOME", "LOGIN", "REGISTER", "PUBLIC_FORM"] as const;
 
 export const FORM_TRAFFIC_WINDOW_DAYS = 30;
 
@@ -15,6 +15,12 @@ export type TrafficDayRow = {
   count: number;
 };
 
+export type DemoUsage = {
+  logins: number;
+  visitors: number;
+  loginsByDay: TrafficDayRow[];
+};
+
 export type TrafficStats = {
   totalVisits: number;
   uniqueVisitors: number;
@@ -22,6 +28,7 @@ export type TrafficStats = {
   byPage: PageTraffic[];
   visitsByDay: TrafficDayRow[];
   visitorsByDay: TrafficDayRow[];
+  demo: DemoUsage;
 };
 
 export type FormTrafficDTO = {

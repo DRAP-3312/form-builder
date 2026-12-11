@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { PageViewTracker } from "@/modules/traffic/components/page-view-tracker";
@@ -20,6 +21,12 @@ export default function LoginPage() {
         </p>
       </div>
       <LoginForm />
+      <Link
+        href="/"
+        className="text-center text-sm text-zinc-600 underline dark:text-zinc-400"
+      >
+        {t("aboutLink")}
+      </Link>
     </div>
   );
 }

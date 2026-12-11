@@ -3,8 +3,10 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { admin } from "better-auth/plugins/admin";
+import { DEMO_ACCOUNT_EMAIL } from "@/lib/demo-account";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
+import { buildVisitorHash } from "@/lib/visitor-hash";
 
 export const auth = betterAuth({
   secret: env.BETTER_AUTH_SECRET,
@@ -18,10 +20,22 @@ export const auth = betterAuth({
     session: {
       create: {
         after: async (session) => {
-          await db.user.update({
+          const user = await db.user.update({
             where: { id: session.userId },
             data: { lastLoginAt: session.createdAt },
+            select: { email: true },
           });
+          if (user.email === DEMO_ACCOUNT_EMAIL) {
+            await db.demoLogin.create({
+              data: {
+                visitorId: buildVisitorHash(
+                  env.BETTER_AUTH_SECRET,
+                  session.ipAddress ?? "",
+                  session.userAgent ?? "",
+                ),
+              },
+            });
+          }
         },
       },
     },

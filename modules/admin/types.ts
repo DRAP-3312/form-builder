@@ -12,6 +12,9 @@ export type AdminTrafficDTO = {
   byPage: { page: TrackedPage; visits: number; visitors: number }[];
   visitsPerDay: DailyActivity[];
   visitorsPerDay: DailyActivity[];
+  demoLogins: number;
+  demoVisitors: number;
+  demoLoginsPerDay: DailyActivity[];
 };
 
 export type AdminOverviewDTO = {

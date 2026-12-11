@@ -19,6 +19,12 @@ export default function RegisterPage() {
           {t("subtitle")}
         </p>
       </div>
+      <p
+        role="note"
+        className="rounded-md border border-amber-500/50 bg-amber-500/10 p-3 text-sm"
+      >
+        {t("notice")}
+      </p>
       <RegisterForm />
     </div>
   );

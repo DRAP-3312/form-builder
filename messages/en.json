@@ -63,7 +63,8 @@
       "submit": "Sign in",
       "pending": "Signing in...",
       "noAccount": "Don't have an account?",
-      "registerLink": "Sign up"
+      "registerLink": "Sign up",
+      "aboutLink": "What is Formly?"
     },
     "register": {
       "title": "Create account",
@@ -76,7 +77,8 @@
       "submit": "Create account",
       "pending": "Creating account...",
       "hasAccount": "Already have an account?",
-      "loginLink": "Sign in"
+      "loginLink": "Sign in",
+      "notice": "Don't use sensitive or important data."
     },
     "logout": "Sign out",
     "errors": {
@@ -449,7 +451,7 @@
     },
     "traffic": {
       "title": "Traffic (last 30 days)",
-      "subtitle": "Visits to sign-in, sign-up and public forms, including people who never register.",
+      "subtitle": "Visits to the home page, sign-in, sign-up and public forms, including people who never register.",
       "visits": "Visits",
       "visitors": "Unique visitors",
       "returning": "Returning",
@@ -460,13 +462,21 @@
         "visitors": "Visitors"
       },
       "pages": {
+        "HOME": "Home",
         "LOGIN": "Sign in",
         "REGISTER": "Sign up",
         "PUBLIC_FORM": "Public forms"
       },
       "visitsChart": "Visits per day",
       "visitorsChart": "Unique visitors per day",
-      "privacy": "Each visitor is identified by an irreversible code computed from their IP and browser; the IP is not stored. Data is kept for 90 days. Signed-in users and known bots are not counted."
+      "privacy": "Each visitor is identified by an irreversible code computed from their IP and browser; the IP is not stored. Data is kept for 90 days. Signed-in users and known bots are not counted.",
+      "demo": {
+        "title": "Demo account",
+        "subtitle": "How many people log in with the demo account in the last 30 days. Includes your own tests.",
+        "logins": "Logins",
+        "visitors": "Unique visitors",
+        "chart": "Logins per day"
+      }
     }
   },
   "steps": {
@@ -477,5 +487,94 @@
     "next": "Next: {step}",
     "previous": "Back: {step}",
     "finish": "Finish"
+  },
+  "landing": {
+    "header": {
+      "login": "Sign in"
+    },
+    "hero": {
+      "title": "Create forms, share them with a link and review the responses",
+      "subtitle": "Formly is a visual form builder. Put the questions together, publish your own URL and check responses and statistics from a dashboard.",
+      "primaryAction": "Try the app",
+      "exampleAction": "See an example form",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Sign in"
+    },
+    "gallery": {
+      "title": "What it looks like",
+      "previous": "Previous image",
+      "next": "Next image",
+      "goTo": "Go to image {number}",
+      "slideLabel": "{current} of {total}",
+      "pause": "Pause",
+      "play": "Resume",
+      "items": {
+        "publicForm": {
+          "title": "Public form",
+          "description": "What respondents see: a clean form, no account needed.",
+          "alt": "Public customer registration form"
+        },
+        "questionSettings": {
+          "title": "Question settings",
+          "description": "Edit each question: type, text, required flag and options.",
+          "alt": "Builder panel with a question's settings"
+        },
+        "formSettings": {
+          "title": "Form settings",
+          "description": "Title, status, appearance and public link for each form.",
+          "alt": "Form settings and management screen"
+        },
+        "responses": {
+          "title": "Response management",
+          "description": "List of received responses, with the detail of each one.",
+          "alt": "Table of responses received by a form"
+        },
+        "stats": {
+          "title": "Statistics",
+          "description": "Responses per day, per-question summary and form traffic.",
+          "alt": "Statistics charts for a form"
+        }
+      }
+    },
+    "features": {
+      "title": "What's included",
+      "items": {
+        "builder": {
+          "title": "Visual builder",
+          "description": "Add, reorder with drag and drop and configure each question without writing code."
+        },
+        "fields": {
+          "title": "8 field types",
+          "description": "Short and long text, email, number, single and multiple choice, dropdown and date."
+        },
+        "publicLink": {
+          "title": "Public link",
+          "description": "Every published form gets its own URL; respondents don't need an account."
+        },
+        "responses": {
+          "title": "Responses",
+          "description": "Review each response from your dashboard, with the detail of what was answered."
+        },
+        "stats": {
+          "title": "Statistics",
+          "description": "Charts of responses per day, per question, and traffic for each form."
+        },
+        "export": {
+          "title": "Export",
+          "description": "Download the responses to analyze them in a spreadsheet."
+        }
+      }
+    },
+    "about": {
+      "title": "About this project",
+      "origin": "Formly started as a personal need and stayed a personal project, not a commercial service.",
+      "inspiration": "It's inspired by Google Forms, in a simple version: just enough to create and share forms quickly.",
+      "practice": "It was also practice for building a complete product.",
+      "evolving": "It's a hobby that gets updated from time to time, so it may change: it's not a final product.",
+      "warning": "Avoid using sensitive or important data."
+    },
+    "footer": {
+      "demoIntro": "Prefer not to sign up? Log in with the demo account:"
+    }
   }
 }

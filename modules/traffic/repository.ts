@@ -93,3 +93,23 @@ export function countVisitorsByDay(since: Date) {
     WHERE "createdAt" >= ${since}
     GROUP BY 1`;
 }
+
+export function deleteDemoLoginsBefore(cutoff: Date) {
+  return db.demoLogin.deleteMany({ where: { createdAt: { lt: cutoff } } });
+}
+
+export async function countDemoLoginTotals(since: Date) {
+  const rows = await db.$queryRaw<{ logins: number; visitors: number }[]>`
+    SELECT COUNT(*)::int AS logins, COUNT(DISTINCT "visitorId")::int AS visitors
+    FROM "DemoLogin"
+    WHERE "createdAt" >= ${since}`;
+  return rows[0] ?? { logins: 0, visitors: 0 };
+}
+
+export function countDemoLoginsByDay(since: Date) {
+  return db.$queryRaw<TrafficDayRow[]>`
+    SELECT to_char("createdAt" AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS day, COUNT(*)::int AS count
+    FROM "DemoLogin"
+    WHERE "createdAt" >= ${since}
+    GROUP BY 1`;
+}

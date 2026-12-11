@@ -3,10 +3,9 @@ import { randomUUID } from "node:crypto";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { hashPassword } from "better-auth/crypto";
 import { env } from "prisma/config";
+import { DEMO_ACCOUNT_EMAIL, DEMO_ACCOUNT_PASSWORD } from "../lib/demo-account";
 import { PrismaClient } from "../lib/generated/prisma/client";
 
-const DEMO_EMAIL = "demo@formly.app";
-const DEMO_PASSWORD = "Demo12345";
 const DEMO_NAME = "Cuenta Demo";
 const DEMO_SLUG = "demo-registro-de-clientes";
 const SUBMISSION_COUNT = 24;
@@ -30,8 +29,8 @@ function createRandom(seed: number) {
 }
 
 async function upsertDemoUser() {
-  const existing = await db.user.findUnique({ where: { email: DEMO_EMAIL } });
-  const passwordHash = await hashPassword(DEMO_PASSWORD);
+  const existing = await db.user.findUnique({ where: { email: DEMO_ACCOUNT_EMAIL } });
+  const passwordHash = await hashPassword(DEMO_ACCOUNT_PASSWORD);
 
   if (existing) {
     await db.account.updateMany({
@@ -42,7 +41,7 @@ async function upsertDemoUser() {
   }
 
   const user = await db.user.create({
-    data: { id: randomUUID(), name: DEMO_NAME, email: DEMO_EMAIL, emailVerified: true },
+    data: { id: randomUUID(), name: DEMO_NAME, email: DEMO_ACCOUNT_EMAIL, emailVerified: true },
   });
   await db.account.create({
     data: {
@@ -145,7 +144,7 @@ async function main() {
   const userId = await upsertDemoUser();
   const { form, fields } = await createDemoForm(userId);
   await createDemoSubmissions(form.id, fields);
-  console.log(`Demo lista: ${DEMO_EMAIL} / ${DEMO_PASSWORD} — /f/${DEMO_SLUG}`);
+  console.log(`Demo lista: ${DEMO_ACCOUNT_EMAIL} / ${DEMO_ACCOUNT_PASSWORD} — /f/${DEMO_SLUG}`);
 }
 
 main()

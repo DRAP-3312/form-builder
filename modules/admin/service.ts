@@ -97,6 +97,9 @@ export async function getOverview(admin: UserDTO): Promise<AdminOverviewDTO> {
       byPage: traffic.byPage,
       visitsPerDay: fillDailyActivity(traffic.visitsByDay, today),
       visitorsPerDay: fillDailyActivity(traffic.visitorsByDay, today),
+      demoLogins: traffic.demo.logins,
+      demoVisitors: traffic.demo.visitors,
+      demoLoginsPerDay: fillDailyActivity(traffic.demo.loginsByDay, today),
     },
   };
 }

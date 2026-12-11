@@ -3,15 +3,19 @@ import { headers } from "next/headers";
 import { extractClientIp } from "@/lib/client-ip";
 import { env } from "@/lib/env";
 import { isRateLimited, RATE_LIMITS } from "@/lib/rate-limit";
+import { buildVisitorHash, looksLikeBot } from "@/lib/visitor-hash";
 import { getCurrentUser } from "@/modules/auth/session";
 import { getForm, getPublicForm } from "@/modules/forms/service";
 import type { UserDTO } from "@/modules/auth/types";
 import {
+  countDemoLoginsByDay,
+  countDemoLoginTotals,
   countFormTraffic,
   countVisitsByDay,
   countVisitsByPage,
   countVisitTotals,
   countVisitorsByDay,
+  deleteDemoLoginsBefore,
   deletePageViewsBefore,
   findTrackingStart,
   hasRecentPageView,
@@ -19,7 +23,7 @@ import {
 } from "./repository";
 import type { TrackPageViewInput } from "./schemas";
 import { FORM_TRAFFIC_WINDOW_DAYS, TRACKED_PAGES, type FormTrafficDTO, type TrafficStats } from "./types";
-import { buildVisitorHash, looksLikeBot } from "./visitor-hash";
+
 
 const SAME_VISIT_WINDOW_MS = 30 * 60 * 1000;
 const RETENTION_DAYS = 90;
@@ -58,7 +62,9 @@ export async function recordPageView(view: TrackPageViewInput) {
   await insertPageView(view.page, visitorId, formId);
 
   if (Math.random() < PURGE_PROBABILITY) {
-    await deletePageViewsBefore(new Date(Date.now() - RETENTION_DAYS * DAY_MS));
+    const retentionStart = new Date(Date.now() - RETENTION_DAYS * DAY_MS);
+    await deletePageViewsBefore(retentionStart);
+    await deleteDemoLoginsBefore(retentionStart);
   }
 }
 
@@ -66,11 +72,13 @@ export async function getTrafficStats(admin: UserDTO, since: Date): Promise<Traf
   if (!admin.isAdmin) {
     throw new Error("Forbidden");
   }
-  const [totals, byPage, visitsByDay, visitorsByDay] = await Promise.all([
+  const [totals, byPage, visitsByDay, visitorsByDay, demoTotals, demoLoginsByDay] = await Promise.all([
     countVisitTotals(since),
     countVisitsByPage(since),
     countVisitsByDay(since),
     countVisitorsByDay(since),
+    countDemoLoginTotals(since),
+    countDemoLoginsByDay(since),
   ]);
 
   return {
@@ -80,6 +88,7 @@ export async function getTrafficStats(admin: UserDTO, since: Date): Promise<Traf
     ),
     visitsByDay,
     visitorsByDay,
+    demo: { ...demoTotals, loginsByDay: demoLoginsByDay },
   };
 }
 

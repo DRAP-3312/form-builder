@@ -63,7 +63,8 @@
       "submit": "Iniciar sesión",
       "pending": "Ingresando...",
       "noAccount": "¿No tienes cuenta?",
-      "registerLink": "Regístrate"
+      "registerLink": "Regístrate",
+      "aboutLink": "¿Qué es Formly?"
     },
     "register": {
       "title": "Crear cuenta",
@@ -76,7 +77,8 @@
       "submit": "Crear cuenta",
       "pending": "Creando cuenta...",
       "hasAccount": "¿Ya tienes cuenta?",
-      "loginLink": "Inicia sesión"
+      "loginLink": "Inicia sesión",
+      "notice": "No uses datos sensibles ni importantes."
     },
     "logout": "Cerrar sesión",
     "errors": {
@@ -449,7 +451,7 @@
     },
     "traffic": {
       "title": "Tráfico (últimos 30 días)",
-      "subtitle": "Visitas a inicio de sesión, registro y formularios públicos, también de quienes no llegan a registrarse.",
+      "subtitle": "Visitas a la página de inicio, inicio de sesión, registro y formularios públicos, también de quienes no llegan a registrarse.",
       "visits": "Visitas",
       "visitors": "Visitantes únicos",
       "returning": "Recurrentes",
@@ -460,13 +462,21 @@
         "visitors": "Visitantes"
       },
       "pages": {
+        "HOME": "Inicio",
         "LOGIN": "Inicio de sesión",
         "REGISTER": "Registro",
         "PUBLIC_FORM": "Formularios públicos"
       },
       "visitsChart": "Visitas por día",
       "visitorsChart": "Visitantes únicos por día",
-      "privacy": "Cada visitante se identifica con un código irreversible calculado a partir de su IP y su navegador; la IP no se guarda. Los datos se conservan 90 días. No se cuentan sesiones iniciadas ni robots conocidos."
+      "privacy": "Cada visitante se identifica con un código irreversible calculado a partir de su IP y su navegador; la IP no se guarda. Los datos se conservan 90 días. No se cuentan sesiones iniciadas ni robots conocidos.",
+      "demo": {
+        "title": "Cuenta de demostración",
+        "subtitle": "Cuánta gente entra con la cuenta demo en los últimos 30 días. Incluye tus propias pruebas.",
+        "logins": "Ingresos",
+        "visitors": "Visitantes únicos",
+        "chart": "Ingresos por día"
+      }
     }
   },
   "steps": {
@@ -477,5 +487,94 @@
     "next": "Siguiente: {step}",
     "previous": "Atrás: {step}",
     "finish": "Finalizar"
+  },
+  "landing": {
+    "header": {
+      "login": "Iniciar sesión"
+    },
+    "hero": {
+      "title": "Crea formularios, compártelos con un enlace y revisa las respuestas",
+      "subtitle": "Formly es un constructor visual de formularios. Arma las preguntas, publica una URL propia y consulta respuestas y estadísticas desde un panel.",
+      "primaryAction": "Probar la app",
+      "exampleAction": "Ver un formulario de ejemplo",
+      "hasAccount": "¿Ya tienes cuenta?",
+      "loginLink": "Inicia sesión"
+    },
+    "gallery": {
+      "title": "Así se ve",
+      "previous": "Imagen anterior",
+      "next": "Imagen siguiente",
+      "goTo": "Ir a la imagen {number}",
+      "slideLabel": "{current} de {total}",
+      "pause": "Pausar",
+      "play": "Reanudar",
+      "items": {
+        "publicForm": {
+          "title": "Formulario público",
+          "description": "Lo que ve quien responde: un formulario limpio, sin necesidad de cuenta.",
+          "alt": "Formulario público de registro de clientes"
+        },
+        "questionSettings": {
+          "title": "Configuración de preguntas",
+          "description": "Edita cada pregunta: tipo, texto, obligatoriedad y opciones.",
+          "alt": "Panel del constructor con la configuración de una pregunta"
+        },
+        "formSettings": {
+          "title": "Configuración del formulario",
+          "description": "Título, estado, apariencia y enlace público de cada formulario.",
+          "alt": "Pantalla de configuración y administración del formulario"
+        },
+        "responses": {
+          "title": "Administración de respuestas",
+          "description": "Lista de respuestas recibidas, con el detalle de cada una.",
+          "alt": "Tabla de respuestas recibidas de un formulario"
+        },
+        "stats": {
+          "title": "Estadísticas",
+          "description": "Respuestas por día, resumen por pregunta y tráfico del formulario.",
+          "alt": "Gráficas de estadísticas de un formulario"
+        }
+      }
+    },
+    "features": {
+      "title": "Qué incluye",
+      "items": {
+        "builder": {
+          "title": "Constructor visual",
+          "description": "Agrega, ordena con arrastrar y soltar y configura cada pregunta sin escribir código."
+        },
+        "fields": {
+          "title": "8 tipos de campo",
+          "description": "Texto corto y largo, correo, número, selección única y múltiple, lista desplegable y fecha."
+        },
+        "publicLink": {
+          "title": "Enlace público",
+          "description": "Cada formulario publicado tiene su propia URL; quien responde no necesita cuenta."
+        },
+        "responses": {
+          "title": "Respuestas",
+          "description": "Consulta cada respuesta recibida desde tu panel, con el detalle de lo que se contestó."
+        },
+        "stats": {
+          "title": "Estadísticas",
+          "description": "Gráficas de respuestas por día, por pregunta y tráfico de cada formulario."
+        },
+        "export": {
+          "title": "Exportación",
+          "description": "Descarga las respuestas para analizarlas en una hoja de cálculo."
+        }
+      }
+    },
+    "about": {
+      "title": "Sobre este proyecto",
+      "origin": "Formly nació de una necesidad propia y se quedó como proyecto personal, no como servicio comercial.",
+      "inspiration": "Está inspirado en Google Forms, en versión simple: lo justo para crear y compartir formularios rápido.",
+      "practice": "También fue práctica para construir un producto completo.",
+      "evolving": "Es un hobby que se actualiza de vez en cuando, así que puede cambiar: no es un producto final.",
+      "warning": "Evita usar datos sensibles o importantes."
+    },
+    "footer": {
+      "demoIntro": "¿Prefieres no registrarte? Entra con la cuenta de demostración:"
+    }
   }
 }

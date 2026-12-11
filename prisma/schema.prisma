@@ -14,6 +14,7 @@ enum FormStatus {
 }
 
 enum TrackedPage {
+  HOME
   LOGIN
   REGISTER
   PUBLIC_FORM
@@ -170,5 +171,14 @@ model PageView {
   @@index([createdAt])
   @@index([formId, createdAt])
   @@index([page, createdAt])
+  @@index([visitorId, createdAt])
+}
+
+model DemoLogin {
+  id        String   @id @default(cuid())
+  visitorId String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
   @@index([visitorId, createdAt])
 }

@@ -9,6 +9,10 @@ export async function TrafficSection({ traffic }: { traffic: AdminTrafficDTO }) 
     { id: "visitors", label: t("visitors"), value: traffic.uniqueVisitors },
     { id: "returning", label: t("returning"), value: traffic.returningVisitors },
   ];
+  const demoCards = [
+    { id: "logins", label: t("demo.logins"), value: traffic.demoLogins },
+    { id: "visitors", label: t("demo.visitors"), value: traffic.demoVisitors },
+  ];
 
   return (
     <section aria-labelledby="traffic-title" className="flex flex-col gap-4">
@@ -58,6 +62,25 @@ export async function TrafficSection({ traffic }: { traffic: AdminTrafficDTO }) 
       <div className="grid gap-6 lg:grid-cols-2">
         <ActivityChart title={t("visitsChart")} data={traffic.visitsPerDay} />
         <ActivityChart title={t("visitorsChart")} data={traffic.visitorsPerDay} />
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-1">
+          <h3 className="font-medium">{t("demo.title")}</h3>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">{t("demo.subtitle")}</p>
+        </div>
+        <dl className="grid max-w-md grid-cols-2 gap-3">
+          {demoCards.map((card) => (
+            <div
+              key={card.id}
+              className="flex flex-col gap-1 rounded-lg border border-zinc-200 px-4 py-3 dark:border-zinc-800"
+            >
+              <dt className="text-xs text-zinc-600 dark:text-zinc-400">{card.label}</dt>
+              <dd className="text-2xl font-semibold tracking-tight">{card.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <ActivityChart title={t("demo.chart")} data={traffic.demoLoginsPerDay} />
       </div>
 
       <p className="text-xs text-zinc-600 dark:text-zinc-400">{t("privacy")}</p>
