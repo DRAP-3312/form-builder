@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { getButtonClassName } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export type FormStepId = "details" | "questions" | "settings";
 
@@ -19,9 +20,10 @@ function getStepHref(formId: string, step: FormStepId) {
 type FormStepsProps = {
   current: FormStepId;
   formId?: string;
+  isLoading?: boolean;
 };
 
-export function FormSteps({ current, formId }: FormStepsProps) {
+export function FormSteps({ current, formId, isLoading = false }: FormStepsProps) {
   const t = useTranslations("steps");
 
   return (
@@ -63,7 +65,7 @@ export function FormSteps({ current, formId }: FormStepsProps) {
               ) : (
                 <span
                   aria-current={isCurrent ? "step" : undefined}
-                  className={`${itemClassName} ${isCurrent ? "" : "text-zinc-500"}`}
+                  className={`${itemClassName} ${isCurrent || isLoading ? "" : "text-zinc-500"}`}
                 >
                   {content}
                 </span>
@@ -105,6 +107,18 @@ export function FormStepActions({ current, formId }: FormStepActionsProps) {
           {t("finish")}
         </Link>
       )}
+    </div>
+  );
+}
+
+export function FormStepActionsSkeleton() {
+  return (
+    <div
+      aria-hidden="true"
+      className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-200 pt-6 dark:border-zinc-800"
+    >
+      <Skeleton className="h-10 w-44" />
+      <Skeleton className="h-10 w-44" />
     </div>
   );
 }

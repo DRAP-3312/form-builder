@@ -15,7 +15,7 @@ export async function FormDetails({ formId }: { formId: string }) {
   const t = await getTranslations("forms.settings");
 
   return (
-    <div className="step-enter flex max-w-2xl flex-col gap-8">
+    <div className="flex max-w-2xl flex-col gap-8">
       <div className="flex flex-col gap-4">
         <Link
           href="/dashboard"
@@ -26,11 +26,13 @@ export async function FormDetails({ formId }: { formId: string }) {
         <FormSteps current="details" formId={form.id} />
         <h1 className="text-2xl font-semibold tracking-tight">{form.title}</h1>
       </div>
-      <FormDetailsForm
-        formId={form.id}
-        defaultValues={{ title: form.title, description: form.description ?? "" }}
-      />
-      <FormStepActions current="details" formId={form.id} />
+      <div className="step-enter flex flex-col gap-8">
+        <FormDetailsForm
+          formId={form.id}
+          defaultValues={{ title: form.title, description: form.description ?? "" }}
+        />
+        <FormStepActions current="details" formId={form.id} />
+      </div>
     </div>
   );
 }

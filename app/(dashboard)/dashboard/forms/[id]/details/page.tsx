@@ -1,16 +1,12 @@
 import { Suspense } from "react";
-import { useTranslations } from "next-intl";
 import { PageContainer } from "@/components/ui/page-container";
+import { FormDetailsSkeleton } from "@/modules/forms/components/form-details-skeleton";
 import { FormDetails } from "@/modules/forms/components/form-details";
 
 export default function FormDetailsPage(props: PageProps<"/dashboard/forms/[id]/details">) {
-  const t = useTranslations("common");
-
   return (
     <PageContainer wide>
-      <Suspense
-        fallback={<p className="text-sm text-zinc-600 dark:text-zinc-400">{t("loading")}</p>}
-      >
+      <Suspense fallback={<FormDetailsSkeleton />}>
         <FormDetailsLoader params={props.params} />
       </Suspense>
     </PageContainer>
